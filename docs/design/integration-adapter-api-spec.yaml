@@ -1,0 +1,451 @@
+# Integration Adapter API 接口规范
+
+## 🎯 概述
+
+Integration Adapter API为Claude智能执行引擎提供安全的外部系统操作能力，支持多种第三方服务的统一调用接口，确保AI平台可以安全地自动操作外部系统，同时保留完整的执行追踪和审计能力。
+
+## 📋 API基础信息
+
+- **API版本**: v1
+- **Base URL**: `https://api.ljwx.com/v1/integration`
+- **认证方式**: JWT + API Key双重认证
+- **数据格式**: JSON
+- **字符编码**: UTF-8
+
+## 🔐 认证机制
+
+### 请求头
+```http
+Authorization: Bearer <jwt_token>
+X-API-Key: <api_key>
+X-Request-ID: <request_uuid>
+Content-Type: application/json
+```
+
+### 认证流程
+1. **JWT Token**: 用于身份认证，由AI平台统一签发
+2. **API Key**: 用于服务认证，标识调用方权限
+3. **Request ID**: 用于请求追踪，支持端到端链路追踪
+
+## 🚀 核心接口定义
+
+### 1. 执行集成任务
+
+#### POST /execute
+**描述**: 执行外部系统集成任务
+
+**请求体**:
+```json
+{
+  "task_id": "uuid",
+  "provider": "harbor",
+  "action": "push_image",
+  "params": {
+    "repository": "ljwx-stock",
+    "tag": "v1.0.2",
+    "dockerfile": "Dockerfile",
+    "build_context": "/path/to/context"
+  },
+  "callback": {
+    "url": "https://api.ljwx.com/callbacks/integration",
+    "method": "POST",
+    "headers": {
+      "Authorization": "Bearer <callback_token>"
+    }
+  },
+  "retry_policy": {
+    "max_attempts": 3,
+    "backoff_strategy": "exponential",
+    "initial_delay": 1000
+  },
+  "timeout": 300
+}
+```
+
+**响应**:
+```json
+{
+  "task_id": "uuid",
+  "status": "accepted",
+  "message": "Integration task accepted successfully",
+  "estimated_duration": 120,
+  "created_at": "2025-10-30T10:30:00Z"
+}
+```
+
+#### 支持的Provider和Action
+
+| Provider | Action | 描述 | 必需参数 |
+|---------|--------|------|---------|
+| **harbor** | push_image | 推送镜像到Harbor | repository, tag |
+| harbor | pull_image | 从Harbor拉取镜像 | repository, tag |
+| harbor | create_project | 创建项目 | project_name |
+| **gitea** | create_repo | 创建代码仓库 | repo_name, owner |
+| gitea | create_branch | 创建分支 | repo_name, branch_name |
+| gitea | merge_pr | 合并Pull Request | repo_name, pr_number |
+| **prometheus** | create_rule | 创建告警规则 | rule_name, expression |
+| prometheus | query_metrics | 查询指标 | query, time_range |
+| **notification** | send_email | 发送邮件 | to, subject, content |
+| notification | send_webhook | 发送Webhook | url, payload |
+| notification | send_sms | 发送短信 | phone_number, message |
+| **storage** | upload_file | 上传文件到存储 | bucket, file_path, content |
+| storage | download_file | 从存储下载文件 | bucket, file_path |
+| storage | delete_file | 删除存储文件 | bucket, file_path |
+
+### 2. 查询任务状态
+
+#### GET /tasks/{task_id}
+**描述**: 查询集成任务执行状态
+
+**路径参数**:
+- `task_id`: 任务唯一标识符
+
+**响应**:
+```json
+{
+  "task_id": "uuid",
+  "status": "running",
+  "provider": "harbor",
+  "action": "push_image",
+  "progress": 75,
+  "created_at": "2025-10-30T10:30:00Z",
+  "started_at": "2025-10-30T10:30:05Z",
+  "updated_at": "2025-10-30T10:32:15Z",
+  "result": {
+    "image_id": "sha256:abc123...",
+    "size": 1024000000,
+    "digest": "sha256:def456..."
+  },
+  "logs": [
+    {
+      "timestamp": "2025-10-30T10:30:05Z",
+      "level": "INFO",
+      "message": "Starting image push..."
+    },
+    {
+      "timestamp": "2025-10-30T10:32:15Z",
+      "level": "INFO",
+      "message": "Image push completed successfully"
+    }
+  ],
+  "error": null
+}
+```
+
+### 3. 取消任务
+
+#### DELETE /tasks/{task_id}
+**描述**: 取消正在执行的集成任务
+
+**路径参数**:
+- `task_id`: 任务唯一标识符
+
+**响应**:
+```json
+{
+  "task_id": "uuid",
+  "status": "cancelled",
+  "message": "Task cancelled successfully",
+  "cancelled_at": "2025-10-30T10:35:00Z"
+}
+```
+
+### 4. 批量执行任务
+
+#### POST /batch-execute
+**描述**: 批量执行多个集成任务
+
+**请求体**:
+```json
+{
+  "batch_id": "uuid",
+  "tasks": [
+    {
+      "provider": "harbor",
+      "action": "push_image",
+      "params": {
+        "repository": "ljwx-stock",
+        "tag": "v1.0.2"
+      }
+    },
+    {
+      "provider": "gitea",
+      "action": "create_branch",
+      "params": {
+        "repo_name": "ljwx-platform",
+        "branch_name": "feature/v1.0.2"
+      }
+    }
+  ],
+  "execution_mode": "parallel",
+  "max_concurrency": 5
+}
+```
+
+**响应**:
+```json
+{
+  "batch_id": "uuid",
+  "status": "accepted",
+  "total_tasks": 2,
+  "created_at": "2025-10-30T10:40:00Z",
+  "tasks": [
+    {
+      "task_id": "task-uuid-1",
+      "provider": "harbor",
+      "action": "push_image",
+      "status": "pending"
+    },
+    {
+      "task_id": "task-uuid-2",
+      "provider": "gitea",
+      "action": "create_branch",
+      "status": "pending"
+    }
+  ]
+}
+```
+
+### 5. 查询批量任务状态
+
+#### GET /batches/{batch_id}
+**描述**: 查询批量任务执行状态
+
+**路径参数**:
+- `batch_id`: 批次任务唯一标识符
+
+**响应**:
+```json
+{
+  "batch_id": "uuid",
+  "status": "completed",
+  "total_tasks": 2,
+  "completed_tasks": 2,
+  "failed_tasks": 0,
+  "running_tasks": 0,
+  "created_at": "2025-10-30T10:40:00Z",
+  "completed_at": "2025-10-30T10:45:00Z",
+  "summary": {
+    "success_count": 2,
+    "failure_count": 0,
+    "total_duration": 300
+  },
+  "tasks": [
+    {
+      "task_id": "task-uuid-1",
+      "status": "completed",
+      "duration": 120,
+      "result": "Image pushed successfully"
+    },
+    {
+      "task_id": "task-uuid-2",
+      "status": "completed",
+      "duration": 45,
+      "result": "Branch created successfully"
+    }
+  ]
+}
+```
+
+## 📊 状态码定义
+
+| 状态码 | 含义 | 描述 |
+|--------|------|------|
+| 200 | OK | 请求成功 |
+| 202 | Accepted | 任务已接受，正在处理 |
+| 400 | Bad Request | 请求参数错误 |
+| 401 | Unauthorized | 认证失败 |
+| 403 | Forbidden | 权限不足 |
+| 404 | Not Found | 资源不存在 |
+| 409 | Conflict | 资源冲突 |
+| 422 | Unprocessable Entity | 业务验证失败 |
+| 429 | Too Many Requests | 请求频率超限 |
+| 500 | Internal Server Error | 服务器内部错误 |
+| 503 | Service Unavailable | 服务不可用 |
+
+## 🔄 任务状态定义
+
+| 状态 | 含义 | 描述 |
+|------|------|------|
+| pending | 等待中 | 任务已创建，等待执行 |
+| running | 执行中 | 任务正在执行 |
+| completed | 已完成 | 任务执行成功 |
+| failed | 失败 | 任务执行失败 |
+| cancelled | 已取消 | 任务被手动取消 |
+| timeout | 超时 | 任务执行超时 |
+
+## 🔍 错误响应格式
+
+```json
+{
+  "error": {
+    "code": "INTEGRATION_ERROR",
+    "message": "Failed to push image to Harbor",
+    "details": {
+      "provider": "harbor",
+      "action": "push_image",
+      "error_type": "connection_error",
+      "retry_count": 2,
+      "last_error": "Connection timeout"
+    },
+    "request_id": "uuid",
+    "timestamp": "2025-10-30T10:35:00Z"
+  }
+}
+```
+
+## 📈 限流策略
+
+| 限制类型 | 限制值 | 时间窗口 | 描述 |
+|---------|--------|----------|------|
+| 并发任务数 | 100 | 每个API Key | 同时执行的最大任务数 |
+| 请求频率 | 1000 | 每分钟 | 每分钟最大请求数 |
+| 批量任务 | 50 | 每次批量请求 | 单次批量任务最大数量 |
+| 文件大小 | 100MB | 单个文件 | 文件上传最大大小 |
+
+## 📝 使用示例
+
+### Python SDK示例
+```python
+import requests
+import uuid
+from datetime import datetime
+
+class IntegrationAdapter:
+    def __init__(self, base_url, api_key, jwt_token):
+        self.base_url = base_url
+        self.api_key = api_key
+        self.jwt_token = jwt_token
+        self.session = requests.Session()
+        self.session.headers.update({
+            'Authorization': f'Bearer {jwt_token}',
+            'X-API-Key': api_key,
+            'Content-Type': 'application/json'
+        })
+
+    def execute_harbor_push(self, repository, tag, dockerfile=None):
+        """执行Harbor镜像推送任务"""
+        task_id = str(uuid.uuid4())
+
+        payload = {
+            "task_id": task_id,
+            "provider": "harbor",
+            "action": "push_image",
+            "params": {
+                "repository": repository,
+                "tag": tag
+            }
+        }
+
+        if dockerfile:
+            payload["params"]["dockerfile"] = dockerfile
+
+        response = self.session.post(
+            f"{self.base_url}/execute",
+            json=payload
+        )
+
+        return response.json()
+
+    def get_task_status(self, task_id):
+        """查询任务状态"""
+        response = self.session.get(f"{self.base_url}/tasks/{task_id}")
+        return response.json()
+
+    def wait_for_completion(self, task_id, timeout=300):
+        """等待任务完成"""
+        import time
+
+        start_time = time.time()
+        while time.time() - start_time < timeout:
+            status = self.get_task_status(task_id)
+
+            if status["status"] in ["completed", "failed", "cancelled", "timeout"]:
+                return status
+
+            time.sleep(5)
+
+        raise TimeoutError(f"Task {task_id} did not complete within {timeout} seconds")
+
+# 使用示例
+adapter = IntegrationAdapter(
+    base_url="https://api.ljwx.com/v1/integration",
+    api_key="your-api-key",
+    jwt_token="your-jwt-token"
+)
+
+# 执行Harbor镜像推送
+result = adapter.execute_harbor_push(
+    repository="ljwx-stock",
+    tag="v1.0.2",
+    dockerfile="Dockerfile"
+)
+
+print(f"Task submitted: {result['task_id']}")
+
+# 等待任务完成
+final_status = adapter.wait_for_completion(result["task_id"])
+print(f"Task completed with status: {final_status['status']}")
+```
+
+### cURL示例
+```bash
+# 1. 执行集成任务
+curl -X POST "https://api.ljwx.com/v1/integration/execute" \
+  -H "Authorization: Bearer <jwt_token>" \
+  -H "X-API-Key: <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "task_id": "550e8400-e29b-41d4-a716-446655440000",
+    "provider": "harbor",
+    "action": "push_image",
+    "params": {
+      "repository": "ljwx-stock",
+      "tag": "v1.0.2"
+    }
+  }'
+
+# 2. 查询任务状态
+curl -X GET "https://api.ljwx.com/v1/integration/tasks/550e8400-e29b-41d4-a716-446655440000" \
+  -H "Authorization: Bearer <jwt_token>" \
+  -H "X-API-Key: <api_key>"
+
+# 3. 批量执行任务
+curl -X POST "https://api.ljwx.com/v1/integration/batch-execute" \
+  -H "Authorization: Bearer <jwt_token>" \
+  -H "X-API-Key: <api_key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "batch_id": "660e8400-e29b-41d4-a716-446655440000",
+    "tasks": [
+      {
+        "provider": "harbor",
+        "action": "push_image",
+        "params": {"repository": "ljwx-stock", "tag": "v1.0.2"}
+      },
+      {
+        "provider": "gitea",
+        "action": "create_branch",
+        "params": {"repo_name": "ljwx-platform", "branch_name": "feature/v1.0.2"}
+      }
+    ],
+    "execution_mode": "parallel"
+  }'
+```
+
+## 📋 监控和告警
+
+### 关键指标
+- `integration_requests_total`: 总请求数
+- `integration_request_duration_seconds`: 请求处理时间
+- `integration_task_success_rate`: 任务成功率
+- `integration_active_tasks`: 当前活跃任务数
+- `integration_provider_errors`: 各Provider错误数
+
+### 告警规则
+- 任务失败率 > 5%
+- 平均响应时间 > 30秒
+- 活跃任务数 > 1000
+- Provider连接失败
+
+这个API规范为Claude智能执行引擎提供了完整的外部系统集成能力，支持多种第三方服务的统一调用，确保AI平台能够安全、可靠地自动化操作外部系统。
