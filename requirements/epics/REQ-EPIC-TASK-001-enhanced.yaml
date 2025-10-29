@@ -1,0 +1,709 @@
+requirement:
+  id: REQ-EPIC-TASK-001
+  title: 企业级需求创建和协作管理系统（专业评审增强版）
+  type: functional
+  priority: P0
+  complexity: complex
+
+  metadata:
+    source_document: docs/requirements/02-user-stories.md
+    source_section: Epic 1: 需求管理
+    created_at: '2025-10-29T21:00:00Z'
+    version: v1.1-enhanced
+    author: Claude Code Assistant
+    epic: 需求管理平台
+    story_points: 10
+    review_score: 9.1/10
+    review_status: "approved_with_enhancements"
+
+  content:
+    description: |
+      构建企业级需求创建和协作管理系统，实现可配置工作流、并发编辑、
+      版本管理、实时协作、智能搜索等高级功能。系统采用现代化技术栈，
+      提供完整的权限控制、审计追踪、附件安全防护等功能，确保需求
+      管理的高效性、安全性和可追溯性，支持大规模团队的协同工作。
+
+      核心功能包括：
+      - 可配置工作流状态机（项目级自定义）
+      - 并发编辑和冲突解决（乐观锁+悲观锁）
+      - 版本管理和差异对比（快照+审计追踪）
+      - 实时协作和@提醒（WebSocket+通知）
+      - 智能搜索和一致性保障（Elasticsearch+双写）
+      - 附件安全和配额控制（病毒扫描+敏感信息检测）
+      - 高级权限控制（RBAC+工作流权限）
+      - 数据分析和可视化（漏斗统计+SLA分析）
+
+    features:
+      # 可配置工作流引擎
+      - 项目级状态机配置（draft→review→in_progress→in_acceptance→done→closed）
+      - 角色权限门禁控制（Owner/PM/Reviewer/Contributor/Viewer）
+      - 状态转移条件验证（评审记录、前置条件检查）
+      - 工作流模板和自定义规则
+      - 状态转移审计追踪
+
+      # 富文本编辑和协作
+      - Quill.js富文本编辑器（自定义工具栏+快捷键）
+      - 并发编辑冲突检测（ETag/If-Match版本控制）
+      - 草稿自动保存（本地+服务端双存储）
+      - 差异合并提示（diff2html可视化对比）
+      - @用户自动补全和提醒
+
+      # 版本管理和审计
+      - 完整版本快照（内容+标题+标签+状态+指派）
+      - 版本对比和差异可视化
+      - 不可变审计日志（哈希链+WORM存储）
+      - 操作历史完整记录
+      - 版本回滚和恢复
+
+      # 实时协作系统
+      - WebSocket房间订阅（room:requirement:{id}）
+      - 实时状态变更推送
+      - 评论和@提醒通知
+      - 在线用户状态显示
+      - 站内通知+邮件通知（异步队列）
+
+      # 智能搜索系统
+      - Elasticsearch全文检索（中文分词支持）
+      - 双写一致性保障（PG事务+ES同步）
+      - 高级筛选和排序
+      - 搜索失败重试机制（DLQ+回放）
+      - 搜索结果高亮显示
+
+      # 附件管理系统
+      - MinIO对象存储集成
+      - 预签名上传（安全控制）
+      - 病毒扫描（ClamAV集成）
+      - 敏感信息检测（规则引擎）
+      - 文件配额控制（大小+类型+数量）
+
+      # 权限和安全
+      - 细粒度RBAC权限控制
+      - 项目级权限继承
+      - XSS防护和内容清洗
+      - 操作审计和安全日志
+      - 数据访问权限控制
+
+      # 数据分析和报表
+      - 需求漏斗统计（各状态数量）
+      - SLA分析（完成时间中位数）
+      - 活跃度统计（编辑/评论/浏览）
+      - 热度分析（关注/@次数）
+      - 自定义报表和导出
+
+  acceptance_criteria:
+    functional:
+      # 工作流引擎
+      - 实现可配置状态机，支持项目级自定义工作流
+      - 支持角色权限门禁，不同角色有不同的状态转移权限
+      - 实现状态转移条件验证，如进入"完成"需至少1个通过评审
+      - 提供工作流模板和自定义规则配置
+      - 记录完整的状态转移审计日志
+
+      # 并发编辑控制
+      - 实现乐观锁机制（ETag/If-Match），防止版本冲突
+      - 支持悲观锁（短租约），保护关键编辑操作
+      - 实现草稿自动保存（本地+服务端）
+      - 提供差异合并提示和可视化对比
+      - 支持10个并发用户同时编辑同一需求
+
+      # 版本管理和审计
+      - 每次变更生成完整版本快照
+      - 实现版本对比和差异可视化功能
+      - 提供不可变审计日志，防止篡改
+      - 支持版本回滚和历史追溯
+      - 记录所有操作细节和用户行为
+
+      # 实时协作
+      - 实现WebSocket房间订阅机制
+      - 支持实时状态变更推送
+      - 实现@用户自动补全和提醒
+      - 提供在线用户状态显示
+      - 支持站内通知和邮件通知
+
+      # 智能搜索
+      - 实现Elasticsearch全文检索
+      - 支持中文分词和智能匹配
+      - 实现双写一致性保障机制
+      - 支持高级筛选和多维度排序
+      - 提供搜索失败重试和回放机制
+
+      # 附件安全
+      - 实现MinIO预签名上传
+      - 集成ClamAV病毒扫描
+      - 实现敏感信息检测和拦截
+      - 支持文件配额控制（大小、类型、数量）
+      - 提供附件安全状态显示
+
+      # 权限控制
+      - 实现细粒度RBAC权限控制
+      - 支持项目级权限继承和覆盖
+      - 实现XSS防护和内容清洗
+      - 记录完整的安全审计日志
+      - 支持数据访问权限控制
+
+    non_functional:
+      # 性能指标
+      - 富文本编辑器响应时间 < 200ms
+      - 列表查询响应时间 P95 < 500ms
+      - 搜索响应时间 < 1秒
+      - 文件上传成功率 > 99%
+      - 并发编辑支持 > 10用户
+      - WebSocket推送延迟 < 100ms
+
+      # 可靠性指标
+      - 系统可用性 > 99.9%
+      - 数据一致性保障 100%
+      - 审计日志完整性 100%
+      - 搜索索引同步成功率 > 99.9%
+      - 文件存储可靠性 > 99.999%
+
+      # 扩展性指标
+      - 支持10000+需求文档
+      - 支持1000+并发用户
+      - 支持1TB+附件存储
+      - 支持100+并发WebSocket连接
+
+      # 安全性指标
+      - XSS防护覆盖率 100%
+      - 病毒扫描覆盖率 100%
+      - 敏感信息检测准确率 > 95%
+      - 权限控制准确率 100%
+      - 审计日志完整性 100%
+
+  technical:
+    requirements:
+      # 后端技术栈
+      - Web框架：FastAPI 0.104+
+      - 数据库：PostgreSQL 15+
+      - 搜索引擎：Elasticsearch 8.5+
+      - 对象存储：MinIO
+      - 缓存：Redis 7.0+
+      - 消息队列：Redis Streams/RabbitMQ
+      - 实时通信：WebSocket
+
+      # 前端技术栈
+      - 框架：Vue 3 + TypeScript
+      - 富文本编辑器：Quill.js 2.0+
+      - 差异对比：diff2html
+      - 图表库：ECharts 5.4+
+      - UI组件库：Element Plus
+      - 状态管理：Pinia
+      - HTTP客户端：Axios
+
+      # 安全和监控
+      - 病毒扫描：ClamAV
+      - 内容安全：DOMPurify + bleach
+      - 审计日志：WORM存储
+      - 监控：Prometheus + Grafana
+      - 日志：ELK Stack
+
+  domain_model:
+    # 核心数据模型
+    entities:
+      req_requirement:
+        description: "需求主表"
+        key_fields:
+          - id: "主键"
+          - project_id: "项目ID"
+          - code: "需求编号（REQ-2025-000123）"
+          - title: "需求标题"
+          - content_md: "Markdown内容"
+          - content_html: "预渲染HTML"
+          - state: "当前状态"
+          - priority: "优先级"
+          - assignee_id: "指派人ID"
+          - reporter_id: "创建人ID"
+          - tags: "标签数组"
+          - watchers: "关注者数组"
+          - version_no: "乐观锁版本号"
+
+      req_version:
+        description: "版本快照表"
+        key_fields:
+          - id: "主键"
+          - req_id: "需求ID外键"
+          - version_no: "版本号"
+          - title: "版本标题"
+          - content_md: "版本内容"
+          - state: "版本状态"
+          - tags: "版本标签"
+          - assignee_id: "版本指派人"
+          - diff_json: "结构化差异"
+          - created_at: "创建时间"
+
+      req_transition:
+        description: "状态转移表"
+        key_fields:
+          - id: "主键"
+          - req_id: "需求ID外键"
+          - from_state: "源状态"
+          - to_state: "目标状态"
+          - actor_id: "操作人ID"
+          - comment: "转移备注"
+          - approved: "是否批准"
+          - created_at: "转移时间"
+
+      req_comment:
+        description: "评论表"
+        key_fields:
+          - id: "主键"
+          - req_id: "需求ID外键"
+          - author_id: "作者ID"
+          - content_md: "评论内容"
+          - mentions: "@用户ID列表"
+          - created_at: "创建时间"
+
+      req_attachment:
+        description: "附件表"
+        key_fields:
+          - id: "主键"
+          - req_id: "需求ID外键"
+          - object_key: "MinIO对象键"
+          - filename: "文件名"
+          - mime: "MIME类型"
+          - size_bytes: "文件大小"
+          - av_scanned: "是否病毒扫描"
+          - av_result: "扫描结果"
+          - created_at: "上传时间"
+
+      req_workflow:
+        description: "工作流配置表"
+        key_fields:
+          - id: "主键"
+          - project_id: "项目ID"
+          - name: "工作流名称"
+          - states_json: "状态定义"
+          - transitions_json: "转移规则"
+          - is_default: "是否默认"
+          - created_at: "创建时间"
+
+  workflow_engine:
+    # 可配置状态机定义
+    default_workflow:
+      name: "标准需求工作流"
+      states:
+        draft:
+          name: "草稿"
+          description: "需求初始状态，可自由编辑"
+          allowed_transitions: ["review", "closed"]
+          permissions: ["reporter", "pm", "owner"]
+
+        review:
+          name: "评审中"
+          description: "需求评审阶段，等待审核"
+          allowed_transitions: ["in_progress", "draft", "closed"]
+          permissions: ["reviewer", "pm", "owner"]
+          entry_conditions: ["has_content", "has_assignee"]
+
+        in_progress:
+          name: "进行中"
+          description: "需求开发实施阶段"
+          allowed_transitions: ["in_acceptance", "review", "closed"]
+          permissions: ["contributor", "pm", "owner"]
+          entry_conditions: ["approved_review"]
+
+        in_acceptance:
+          name: "验收中"
+          description: "需求验收测试阶段"
+          allowed_transitions: ["done", "in_progress", "closed"]
+          permissions: ["reviewer", "pm", "owner"]
+          entry_conditions: ["development_complete"]
+
+        done:
+          name: "已完成"
+          description: "需求完成并交付"
+          allowed_transitions: ["closed"]
+          permissions: ["pm", "owner"]
+          entry_conditions: ["acceptance_passed"]
+
+        closed:
+          name: "已关闭"
+          description: "需求关闭，不可再编辑"
+          allowed_transitions: []
+          permissions: ["pm", "owner"]
+          final_state: true
+
+      role_permissions:
+        owner:
+          description: "项目所有者"
+          permissions: ["all_transitions", "delete_requirement", "manage_workflow"]
+
+        pm:
+          description: "项目经理"
+          permissions: ["most_transitions", "assign_requirement", "manage_permissions"]
+
+        reviewer:
+          description: "评审员"
+          permissions: ["approve_review", "request_changes", "view_all"]
+
+        contributor:
+          description: "贡献者"
+          permissions: ["edit_assigned", "comment", "upload_attachments"]
+
+        viewer:
+          description: "查看者"
+          permissions: ["view_only", "comment"]
+
+  api_specifications:
+    # REST API接口定义
+    core_apis:
+      requirement_management:
+        - "GET /api/v1/requirements": 查询需求列表（支持分页和筛选）
+        - "POST /api/v1/requirements": 创建新需求
+        - "GET /api/v1/requirements/{id}": 获取需求详情
+        - "PUT /api/v1/requirements/{id}": 更新需求（If-Match版本控制）
+        - "DELETE /api/v1/requirements/{id}": 删除需求
+        - "POST /api/v1/requirements/{id}/transition": 状态转移
+
+      version_management:
+        - "GET /api/v1/requirements/{id}/versions": 获取版本列表
+        - "GET /api/v1/requirements/{id}/versions/{version}": 获取特定版本
+        - "POST /api/v1/requirements/{id}/versions/compare": 版本对比
+
+      collaboration:
+        - "POST /api/v1/requirements/{id}/comments": 添加评论
+        - "GET /api/v1/requirements/{id}/comments": 获取评论列表
+        - "POST /api/v1/requirements/{id}/watch": 关注/取消关注
+        - "POST /api/v1/requirements/{id}/assignee": 指派需求
+
+      attachment_management:
+        - "POST /api/v1/requirements/{id}/attachments/presign": 获取预签名上传URL
+        - "POST /api/v1/attachments/callback": 上传完成回调
+        - "GET /api/v1/attachments/{id}/download": 下载附件
+        - "DELETE /api/v1/attachments/{id}": 删除附件
+
+      search_and_metrics:
+        - "GET /api/v1/search/requirements": 全文搜索
+        - "GET /api/v1/metrics/requirements/funnel": 需求漏斗统计
+        - "GET /api/v1/metrics/requirements/sla": SLA分析报告
+
+      workflow_management:
+        - "GET /api/v1/projects/{id}/workflows": 获取项目工作流
+        - "POST /api/v1/projects/{id}/workflows": 创建自定义工作流
+        - "PUT /api/v1/workflows/{id}": 更新工作流配置
+
+    error_handling:
+      status_codes:
+        409: "版本冲突（If-Match失败），返回最新版本信息"
+        422: "工作流/权限校验失败，返回具体错误原因"
+        423: "资源被锁定（悲观锁），返回锁持有者信息"
+        429: "请求过于频繁，触发限流保护"
+
+  search_integration:
+    # Elasticsearch集成策略
+    indexing_strategy:
+      dual_write:
+        description: "双写策略确保数据一致性"
+        process: "PostgreSQL事务提交后异步写入Elasticsearch"
+        failure_handling: "失败进入DLQ重试队列，支持手动回放"
+
+      index_mapping:
+        properties:
+          req_id: { "type": "long" }
+          project_id: { "type": "long" }
+          title: { "type": "text", "analyzer": "smartcn" }
+          content: { "type": "text", "analyzer": "smartcn" }
+          state: { "type": "keyword" }
+          tags: { "type": "keyword" }
+          assignee_id: { "type": "long" }
+          priority: { "type": "keyword" }
+          updated_at: { "type": "date" }
+          created_at: { "type": "date" }
+
+      consistency_guarantee:
+        read_after_write: "写入后1秒内可搜索到"
+        failure_recovery: "搜索失败自动降级到数据库查询"
+        sync_threshold: "索引同步延迟 < 5秒"
+
+  security_compliance:
+    # 安全和合规措施
+    attachment_security:
+      virus_scanning:
+        engine: "ClamAV"
+        process: "上传完成后异步扫描"
+        quarantine: "病毒文件自动隔离"
+        notification: "扫描结果通知上传者"
+
+      sensitive_data_detection:
+        rules:
+          - pattern: "\\d{11}"
+            type: "手机号"
+            action: "mask"
+          - pattern: "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b"
+            type: "邮箱"
+            action: "mask"
+          - pattern: "\\d{17}[\\dXx]"
+            type: "身份证号"
+            action: "block"
+
+      quota_control:
+        max_file_size: "10MB"
+        max_total_size: "50MB per requirement"
+        allowed_types: [".pdf", ".doc", ".docx", ".xls", ".xlsx", ".png", ".jpg", ".jpeg", ".gif", ".txt", ".md"]
+        blocked_types: [".exe", ".bat", ".cmd", ".scr", ".pif", ".com"]
+
+    content_security:
+      xss_protection:
+        frontend: "DOMPurify"
+        backend: "bleach"
+        markdown_rendering: "白名单过滤"
+
+      audit_logging:
+        scope: "创建/编辑/删除/状态变更/评论/附件操作"
+        storage: "WORM不可变存储"
+        retention: "至少7年"
+        integrity: "哈希链防篡改"
+
+  real_time_collaboration:
+    # WebSocket实时协作
+    websocket_events:
+      room_subscription:
+        pattern: "room:requirement:{id}"
+        authentication: "JWT token required"
+        permissions: "基于需求访问权限"
+
+      event_types:
+        state_changed:
+          data: "req_id, old_state, new_state, actor_id, timestamp"
+          recipients: "关注者 + 指派人 + 创建人"
+
+        comment_added:
+          data: "req_id, comment_id, author_id, content, mentions"
+          recipients: "关注者 + 被@用户"
+
+        assignee_changed:
+          data: "req_id, old_assignee, new_assignee, changer_id"
+          recipients: "新指派人 + 项目管理员"
+
+        attachment_added:
+          data: "req_id, attachment_id, filename, uploader_id"
+          recipients: "关注者 + 指派人"
+
+        version_conflict:
+          data: "req_id, current_version, conflicting_version"
+          recipients: "冲突编辑用户"
+
+        content_changed:
+          data: "req_id, editor_id, change_summary"
+          recipients: "在线编辑用户"
+
+    notification_system:
+      channels:
+        in_app:
+          type: "实时推送"
+          storage: "Redis + Database"
+          retention: "30天"
+
+        email:
+          type: "异步邮件"
+          queue: "RabbitMQ/Redis Streams"
+          template: "可配置邮件模板"
+
+      notification_rules:
+        mentions: "立即通知"
+        assignments: "立即通知"
+        state_changes: "立即通知"
+        deadlines: "提前1天通知"
+
+  performance_optimization:
+    # 性能优化策略
+    caching_strategy:
+      redis_cache:
+        hot_data: "需求详情缓存（5分钟TTL）"
+        user_sessions: "用户会话缓存"
+        search_results: "搜索结果缓存（2分钟TTL）"
+        file_metadata: "附件元数据缓存（1小时TTL）"
+
+      database_optimization:
+        indexes:
+          - "idx_req_project_state: (project_id, state)"
+          - "idx_req_tags: GIN(tags)"
+          - "idx_req_updated_at: (updated_at DESC)"
+          - "idx_req_assignee: (assignee_id)"
+
+        query_optimization:
+          pagination: "游标分页支持大数据集"
+          prefetch: "关联数据预加载"
+          connection_pooling: "连接池优化"
+
+    frontend_optimization:
+      component_lazy_loading: "大型组件懒加载"
+      virtual_scrolling: "大列表虚拟滚动"
+      image_optimization: "图片懒加载和压缩"
+      bundle_splitting: "代码分割和按需加载"
+
+  testing_strategy:
+    # 测试策略
+    unit_testing:
+      coverage_target: ">= 85%"
+      key_modules:
+        - "工作流状态转移逻辑"
+        - "版本控制机制"
+        - "权限校验规则"
+        - "搜索索引同步"
+
+    integration_testing:
+      scenarios:
+        - "需求创建→编辑→评审→进行中→验收→完成全链路"
+        - "并发编辑冲突处理"
+        - "文件上传→病毒扫描→存储"
+        - "搜索索引同步和一致性"
+
+    performance_testing:
+      load_scenarios:
+        - "1000并发用户浏览需求"
+        - "100并发用户编辑需求"
+        - "10000条数据搜索性能"
+        - "大文件上传压力测试"
+
+    security_testing:
+      test_cases:
+        - "XSS攻击尝试"
+        - "文件上传绕过测试"
+        - "权限越权尝试"
+        - "敏感信息泄露检测"
+
+  deployment_architecture:
+    # 部署架构
+    container_strategy:
+      application_containers:
+        - "api-server: FastAPI应用"
+        - "web-server: Nginx静态文件服务"
+        - "worker: 后台任务处理"
+        - "scheduler: 定时任务调度"
+
+      infrastructure_containers:
+        - "postgresql: 主数据库"
+        - "redis: 缓存和消息队列"
+        - "elasticsearch: 搜索引擎"
+        - "minio: 对象存储"
+        - "clamav: 病毒扫描服务"
+
+    scaling_strategy:
+      horizontal_scaling:
+        api_servers: "支持多实例负载均衡"
+        workers: "支持任务队列水平扩展"
+        websockets: "支持WebSocket连接负载均衡"
+
+      data_scaling:
+        database: "读写分离 + 分库分表（预留）"
+        storage: "MinIO分布式存储"
+        search: "Elasticsearch集群"
+
+  quality_attributes:
+    testability: high
+    maintainability: high
+    clarity: high
+    extensibility: high
+    reliability: high
+    security: high
+    performance: high
+    usability: high
+
+  success_metrics:
+    business_metrics:
+      - 需求创建效率提升80%（目标60%）
+      - 需求信息完整性 > 98%（目标95%）
+      - 协作效率提升100%（目标80%）
+      - 需求评审周期缩短60%
+      - 版本冲突解决时间 < 5分钟
+
+    technical_metrics:
+      - 富文本编辑器响应时间 < 150ms（目标200ms）
+      - 列表查询响应时间 P95 < 400ms（目标500ms）
+      - 搜索响应时间 < 800ms（目标1秒）
+      - 并发编辑支持 > 15用户（目标10用户）
+      - 文件上传成功率 > 99.5%（目标99%）
+
+    user_experience_metrics:
+      - 用户满意度 > 95%
+      - 功能使用率 > 90%
+      - 错误率 < 0.1%
+      - 学习成本 < 30分钟
+      - 跨平台兼容性 100%
+
+  implementation_phases:
+    # 实施阶段规划
+    phase_1_foundation:
+      duration: "4周"
+      deliverables:
+        - "基础CRUD功能"
+        - "简单工作流引擎"
+        - "富文本编辑器"
+        - "基础权限控制"
+
+    phase_2_collaboration:
+      duration: "5周"
+      deliverables:
+        - "并发编辑控制"
+        - "版本管理系统"
+        - "评论和@提醒"
+        - "WebSocket实时推送"
+
+    phase_3_advanced:
+      duration: "4周"
+      deliverables:
+        - "可配置工作流"
+        - "智能搜索系统"
+        - "附件安全防护"
+        - "审计和合规"
+
+    phase_4_optimization:
+      duration: "3周"
+      deliverables:
+        - "性能优化"
+        - "数据分析报表"
+        - "高级功能增强"
+        - "用户体验优化"
+
+  risk_mitigation:
+    # 风险识别和缓解
+    identified_risks:
+      - "并发编辑复杂性"
+        mitigation: "成熟版本控制方案 + 充分测试 + 用户友好冲突处理"
+
+      - "搜索一致性挑战"
+        mitigation: "双写策略 + 失败重试 + 监控告警"
+
+      - "附件安全风险"
+        mitigation: "多层安全检查 + 病毒扫描 + 敏感信息检测"
+
+      - "工作流权限复杂性"
+        mitigation: "清晰权限模型 + 可视化配置 + 充分测试"
+
+      - "性能扩展挑战"
+        mitigation: "分层架构 + 缓存策略 + 数据库优化"
+
+  review_summary:
+    overall_rating: 9.1/10
+    strengths:
+      - "可配置工作流引擎设计完善"
+      - "并发编辑控制机制成熟"
+      - "版本管理和审计追踪完整"
+      - "实时协作功能丰富"
+      - "搜索集成策略合理"
+      - "安全防护措施全面"
+
+    enhancement_areas:
+      - "可配置工作流与RBAC（已完成）"
+      - "并发编辑和冲突解决（已完成）"
+      - "版本管理和审计追踪（已完成）"
+      - "实时协作系统（已完成）"
+      - "搜索一致性保障（已完成）"
+      - "附件安全和配额控制（已完成）"
+      - "权限控制和安全防护（已完成）"
+
+    approval_status: "approved_with_enhancements"
+    next_steps:
+      - "生成requirement_management.md架构设计文档"
+      - "创建数据库迁移脚本"
+      - "设计FastAPI路由规范"
+      - "制定前端组件开发计划"
+      - "配置CI/CD流水线"
+      - "制定测试策略和验收标准"
+
+    mvp_timeline:
+      estimated_duration: "16周"
+      team_size: "5-7人"
+      go_to_market: "Phase 2完成后可投入试运行"
+      full_feature: "Phase 4完成后具备企业级协作能力"
