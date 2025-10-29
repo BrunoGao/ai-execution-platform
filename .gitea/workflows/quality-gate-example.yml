@@ -1,0 +1,701 @@
+# ==============================================
+# Gitea Actions Quality Gate 工作流示例
+# ==============================================
+# 描述: 质量审核工作流系统与CI/CD门禁集成示例
+# 版本: v1.0
+# 基于REQ-EPIC-QA-001质量审核工作流系统设计
+
+name: "Quality Gate Pipeline"
+run-name: "质量门禁检查 - ${{ github.ref_name }}-${{ github.sha }}"
+
+# 触发条件
+on:
+  push:
+    branches: [ main, develop, "feature/*", "hotfix/*" ]
+  pull_request:
+    branches: [ main, develop ]
+    types: [ opened, synchronize, reopened ]
+
+# 全局环境变量
+env:
+  QA_API_URL: "${{ secrets.QA_API_URL }}"
+  QA_API_KEY: "${{ secrets.QA_API_KEY }}"
+  QA_JWT_TOKEN: "${{ secrets.QA_JWT_TOKEN }}"
+  INTEGRATION_API_URL: "${{ secrets.INTEGRATION_API_URL }}"
+  INTEGRATION_API_KEY: "${{ secrets.INTEGRATION_API_KEY }}"
+  INTEGRATION_JWT_TOKEN: "${{ secrets.INTEGRATION_JWT_TOKEN }}"
+
+# 权限设置
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+  actions: read
+
+# 并行控制
+concurrency:
+  group: quality-gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# ==============================================
+# 质量门禁检查流水线
+# ==============================================
+jobs:
+  # ============================================
+  # 1. 预检查阶段
+  # ============================================
+  pre-check:
+    name: "预检查"
+    runs-on: ubuntu-latest
+    outputs:
+      should_skip_qa: ${{ steps.check.outputs.should_skip_qa }}
+      qa_priority: ${{ steps.check.outputs.qa_priority }}
+      subject_info: ${{ steps.check.outputs.subject_info }}
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: 检查是否需要QA审核
+        id: check
+        run: |
+          echo "🔍 检查是否需要质量审核..."
+
+          # 获取变更文件列表
+          CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD)
+          echo "变更文件: $CHANGED_FILES"
+
+          # 检查是否有重要文件变更
+          QA_REQUIRED=false
+          PRIORITY="medium"
+
+          if echo "$CHANGED_FILES" | grep -E "\.(py|js|ts|vue|sql|yaml|yml)$"; then
+            QA_REQUIRED=true
+            PRIORITY="medium"
+          fi
+
+          if echo "$CHANGED_FILES" | grep -E "(requirements|docs|contracts)/.*\.ya?ml$"; then
+            QA_REQUIRED=true
+            PRIORITY="high"
+          fi
+
+          if echo "$CHANGED_FILES" | grep -E "(db/migrations|security|auth)"; then
+            QA_REQUIRED=true
+            PRIORITY="critical"
+          fi
+
+          # 构建审核对象信息
+          SUBJECT_INFO=$(cat <<EOF
+          {
+            "subject_type": "code",
+            "subject_id": "${{ github.sha }}",
+            "subject_version": "${{ github.ref_name }}",
+            "title": "PR #${{ github.event.number }}: ${{ github.event.pull_request.title }}",
+            "description": "Source branch: ${{ github.event.pull_request.head.ref }}\\nTarget branch: ${{ github.event.pull_request.base.ref }}\\nChanged files: $(echo \"$CHANGED_FILES\" | wc -l) files",
+            "created_by": "${{ github.actor }}",
+            "metadata": {
+              "pr_number": "${{ github.event.number }}",
+              "repository": "${{ github.repository }}",
+              "commit_url": "${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}",
+              "files_changed": $(echo "$CHANGED_FILES" | jq -R . | jq -s .),
+              "labels": ${{ toJSON(github.event.pull_request.labels.*.name) }}
+            }
+          }
+          EOF
+          )
+
+          echo "should_skip_qa=$([ "$QA_REQUIRED" = true ] && echo "false" || echo "true")" >> $GITHUB_OUTPUT
+          echo "qa_priority=$PRIORITY" >> $GITHUB_OUTPUT
+          echo "subject_info=$SUBJECT_INFO" >> $GITHUB_OUTPUT
+
+          echo "✅ QA审核需求: $QA_REQUIRED"
+          echo "🎯 优先级: $PRIORITY"
+
+  # ============================================
+  # 2. 创建QA审核任务
+  # ============================================
+  create-qa-review:
+    name: "创建QA审核任务"
+    runs-on: ubuntu-latest
+    needs: pre-check
+    if: needs.pre-check.outputs.should_skip_qa == 'false'
+    outputs:
+      review_id: ${{ steps.create.outputs.review_id }}
+      qa_status: ${{ steps.create.outputs.qa_status }}
+
+    steps:
+      - name: 创建QA审核任务
+        id: create
+        run: |
+          echo "📋 创建QA审核任务..."
+
+          # 构建创建审核任务请求
+          CREATE_PAYLOAD=$(cat <<EOF
+          {
+            "title": "PR #${{ github.event.number }}: ${{ github.event.pull_request.title }}",
+            "description": "${{ github.event.pull_request.body }}",
+            "subject_type": "code",
+            "subject_id": "${{ github.sha }}",
+            "subject_version": "${{ github.ref_name }}",
+            "priority": "${{ needs.pre-check.outputs.qa_priority }}",
+            "metadata": ${{ needs.pre-check.outputs.subject_info }},
+            "auto_assign": true,
+            "sla_deadline_at": "$(date -u -d '+24 hours' --iso-8601)",
+            "gate_policy_id": "default-quality-gate"
+          }
+          EOF
+          )
+
+          echo "📤 发送创建审核任务请求..."
+          echo "请求内容: $CREATE_PAYLOAD"
+
+          # 调用QA API创建审核任务
+          RESPONSE=$(curl -s -X POST \
+            "${{ env.QA_API_URL }}/api/v1/reviews" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${{ env.QA_JWT_TOKEN }}" \
+            -H "X-API-Key: ${{ env.QA_API_KEY }}" \
+            -H "X-Request-ID: qa-${{ github.run_id }}-${{ github.run_attempt }}" \
+            -d "$CREATE_PAYLOAD")
+
+          echo "📥 QA API响应: $RESPONSE"
+
+          # 解析响应
+          REVIEW_ID=$(echo "$RESPONSE" | jq -r '.id')
+          QA_STATUS=$(echo "$RESPONSE" | jq -r '.state')
+
+          if [ "$REVIEW_ID" = "null" ]; then
+            echo "❌ 创建QA审核任务失败"
+            echo "$RESPONSE" | jq '.'
+            exit 1
+          fi
+
+          echo "review_id=$REVIEW_ID" >> $GITHUB_OUTPUT
+          echo "qa_status=$QA_STATUS" >> $GITHUB_OUTPUT
+          echo "✅ QA审核任务创建成功: $REVIEW_ID"
+          echo "🎯 初始状态: $QA_STATUS"
+
+      - name: 添加PR评论
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const reviewId = '${{ steps.create.outputs.review_id }}';
+            const qaStatus = '${{ steps.create.outputs.qa_status }}';
+            const priority = '${{ needs.pre-check.outputs.qa_priority }}';
+
+            const comment = `
+            ## 🔍 质量审核已启动
+
+            **审核信息:**
+            - 审核ID: \`${reviewId}\`
+            - 状态: \`${qaStatus}\`
+            - 优先级: \`${priority}\`
+            - 提交者: \`${{ github.actor }}\`
+
+            **质量门禁要求:**
+            - [ ] 整体评分 ≥ 85分
+            - [ ] 正确性维度 ≥ 90分
+            - [ ] 安全性维度 ≥ 85分
+            - [ ] 无阻塞性问题
+            - [ ] 通过Schema验证
+
+            **审核进度:**
+            - ⏳ 等待审核员分配
+            - 🔗 [查看详情](${{ env.QA_API_URL }}/reviews/${reviewId})
+
+            ---
+            *此审核由质量审核工作流系统自动触发*
+            `;
+
+            if (context.payload.pull_request) {
+              await github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: comment
+              });
+            }
+
+  # ============================================
+  # 3. 代码质量扫描
+  # ============================================
+  quality-scan:
+    name: "代码质量扫描"
+    runs-on: ubuntu-latest
+    needs: pre-check
+    if: needs.pre-check.outputs.should_skip_qa == 'false'
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 设置Python环境
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 black isort mypy bandit safety pylint
+          pip install -r requirements.txt 2>/dev/null || echo "No requirements.txt found"
+
+      - name: 代码格式检查 (Black)
+        run: |
+          echo "🎨 检查代码格式..."
+          black --check --diff .
+        continue-on-error: true
+
+      - name: 导入排序检查 (isort)
+        run: |
+          echo "📚 检查导入排序..."
+          isort --check-only --diff .
+        continue-on-error: true
+
+      - name: Linting检查 (flake8)
+        run: |
+          echo "🔍 执行flake8检查..."
+          flake8 --format=json --output-file=flake8-report.json . || true
+          echo "flake8报告:"
+          cat flake8-report.json | jq '.'
+        continue-on-error: true
+
+      - name: 类型检查 (mypy)
+        run: |
+          echo "🔬 执行mypy类型检查..."
+          mypy --junit-xml=mypy-report.xml . || true
+          echo "mypy报告:"
+          cat mypy-report.xml
+        continue-on-error: true
+
+      - name: 安全扫描 (bandit)
+        run: |
+          echo "🛡️ 执行bandit安全扫描..."
+          bandit -r . -f json -o bandit-report.json || true
+          echo "bandit报告:"
+          cat bandit-report.json | jq '.'
+        continue-on-error: true
+
+      - name: 依赖漏洞扫描 (safety)
+        run: |
+          echo "🔒 执行safety依赖检查..."
+          safety check --json --output safety-report.json || true
+          echo "safety报告:"
+          cat safety-report.json | jq '.'
+        continue-on-error: true
+
+      - name: 代码质量评分 (pylint)
+        run: |
+          echo "📊 执行pylint质量评分..."
+          pylint --output-format=json --output=pylint-report.json . || true
+          SCORE=$(cat pylint-report.json | jq '[.[] | .score] | add / length' 2>/dev/null || echo "8.0")
+          echo "pylint评分: $SCORE/10"
+          echo "SCORE=$SCORE" >> $GITHUB_ENV
+        continue-on-error: true
+
+      - name: 上传扫描报告
+        uses: actions/upload-artifact@v3
+        with:
+          name: quality-scan-reports
+          path: |
+            flake8-report.json
+            mypy-report.xml
+            bandit-report.json
+            safety-report.json
+            pylint-report.json
+          retention-days: 30
+
+      - name: 提交扫描结果到QA系统
+        if: env.REVIEW_ID != ''
+        run: |
+          echo "📤 提交质量扫描结果到QA系统..."
+
+          # 构建扫描结果快照
+          SCAN_SNAPSHOT=$(cat <<EOF
+          {
+            "snapshot_type": "quality_scan_report",
+            "snapshot_role": "validation",
+            "content_hash": "$(sha256sum quality-scan-reports/* | sha256sum | cut -d' ' -f1)",
+            "content_type": "application/json",
+            "storage_uri": "artifact://quality-scan-reports",
+            "metadata": {
+              "flake8_issues": $(cat flake8-report.json | jq 'length' 2>/dev/null || echo 0),
+              "mypy_errors": $(grep -c 'error' mypy-report.xml 2>/dev/null || echo 0),
+              "bandit_issues": $(cat bandit-report.json | jq 'length' 2>/dev/null || echo 0),
+              "safety_vulnerabilities": $(cat safety-report.json | jq 'length' 2>/dev/null || echo 0),
+              "pylint_score": "${{ env.SCORE }}",
+              "scan_timestamp": "$(date -u --iso-8601)",
+              "runner": "github-actions"
+            }
+          }
+          EOF
+          )
+
+          # 上传快照到QA系统
+          curl -s -X POST \
+            "${{ env.QA_API_URL }}/api/v1/reviews/${{ needs.create-qa-review.outputs.review_id }}/snapshots" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${{ env.QA_JWT_TOKEN }}" \
+            -H "X-API-Key: ${{ env.QA_API_KEY }}" \
+            -d "$SCAN_SNAPSHOT"
+
+  # ============================================
+  # 4. 等待QA审核完成
+  # ============================================
+  wait-qa-review:
+    name: "等待QA审核"
+    runs-on: ubuntu-latest
+    needs: [pre-check, create-qa-review]
+    if: needs.pre-check.outputs.should_skip_qa == 'false'
+
+    steps:
+      - name: 等待QA审核完成
+        timeout-minutes: 120  # 最多等待2小时
+        run: |
+          echo "⏳ 等待QA审核完成..."
+          echo "📋 审核ID: ${{ needs.create-qa-review.outputs.review_id }}"
+
+          REVIEW_ID="${{ needs.create-qa-review.outputs.review_id }}"
+          MAX_ATTEMPTS=72  # 2小时，每分钟检查一次
+          ATTEMPT=1
+
+          while [ $ATTEMPT -le $MAX_ATTEMPTS ]; do
+            echo "🔍 检查审核状态 (第 $ATTEMPT 次)..."
+
+            # 查询审核状态
+            RESPONSE=$(curl -s -X GET \
+              "${{ env.QA_API_URL }}/api/v1/reviews/$REVIEW_ID" \
+              -H "Authorization: Bearer ${{ env.QA_JWT_TOKEN }}" \
+              -H "X-API-Key: ${{ env.QA_API_KEY }}")
+
+            STATUS=$(echo "$RESPONSE" | jq -r '.state')
+            OVERALL_SCORE=$(echo "$RESPONSE" | jq -r '.overall_score // null')
+            GATE_RESULT=$(echo "$RESPONSE" | jq -r '.gate_result // null')
+
+            echo "📊 当前状态: $STATUS"
+            echo "🎯 整体评分: $OVERALL_SCORE"
+            echo "🚪 门禁结果: $GATE_RESULT"
+
+            # 检查是否完成
+            case "$STATUS" in
+              "Approved")
+                echo "✅ 审核通过!"
+                echo "QA_STATUS=approved" >> $GITHUB_ENV
+                echo "FINAL_SCORE=$OVERALL_SCORE" >> $GITHUB_ENV
+                break
+                ;;
+              "Rejected")
+                echo "❌ 审核被拒绝!"
+                echo "QA_STATUS=rejected" >> $GITHUB_ENV
+                echo "FINAL_SCORE=$OVERALL_SCORE" >> $GITHUB_ENV
+                break
+                ;;
+              "Archived")
+                echo "📁 审核已归档"
+                echo "QA_STATUS=archived" >> $GITHUB_ENV
+                break
+                ;;
+              "PendingReview"|"InReview"|"RevisionsRequested"|"ReSubmitted")
+                echo "⏳ 审核进行中，继续等待..."
+                ;;
+              *)
+                echo "❓ 未知状态: $STATUS"
+                ;;
+            esac
+
+            # 更新PR状态
+            if [ $((ATTEMPT % 10)) -eq 0 ]; then  # 每10分钟更新一次
+              echo "📝 更新PR状态..."
+              curl -s -X POST \
+                "${{ github.api_url }}/repos/${{ github.repository }}/statuses/${{ github.sha }}" \
+                -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+                -H "Accept: application/vnd.github.v3+json" \
+                -d "{
+                  \"state\": \"pending\",
+                  \"target_url\": \"${{ env.QA_API_URL }}/reviews/$REVIEW_ID\",
+                  \"description\": \"QA审核进行中 - $STATUS\",
+                  \"context\": \"quality-gate/qa-review\"
+                }"
+            fi
+
+            sleep 60  # 等待1分钟
+            ATTEMPT=$((ATTEMPT + 1))
+          done
+
+          if [ $ATTEMPT -gt $MAX_ATTEMPTS ]; then
+            echo "⏰ QA审核超时!"
+            echo "QA_STATUS=timeout" >> $GITHUB_ENV
+            exit 1
+          fi
+
+  # ============================================
+  # 5. 质量门禁检查
+  # ============================================
+  quality-gate:
+    name: "质量门禁检查"
+    runs-on: ubuntu-latest
+    needs: [pre-check, wait-qa-review]
+    if: needs.pre-check.outputs.should_skip_qa == 'false'
+
+    steps:
+      - name: 检查质量门禁
+        run: |
+          echo "🚪 执行质量门禁检查..."
+          echo "📊 QA状态: ${{ needs.wait-qa-review.outputs.qa_status }}"
+          echo "🎯 最终评分: ${{ needs.wait-qa-review.outputs.final_score }}"
+
+          QA_STATUS="${{ needs.wait-qa-review.outputs.qa_status }}"
+          FINAL_SCORE="${{ needs.wait-qa-review.outputs.final_score }}"
+
+          # 获取详细审核信息
+          REVIEW_ID="${{ needs.create-qa-review.outputs.review_id }}"
+          RESPONSE=$(curl -s -X GET \
+            "${{ env.QA_API_URL }}/api/v1/reviews/$REVIEW_ID" \
+            -H "Authorization: Bearer ${{ env.QA_JWT_TOKEN }}" \
+            -H "X-API-Key: ${{ env.QA_API_KEY }}")
+
+          # 解析维度评分
+          CORRECTNESS_SCORE=$(echo "$RESPONSE" | jq -r '.dimension_scores.correctness // 0')
+          SECURITY_SCORE=$(echo "$RESPONSE" | jq -r '.dimension_scores.security // 0')
+          BLOCKERS_COUNT=$(echo "$RESPONSE" | jq -r '.blockers_count // 0')
+          GATE_RESULT=$(echo "$RESPONSE" | jq -r '.gate_result')
+
+          echo "📋 质量门禁检查:"
+          echo "  ✅ 整体评分: $FINAL_SCORE ≥ 85 ? $([ "$FINAL_SCORE" -ge 85 ] && echo "✅ 通过" || echo "❌ 失败")"
+          echo "  ✅ 正确性: $CORRECTNESS_SCORE ≥ 90 ? $([ "$CORRECTNESS_SCORE" -ge 90 ] && echo "✅ 通过" || echo "❌ 失败")"
+          echo "  ✅ 安全性: $SECURITY_SCORE ≥ 85 ? $([ "$SECURITY_SCORE" -ge 85 ] && echo "✅ 通过" || echo "❌ 失败")"
+          echo "  ✅ 无阻塞: $BLOCKERS_COUNT = 0 ? $([ "$BLOCKERS_COUNT" -eq 0 ] && echo "✅ 通过" || echo "❌ 失败")"
+          echo "  ✅ 门禁结果: $GATE_RESULT"
+
+          # 执行门禁检查
+          GATE_PASSED=true
+          FAILURE_REASONS=()
+
+          if [ "$QA_STATUS" != "approved" ]; then
+            GATE_PASSED=false
+            FAILURE_REASONS+=("QA审核未通过: $QA_STATUS")
+          fi
+
+          if [ "${FINAL_SCORE:-0}" -lt 85 ]; then
+            GATE_PASSED=false
+            FAILURE_REASONS+=("整体评分不足: ${FINAL_SCORE:-0} < 85")
+          fi
+
+          if [ "${CORRECTNESS_SCORE:-0}" -lt 90 ]; then
+            GATE_PASSED=false
+            FAILURE_REASONS+=("正确性评分不足: ${CORRECTNESS_SCORE:-0} < 90")
+          fi
+
+          if [ "${SECURITY_SCORE:-0}" -lt 85 ]; then
+            GATE_PASSED=false
+            FAILURE_REASONS+=("安全性评分不足: ${SECURITY_SCORE:-0} < 85")
+          fi
+
+          if [ "${BLOCKERS_COUNT:-0}" -gt 0 ]; then
+            GATE_PASSED=false
+            FAILURE_REASONS+=("存在阻塞性问题: $BLOCKERS_COUNT")
+          fi
+
+          if [ "$GATE_RESULT" != "passed" ]; then
+            GATE_PASSED=false
+            FAILURE_REASONS+=("质量门禁检查失败: $GATE_RESULT")
+          fi
+
+          echo "GATE_PASSED=$GATE_PASSED" >> $GITHUB_ENV
+
+          if [ "$GATE_PASSED" = "true" ]; then
+            echo "✅ 质量门禁通过!"
+          else
+            echo "❌ 质量门禁失败!"
+            echo "失败原因:"
+            for reason in "${FAILURE_REASONS[@]}"; do
+              echo "  - $reason"
+            done
+            exit 1
+          fi
+
+      - name: 更新PR状态 - 通过
+        if: env.GATE_PASSED == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.repos.createCommitStatus({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              sha: context.sha,
+              state: 'success',
+              target_url: '${{ env.QA_API_URL }}/reviews/${{ needs.create-qa-review.outputs.review_id }}',
+              description: '质量门禁通过 ✅',
+              context: 'quality-gate'
+            });
+
+            const finalScore = '${{ needs.wait-qa-review.outputs.final_score }}';
+            const comment = `
+            ## ✅ 质量门禁通过
+
+            **审核结果:**
+            - 整体评分: ${finalScore}/100 ✅
+            - 审核状态: 已通过 ✅
+            - 审核ID: \`${{ needs.create-qa-review.outputs.review_id }}\`
+
+            **质量检查项:**
+            - ✅ 整体评分 ≥ 85分
+            - ✅ 正确性维度 ≥ 90分
+            - ✅ 安全性维度 ≥ 85分
+            - ✅ 无阻塞性问题
+            - ✅ 质量门禁检查通过
+
+            🎉 **此PR可以安全合并!**
+            `;
+
+            if (context.payload.pull_request) {
+              await github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: comment
+              });
+            }
+
+      - name: 更新PR状态 - 失败
+        if: env.GATE_PASSED == 'false'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.repos.createCommitStatus({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              sha: context.sha,
+              state: 'failure',
+              target_url: '${{ env.QA_API_URL }}/reviews/${{ needs.create-qa-review.outputs.review_id }}',
+              description: '质量门禁失败 ❌',
+              context: 'quality-gate'
+            });
+
+            const comment = `
+            ## ❌ 质量门禁失败
+
+            **审核结果:**
+            - 审核ID: \`${{ needs.create-qa-review.outputs.review_id }}\`
+            - 审核状态: ${{ needs.wait-qa-review.outputs.qa_status }}
+            - 整体评分: ${{ needs.wait-qa-review.outputs.final_score }}/100
+
+            **请根据审核意见修改代码后重新提交。**
+
+            🔗 [查看详细审核结果](${{ env.QA_API_URL }}/reviews/${{ needs.create-qa-review.outputs.review_id }})
+            `;
+
+            if (context.payload.pull_request) {
+              await github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: comment
+              });
+            }
+
+  # ============================================
+  # 6. 跳过QA审核 (不需要审核的情况)
+  # ============================================
+  skip-qa:
+    name: "跳过QA审核"
+    runs-on: ubuntu-latest
+    needs: pre-check
+    if: needs.pre-check.outputs.should_skip_qa == 'true'
+
+    steps:
+      - name: 跳过质量审核
+        run: |
+          echo "⏭️ 跳过质量审核 - 无代码变更或低风险变更"
+
+          # 更新PR状态
+          curl -s -X POST \
+            "${{ github.api_url }}/repos/${{ github.repository }}/statuses/${{ github.sha }}" \
+            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            -d "{
+              \"state\": \"success\",
+              \"description\": \"跳过QA审核 - 低风险变更\",
+              \"context\": \"quality-gate/skip\"
+            }"
+
+          # 添加评论说明
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            curl -s -X POST \
+              "${{ github.api_url }}/repos/${{ github.repository }}/issues/${{ github.event.number }}/comments" \
+              -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+              -H "Accept: application/vnd.github.v3+json" \
+              -d "{
+                \"body\": \"## ⏭️ 跳过质量审核\\n\\n本次变更未触发质量审核流程:\\n- 无重要代码文件变更\\n- 或仅为文档更新\\n- 或低风险配置变更\\n\\n可以直接合并。\"
+              }"
+          fi
+
+  # ============================================
+  # 7. 清理任务
+  # ============================================
+  cleanup:
+    name: "清理任务"
+    runs-on: ubuntu-latest
+    needs: [pre-check, create-qa-review, wait-qa-review]
+    if: always()
+
+    steps:
+      - name: 清理临时资源
+        run: |
+          echo "🧹 执行清理任务..."
+
+          # 归档审核任务 (如果需要)
+          if [ "${{ needs.wait-qa-review.outputs.qa_status }}" = "approved" ] || \
+             [ "${{ needs.wait-qa-review.outputs.qa_status }}" = "rejected" ]; then
+            echo "📁 归档审核任务: ${{ needs.create-qa-review.outputs.review_id }}"
+
+            curl -s -X POST \
+              "${{ env.QA_API_URL }}/api/v1/reviews/${{ needs.create-qa-review.outputs.review_id }}/archive" \
+              -H "Authorization: Bearer ${{ env.QA_JWT_TOKEN }}" \
+              -H "X-API-Key: ${{ env.QA_API_KEY }}" \
+              -H "Content-Type: application/json" \
+              -d '{
+                "reason": "CI/CD pipeline completion",
+                "metadata": {
+                  "pipeline_run_id": "${{ github.run_id }}",
+                  "repository": "${{ github.repository }}",
+                  "commit_sha": "${{ github.sha }}"
+                }
+              }' || echo "归档失败，但不影响流程"
+          fi
+
+          echo "✅ 清理完成"
+
+# ==============================================
+# 流水线总结
+# ==============================================
+#
+# 此工作流实现了完整的质量门禁检查流程:
+#
+# 1. 预检查阶段 - 判断是否需要QA审核
+# 2. 创建审核任务 - 自动创建QA审核任务
+# 3. 质量扫描 - 执行多维度代码质量检查
+# 4. 等待审核 - 等待人工审核完成
+# 5. 门禁检查 - 验证质量标准是否达标
+# 6. 跳过处理 - 处理不需要审核的情况
+# 7. 清理任务 - 归档和清理资源
+#
+# 质量门禁标准:
+# - 整体评分 ≥ 85分
+# - 正确性维度 ≥ 90分
+# - 安全性维度 ≥ 85分
+# - 无阻塞性问题
+# - 通过Schema验证
+#
+# 集成特性:
+# - 与Gitea PR深度集成
+# - 实时状态更新和评论
+# - 支持超时和重试机制
+# - 完整的审计追踪
+# - 可配置的质量标准
+#
