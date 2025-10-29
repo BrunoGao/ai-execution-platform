@@ -7,7 +7,7 @@ requirement:
 
   metadata:
     source_document: docs/requirements/03-mvp-implementation-plan.md
-    source_section: Sprint 1: 核心功能开发
+    source_section: "Sprint 1: 核心功能开发"
     created_at: '2025-10-29T21:00:00Z'
     version: v1.1-enhanced
     author: Claude Code Assistant

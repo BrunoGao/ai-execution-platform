@@ -1,0 +1,541 @@
+# AI执行平台数据模型注册表
+
+## 📊 概述
+
+本文档注册了AI执行平台所有数据模型，包括数据表定义、字段说明、依赖关系和共享使用情况，为数据库设计和数据管理提供统一参考。
+
+## 🗃️ 数据模型分类
+
+### 1. 系统基础模型 (System Foundation Models)
+
+#### sys_tenant (租户表)
+```yaml
+name: sys_tenant
+source: REQ-EPIC-USER-001
+description: 多租户系统的租户信息管理
+shared_by: [所有EPIC]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  code: VARCHAR(64) UNIQUE NOT NULL
+  name: VARCHAR(255) NOT NULL
+  description: TEXT
+  status: VARCHAR(32) DEFAULT 'active'
+  settings: JSONB DEFAULT '{}'
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at: TIMESTAMPTZ
+indexes:
+  - uk_sys_tenant_code: UNIQUE(code)
+  - idx_sys_tenant_status: (status)
+```
+
+#### sys_user (用户表)
+```yaml
+name: sys_user
+source: REQ-EPIC-USER-001
+description: 用户基本信息和认证数据
+shared_by: [TASK, WORKFLOW, QA, AI, MONITOR, SECURITY, ANALYTICS]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  username: VARCHAR(64) UNIQUE NOT NULL
+  email: VARCHAR(255) UNIQUE NOT NULL
+  password_hash: VARCHAR(255) NOT NULL
+  full_name: VARCHAR(255)
+  avatar_url: VARCHAR(500)
+  status: VARCHAR(32) DEFAULT 'active'
+  last_login_at: TIMESTAMPTZ
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at: TIMESTAMPTZ
+indexes:
+  - uk_sys_user_username: UNIQUE(username)
+  - uk_sys_user_email: UNIQUE(email)
+  - idx_sys_user_tenant_id: (tenant_id)
+  - idx_sys_user_status: (status)
+```
+
+#### sys_role (角色表)
+```yaml
+name: sys_role
+source: REQ-EPIC-USER-001
+description: 用户角色定义
+shared_by: [所有EPIC]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  code: VARCHAR(64) NOT NULL
+  name: VARCHAR(255) NOT NULL
+  description: TEXT
+  permissions: JSONB DEFAULT '[]'
+  status: VARCHAR(32) DEFAULT 'active'
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at: TIMESTAMPTZ
+indexes:
+  - uk_sys_role_tenant_code: UNIQUE(tenant_id, code)
+  - idx_sys_role_status: (status)
+```
+
+#### sys_user_role (用户角色关联表)
+```yaml
+name: sys_user_role
+source: REQ-EPIC-USER-001
+description: 用户和角色多对多关联
+shared_by: [所有EPIC]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  user_id: BIGINT NOT NULL
+  role_id: BIGINT NOT NULL
+  assigned_by: BIGINT NOT NULL
+  assigned_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  expires_at: TIMESTAMPTZ
+indexes:
+  - uk_sys_user_role_user_role: UNIQUE(user_id, role_id)
+  - idx_sys_user_role_user_id: (user_id)
+  - idx_sys_user_role_role_id: (role_id)
+```
+
+### 2. 业务核心模型 (Business Core Models)
+
+#### task_item (任务项表)
+```yaml
+name: task_item
+source: REQ-EPIC-TASK-001
+description: 需求任务的核心数据模型
+shared_by: [WORKFLOW, AI, QA, MONITOR, ANALYTICS]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  project_id: BIGINT
+  code: VARCHAR(64) NOT NULL
+  title: VARCHAR(255) NOT NULL
+  description: TEXT
+  content: TEXT
+  type: VARCHAR(32) DEFAULT 'feature'
+  priority: VARCHAR(8) DEFAULT 'P2'
+  status: VARCHAR(32) DEFAULT 'todo'
+  assignee_id: BIGINT
+  creator_id: BIGINT NOT NULL
+  due_date: TIMESTAMPTZ
+  tags: TEXT[] DEFAULT '{}'
+  metadata: JSONB DEFAULT '{}'
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at: TIMESTAMPTZ
+indexes:
+  - uk_task_item_tenant_code: UNIQUE(tenant_id, code)
+  - idx_task_item_tenant_id: (tenant_id)
+  - idx_task_item_status: (status)
+  - idx_task_item_priority: (priority)
+  - idx_task_item_assignee: (assignee_id)
+  - idx_task_item_creator: (creator_id)
+  - gk_task_item_tags: GIN(tags)
+  - gk_task_item_metadata: GIN(metadata)
+```
+
+#### task_comment (任务评论表)
+```yaml
+name: task_comment
+source: REQ-EPIC-TASK-001
+description: 任务评论和讨论记录
+shared_by: [MONITOR, ANALYTICS]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  task_id: BIGINT NOT NULL
+  user_id: BIGINT NOT NULL
+  content: TEXT NOT NULL
+  parent_id: BIGINT
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at: TIMESTAMPTZ
+indexes:
+  - idx_task_comment_task_id: (task_id)
+  - idx_task_comment_user_id: (user_id)
+  - idx_task_comment_parent_id: (parent_id)
+  - idx_task_comment_created_at: (created_at)
+```
+
+### 3. 工作流模型 (Workflow Models)
+
+#### wf_definition (工作流定义表)
+```yaml
+name: wf_definition
+source: REQ-EPIC-WORKFLOW-001
+description: 工作流定义和配置
+shared_by: [AI, INTEGRATION, MONITOR, ANALYTICS]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  code: VARCHAR(64) NOT NULL
+  name: VARCHAR(255) NOT NULL
+  description: TEXT
+  version: VARCHAR(16) DEFAULT '1.0'
+  category: VARCHAR(64)
+  definition: JSONB NOT NULL
+  triggers: JSONB DEFAULT '[]'
+  status: VARCHAR(32) DEFAULT 'active'
+  creator_id: BIGINT NOT NULL
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at: TIMESTAMPTZ
+indexes:
+  - uk_wf_definition_tenant_code: UNIQUE(tenant_id, code)
+  - idx_wf_definition_status: (status)
+  - idx_wf_definition_category: (category)
+  - gk_wf_definition_definition: GIN(definition)
+```
+
+#### wf_instance (工作流实例表)
+```yaml
+name: wf_instance
+source: REQ-EPIC-WORKFLOW-001
+description: 工作流执行实例
+shared_by: [AI, QA, MONITOR, SECURITY, ANALYTICS]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  definition_id: BIGINT NOT NULL
+  code: VARCHAR(64) NOT NULL
+  title: VARCHAR(255) NOT NULL
+  status: VARCHAR(32) DEFAULT 'pending'
+  trigger_data: JSONB DEFAULT '{}'
+  context: JSONB DEFAULT '{}'
+  current_node: VARCHAR(64)
+  error_message: TEXT
+  started_at: TIMESTAMPTZ
+  completed_at: TIMESTAMPTZ
+  creator_id: BIGINT NOT NULL
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at: TIMESTAMPTZ
+indexes:
+  - uk_wf_instance_tenant_code: UNIQUE(tenant_id, code)
+  - idx_wf_instance_definition_id: (definition_id)
+  - idx_wf_instance_status: (status)
+  - idx_wf_instance_creator_id: (creator_id)
+  - idx_wf_instance_started_at: (started_at)
+```
+
+#### wf_node_execution (节点执行记录表)
+```yaml
+name: wf_node_execution
+source: REQ-EPIC-WORKFLOW-001
+description: 工作流节点执行记录
+shared_by: [MONITOR, ANALYTICS]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  instance_id: BIGINT NOT NULL
+  node_id: VARCHAR(64) NOT NULL
+  node_type: VARCHAR(32) NOT NULL
+  status: VARCHAR(32) DEFAULT 'pending'
+  input_data: JSONB DEFAULT '{}'
+  output_data: JSONB DEFAULT '{}'
+  error_message: TEXT
+  started_at: TIMESTAMPTZ
+  completed_at: TIMESTAMPTZ
+  duration_ms: INTEGER
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+indexes:
+  - uk_wf_node_execution_instance_node: UNIQUE(instance_id, node_id)
+  - idx_wf_node_execution_instance_id: (instance_id)
+  - idx_wf_node_execution_status: (status)
+  - idx_wf_node_execution_started_at: (started_at)
+```
+
+### 4. AI模型管理 (AI Models)
+
+#### ai_model (AI模型表)
+```yaml
+name: ai_model
+source: REQ-EPIC-AI-001
+description: AI模型注册和管理
+shared_by: [TASK, WORKFLOW, QA, ANALYTICS]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  code: VARCHAR(64) NOT NULL
+  name: VARCHAR(255) NOT NULL
+  description: TEXT
+  version: VARCHAR(16) DEFAULT '1.0'
+  model_type: VARCHAR(32) NOT NULL
+  framework: VARCHAR(32)
+  file_path: VARCHAR(500)
+  file_size: BIGINT
+  parameters: JSONB DEFAULT '{}'
+  performance_metrics: JSONB DEFAULT '{}'
+  status: VARCHAR(32) DEFAULT 'active'
+  creator_id: BIGINT NOT NULL
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at: TIMESTAMPTZ
+indexes:
+  - uk_ai_model_tenant_code: UNIQUE(tenant_id, code)
+  - idx_ai_model_type: (model_type)
+  - idx_ai_model_status: (status)
+  - idx_ai_model_creator_id: (creator_id)
+```
+
+#### ai_model_execution (模型执行记录表)
+```yaml
+name: ai_model_execution
+source: REQ-EPIC-AI-001
+description: AI模型执行历史记录
+shared_by: [MONITOR, ANALYTICS, SECURITY]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  model_id: BIGINT NOT NULL
+  execution_id: VARCHAR(64) UNIQUE NOT NULL
+  input_data: JSONB NOT NULL
+  output_data: JSONB
+  execution_time_ms: INTEGER
+  token_usage: JSONB DEFAULT '{}'
+  cost: DECIMAL(10,4)
+  status: VARCHAR(32) DEFAULT 'pending'
+  error_message: TEXT
+  user_id: BIGINT NOT NULL
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  completed_at: TIMESTAMPTZ
+indexes:
+  - uk_ai_model_execution_execution_id: UNIQUE(execution_id)
+  - idx_ai_model_execution_model_id: (model_id)
+  - idx_ai_model_execution_user_id: (user_id)
+  - idx_ai_model_execution_status: (status)
+  - idx_ai_model_execution_created_at: (created_at)
+```
+
+### 5. 质量审核模型 (QA Models)
+
+#### qa_review (质量审核表)
+```yaml
+name: qa_review
+source: REQ-EPIC-QA-001
+description: 质量审核记录
+shared_by: [TASK, AI, MONITOR, ANALYTICS]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  target_type: VARCHAR(32) NOT NULL
+  target_id: BIGINT NOT NULL
+  review_type: VARCHAR(32) NOT NULL
+  status: VARCHAR(32) DEFAULT 'pending'
+  score: DECIMAL(5,2)
+  feedback: TEXT
+  checklist_results: JSONB DEFAULT '{}'
+  reviewer_id: BIGINT NOT NULL
+  reviewed_at: TIMESTAMPTZ
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+indexes:
+  - uk_qa_review_target: UNIQUE(target_type, target_id, review_type)
+  - idx_qa_review_reviewer_id: (reviewer_id)
+  - idx_qa_review_status: (status)
+  - idx_qa_review_reviewed_at: (reviewed_at)
+```
+
+### 6. 配置管理模型 (Configuration Models)
+
+#### config_item (配置项表)
+```yaml
+name: config_item
+source: REQ-EPIC-CONFIG-001
+description: 系统配置项管理
+shared_by: [所有EPIC]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL DEFAULT 0
+  category: VARCHAR(64) NOT NULL
+  key: VARCHAR(255) NOT NULL
+  value: JSONB NOT NULL
+  data_type: VARCHAR(32) DEFAULT 'string'
+  description: TEXT
+  is_encrypted: BOOLEAN DEFAULT FALSE
+  is_system: BOOLEAN DEFAULT FALSE
+  version: INTEGER DEFAULT 1
+  created_by: BIGINT NOT NULL
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_by: BIGINT
+  updated_at: TIMESTAMPTZ
+indexes:
+  - uk_config_item_tenant_category_key: UNIQUE(tenant_id, category, key)
+  - idx_config_item_category: (category)
+  - idx_config_item_is_system: (is_system)
+```
+
+### 7. 集成平台模型 (Integration Models)
+
+#### integration_connector (连接器表)
+```yaml
+name: integration_connector
+source: REQ-EPIC-INTEGRATION-001
+description: 第三方系统集成连接器
+shared_by: [WORKFLOW, MONITOR, SECURITY]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  code: VARCHAR(64) NOT NULL
+  name: VARCHAR(255) NOT NULL
+  type: VARCHAR(32) NOT NULL
+  description: TEXT
+  config: JSONB NOT NULL
+  auth_config: JSONB DEFAULT '{}'
+  status: VARCHAR(32) DEFAULT 'active'
+  creator_id: BIGINT NOT NULL
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at: TIMESTAMPTZ
+indexes:
+  - uk_integration_connector_tenant_code: UNIQUE(tenant_id, code)
+  - idx_integration_connector_type: (type)
+  - idx_integration_connector_status: (status)
+```
+
+### 8. 监控模型 (Monitoring Models)
+
+#### monitor_metric (监控指标表)
+```yaml
+name: monitor_metric
+source: REQ-EPIC-MONITOR-001
+description: 系统监控指标
+shared_by: [所有EPIC]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL DEFAULT 0
+  metric_name: VARCHAR(255) NOT NULL
+  metric_type: VARCHAR(32) NOT NULL
+  value: DECIMAL(15,6) NOT NULL
+  unit: VARCHAR(32)
+  labels: JSONB DEFAULT '{}'
+  timestamp: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  source: VARCHAR(64)
+indexes:
+  - idx_monitor_metric_name_timestamp: (metric_name, timestamp)
+  - idx_monitor_metric_timestamp: (timestamp)
+  - gk_monitor_metric_labels: GIN(labels)
+```
+
+#### monitor_alert (告警记录表)
+```yaml
+name: monitor_alert
+source: REQ-EPIC-MONITOR-001
+description: 系统告警记录
+shared_by: [SECURITY, ANALYTICS]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL DEFAULT 0
+  alert_name: VARCHAR(255) NOT NULL
+  severity: VARCHAR(16) NOT NULL
+  status: VARCHAR(16) DEFAULT 'active'
+  message: TEXT NOT NULL
+  source: VARCHAR(64)
+  labels: JSONB DEFAULT '{}'
+  triggered_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  resolved_at: TIMESTAMPTZ
+  resolved_by: BIGINT
+indexes:
+  - idx_monitor_alert_status: (status)
+  - idx_monitor_alert_severity: (severity)
+  - idx_monitor_alert_triggered_at: (triggered_at)
+  - idx_monitor_alert_resolved_at: (resolved_at)
+```
+
+### 9. 安全模型 (Security Models)
+
+#### security_audit_log (安全审计日志表)
+```yaml
+name: security_audit_log
+source: REQ-EPIC-SECURITY-001
+description: 安全操作审计日志
+shared_by: [所有EPIC]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  user_id: BIGINT
+  action: VARCHAR(64) NOT NULL
+  resource_type: VARCHAR(64) NOT NULL
+  resource_id: VARCHAR(64)
+  ip_address: INET
+  user_agent: TEXT
+  request_data: JSONB
+  response_status: INTEGER
+  success: BOOLEAN NOT NULL DEFAULT TRUE
+  error_message: TEXT
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+indexes:
+  - idx_security_audit_log_tenant_id: (tenant_id)
+  - idx_security_audit_log_user_id: (user_id)
+  - idx_security_audit_log_action: (action)
+  - idx_security_audit_log_resource: (resource_type, resource_id)
+  - idx_security_audit_log_created_at: (created_at)
+```
+
+### 10. 分析模型 (Analytics Models)
+
+#### analytics_report (分析报告表)
+```yaml
+name: analytics_report
+source: REQ-EPIC-ANALYTICS-001
+description: 数据分析报告
+shared_by: [所有EPIC]
+fields:
+  id: BIGSERIAL PRIMARY KEY
+  tenant_id: BIGINT NOT NULL
+  code: VARCHAR(64) NOT NULL
+  title: VARCHAR(255) NOT NULL
+  description: TEXT
+  report_type: VARCHAR(32) NOT NULL
+  config: JSONB NOT NULL
+  data: JSONB DEFAULT '{}'
+  status: VARCHAR(32) DEFAULT 'active'
+  creator_id: BIGINT NOT NULL
+  created_at: TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  updated_at: TIMESTAMPTZ
+indexes:
+  - uk_analytics_report_tenant_code: UNIQUE(tenant_id, code)
+  - idx_analytics_report_type: (report_type)
+  - idx_analytics_report_status: (status)
+  - idx_analytics_report_creator_id: (creator_id)
+```
+
+## 📊 数据模型统计
+
+### 按模块统计
+| 模块 | 表数量 | 主要用途 |
+|------|--------|----------|
+| 系统基础 | 4 | 用户、角色、权限管理 |
+| 业务核心 | 2 | 任务管理和协作 |
+| 工作流 | 3 | 流程定义和执行 |
+| AI模型 | 2 | 模型管理和执行 |
+| 质量审核 | 1 | 质量控制和审核 |
+| 配置管理 | 1 | 系统配置 |
+| 集成平台 | 1 | 第三方集成 |
+| 监控 | 2 | 系统监控和告警 |
+| 安全 | 1 | 安全审计 |
+| 分析 | 1 | 数据分析和报表 |
+| **总计** | **20** | **完整业务覆盖** |
+
+### 按共享程度统计
+| 共享范围 | 表数量 | 说明 |
+|----------|--------|------|
+| 全局共享 | 8 | 被所有EPIC使用的基础表 |
+| 广泛共享 | 7 | 被多个EPIC使用的业务表 |
+| 专用 | 5 | 特定EPIC使用的专用表 |
+
+## 🔗 数据依赖关系
+
+### 核心依赖链
+```
+sys_tenant → [所有业务表]
+sys_user → [所有用户相关表]
+task_item → wf_instance → qa_review
+ai_model → ai_model_execution
+wf_definition → wf_instance → wf_node_execution
+```
+
+## 📋 数据迁移顺序
+
+1. **基础设施表**: sys_tenant, sys_user, sys_role, sys_user_role
+2. **配置表**: config_item
+3. **业务表**: task_item, task_comment
+4. **工作流表**: wf_definition, wf_instance, wf_node_execution
+5. **AI表**: ai_model, ai_model_execution
+6. **质量表**: qa_review
+7. **集成表**: integration_connector
+8. **监控表**: monitor_metric, monitor_alert
+9. **安全表**: security_audit_log
+10. **分析表**: analytics_report
+
+---
+
+*此数据模型注册表为AI执行平台提供完整的数据架构参考*
