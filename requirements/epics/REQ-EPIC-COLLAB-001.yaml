@@ -1,0 +1,84 @@
+requirement:
+  id: REQ-EPIC-COLLAB-001
+  title: 团队协作和沟通系统
+  type: functional
+  priority: P1
+  complexity: moderate
+
+  metadata:
+    source_document: docs/requirements/02-user-stories.md
+    source_section: Epic 4: 团队协作
+    created_at: '2025-10-29T21:00:00Z'
+    version: v1.0
+    author: Claude Code Assistant
+    epic: 团队协作平台
+    story_points: 5
+
+  content:
+    description: |
+      建立完整的团队协作和沟通系统，支持实时消息、
+      文件共享、讨论区、通知提醒等协作功能。
+      系统提供项目工作区、团队管理、权限控制等
+      企业级协作能力，确保团队成员高效协作。
+
+      核心功能包括：
+      - 实时消息和通知
+      - 文件共享和版本管理
+      - 讨论区和评论系统
+      - 团队工作区管理
+
+    features:
+      - 实时聊天和消息系统
+      - @提醒和通知推送
+      - 文件上传和共享
+      - 项目讨论区
+      - 团队日历和会议
+      - 活动时间线
+      - 在线状态显示
+
+  acceptance_criteria:
+    functional:
+      - 支持实时消息发送和接收，延迟 < 500ms
+      - 提供@用户提醒功能，支持邮件和站内通知
+      - 支持文件上传共享，单个文件最大20MB
+      - 提供项目讨论区，支持富文本和Markdown
+      - 实现团队日历，支持会议安排和提醒
+      - 记录团队活动时间线，支持筛选和搜索
+      - 显示团队成员在线状态和最后活跃时间
+
+    non_functional:
+      - 消息延迟 < 500ms
+      - 支持500+并发用户
+      - 文件上传成功率 > 99%
+      - 通知推送及时性 < 1分钟
+
+  technical:
+    requirements:
+      - 实时通信：WebSocket
+      - 消息队列：Redis Pub/Sub
+      - 文件存储：MinIO对象存储
+      - 数据库：PostgreSQL
+      - 前端：Vue3 + TypeScript
+      - 通知：邮件 + WebSocket推送
+
+  dependencies:
+    upstream_requirements: [REQ-EPIC-USER-001]
+    downstream_requirements: []
+    external_dependencies:
+      - 邮件通知服务
+      - MinIO对象存储
+
+  quality_attributes:
+    testability: high
+    maintainability: medium
+    clarity: high
+
+  success_metrics:
+    business_metrics:
+      - 团队沟通效率提升80%
+      - 信息传递准确率 > 95%
+      - 文件共享便利性提升100%
+    technical_metrics:
+      - 消息延迟 < 500ms
+      - 支持500+并发用户
+      - 文件上传成功率 > 99%

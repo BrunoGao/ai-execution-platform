@@ -1,0 +1,84 @@
+requirement:
+  id: REQ-EPIC-WORKFLOW-001
+  title: 工作流自动化引擎
+  type: functional
+  priority: P1
+  complexity: complex
+
+  metadata:
+    source_document: docs/requirements/01-platform-overview.md
+    source_section: 核心功能：自动化和集成
+    created_at: '2025-10-29T21:00:00Z'
+    version: v1.0
+    author: Claude Code Assistant
+    epic: 工作流自动化
+    story_points: 7
+
+  content:
+    description: |
+      构建强大的工作流自动化引擎，支持可视化流程设计、
+      条件判断、循环执行、外部系统集成等功能。
+      引擎采用事件驱动架构，支持复杂业务流程的
+      自动化执行，提高工作效率和流程标准化。
+
+      核心功能包括：
+      - 可视化流程设计器
+      - 条件分支和循环控制
+      - 外部系统集成
+      - 流程执行监控
+
+    features:
+      - 拖拽式流程设计器
+      - 条件判断和分支节点
+      - 循环和迭代控制
+      - 定时任务调度
+      - 第三方API集成
+      - 流程模板库
+      - 执行历史追踪
+
+  acceptance_criteria:
+    functional:
+      - 提供拖拽式可视化流程设计器
+      - 支持条件分支（IF/ELSE）和循环（WHILE/FOR）
+      - 实现定时任务调度，支持Cron表达式
+      - 支持第三方API集成，包括认证和参数映射
+      - 提供流程模板库，支持快速创建常用流程
+      - 记录详细执行历史，支持执行回溯和调试
+      - 提供流程执行监控面板，实时显示执行状态
+
+    non_functional:
+      - 流程设计器响应时间 < 200ms
+      - 支持100+并发流程执行
+      - 流程执行成功率 > 95%
+      - 系统可用性 > 99.5%
+
+  technical:
+    requirements:
+      - 流程引擎：Python业务流程引擎
+      - 前端：Vue3 + 拖拽组件库
+      - 调度：Celery定时任务
+      - 集成：RESTful API + Webhook
+      - 数据库：PostgreSQL存储流程定义
+      - 监控：Prometheus流程指标
+
+  dependencies:
+    upstream_requirements: [REQ-EPIC-INFRA-001, REQ-EPIC-AI-002]
+    downstream_requirements: []
+    external_dependencies:
+      - 第三方API服务
+      - Webhook接收服务
+
+  quality_attributes:
+    testability: medium
+    maintainability: medium
+    clarity: high
+
+  success_metrics:
+    business_metrics:
+      - 流程自动化率提升90%
+      - 人工操作减少70%
+      - 流程执行效率提升200%
+    technical_metrics:
+      - 支持100+并发流程
+      - 流程执行成功率 > 95%
+      - 流程设计器响应 < 200ms

@@ -1,0 +1,240 @@
+# AI执行平台需求索引
+
+metadata:
+  version: v1.0
+  created_at: '2025-10-29T21:00:00Z'
+  updated_at: '2025-10-29T21:00:00Z'
+  total_requirements: 16
+  author: Claude Code Assistant
+
+categories:
+  epic:
+    count: 16
+    directory: epics/
+    description: Epic级核心需求，定义主要功能模块
+
+  story:
+    count: 0
+    directory: stories/
+    description: 用户故事，从用户角度描述具体功能
+
+  technical:
+    count: 0
+    directory: technical/
+    description: 技术需求，定义技术实现细节
+
+  implementation:
+    count: 0
+    directory: implementation/
+    description: 实施需求，定义部署和运维要求
+
+requirements:
+  # AI执行引擎
+  - id: REQ-EPIC-AI-001
+    title: Prompt契约管理系统
+    category: epic
+    priority: P0
+    complexity: complex
+    module: AI执行引擎
+    file: epics/REQ-EPIC-AI-001.yaml
+    status: draft
+
+  - id: REQ-EPIC-AI-002
+    title: AI任务执行调度器
+    category: epic
+    priority: P0
+    complexity: complex
+    module: AI执行引擎
+    file: epics/REQ-EPIC-AI-002.yaml
+    status: draft
+
+  - id: REQ-EPIC-AI-003
+    title: 执行结果验证器
+    category: epic
+    priority: P1
+    complexity: moderate
+    module: AI执行引擎
+    file: epics/REQ-EPIC-AI-003.yaml
+    status: draft
+
+  - id: REQ-EPIC-AI-004
+    title: AI执行过程追踪器
+    category: epic
+    priority: P1
+    complexity: moderate
+    module: AI执行引擎
+    file: epics/REQ-EPIC-AI-004.yaml
+    status: draft
+
+  # 用户管理
+  - id: REQ-EPIC-USER-001
+    title: 用户认证和权限管理系统
+    category: epic
+    priority: P0
+    complexity: complex
+    module: 用户管理
+    file: epics/REQ-EPIC-USER-001.yaml
+    status: draft
+
+  # 需求任务管理
+  - id: REQ-EPIC-TASK-001
+    title: 需求创建和管理系统
+    category: epic
+    priority: P0
+    complexity: moderate
+    module: 需求任务管理
+    file: epics/REQ-EPIC-TASK-001.yaml
+    status: draft
+
+  - id: REQ-EPIC-TASK-002
+    title: 任务分解和分配系统
+    category: epic
+    priority: P1
+    complexity: moderate
+    module: 需求任务管理
+    file: epics/REQ-EPIC-TASK-002.yaml
+    status: draft
+
+  # 质量审核
+  - id: REQ-EPIC-QA-001
+    title: 质量审核工作流系统
+    category: epic
+    priority: P0
+    complexity: complex
+    module: 质量审核
+    file: epics/REQ-EPIC-QA-001.yaml
+    status: draft
+
+  # 基础架构
+  - id: REQ-EPIC-INFRA-001
+    title: 后端API服务架构
+    category: epic
+    priority: P0
+    complexity: complex
+    module: 基础架构
+    file: epics/REQ-EPIC-INFRA-001.yaml
+    status: draft
+
+  # 监控告警
+  - id: REQ-EPIC-MONITOR-001
+    title: 系统监控告警平台
+    category: epic
+    priority: P1
+    complexity: moderate
+    module: 监控告警
+    file: epics/REQ-EPIC-MONITOR-001.yaml
+    status: draft
+
+  # 团队协作
+  - id: REQ-EPIC-COLLAB-001
+    title: 团队协作和沟通系统
+    category: epic
+    priority: P1
+    complexity: moderate
+    module: 团队协作
+    file: epics/REQ-EPIC-COLLAB-001.yaml
+    status: draft
+
+  # 工作流自动化
+  - id: REQ-EPIC-WORKFLOW-001
+    title: 工作流自动化引擎
+    category: epic
+    priority: P1
+    complexity: complex
+    module: 工作流自动化
+    file: epics/REQ-EPIC-WORKFLOW-001.yaml
+    status: draft
+
+  # 数据分析
+  - id: REQ-EPIC-ANALYTICS-001
+    title: 数据分析和报表系统
+    category: epic
+    priority: P1
+    complexity: moderate
+    module: 数据分析
+    file: epics/REQ-EPIC-ANALYTICS-001.yaml
+    status: draft
+
+  # 配置管理
+  - id: REQ-EPIC-CONFIG-001
+    title: 系统配置管理平台
+    category: epic
+    priority: P1
+    complexity: moderate
+    module: 配置管理
+    file: epics/REQ-EPIC-CONFIG-001.yaml
+    status: draft
+
+  # 安全合规
+  - id: REQ-EPIC-SECURITY-001
+    title: 安全防护和合规管理系统
+    category: epic
+    priority: P0
+    complexity: complex
+    module: 安全合规
+    file: epics/REQ-EPIC-SECURITY-001.yaml
+    status: draft
+
+  # 集成管理
+  - id: REQ-EPIC-INTEGRATION-001
+    title: 第三方集成和API管理平台
+    category: epic
+    priority: P1
+    complexity: complex
+    module: 集成管理
+    file: epics/REQ-EPIC-INTEGRATION-001.yaml
+    status: draft
+
+statistics:
+  by_priority:
+    P0: 6  # 高优先级
+    P1: 10 # 中优先级
+
+  by_complexity:
+    complex: 7    # 复杂
+    moderate: 9   # 中等
+
+  by_module:
+    AI执行引擎: 4
+    用户管理: 1
+    需求任务管理: 2
+    质量审核: 1
+    基础架构: 1
+    监控告警: 1
+    团队协作: 1
+    工作流自动化: 1
+    数据分析: 1
+    配置管理: 1
+    安全合规: 1
+    集成管理: 1
+
+  total_story_points: 97
+
+development_phases:
+  phase_1:
+    name: MVP核心功能
+    duration: "8-10周"
+    priorities: [P0]
+    requirements:
+      - REQ-EPIC-INFRA-001
+      - REQ-EPIC-USER-001
+      - REQ-EPIC-SECURITY-001
+      - REQ-EPIC-AI-001
+      - REQ-EPIC-AI-002
+      - REQ-EPIC-TASK-001
+      - REQ-EPIC-QA-001
+
+  phase_2:
+    name: 功能完善
+    duration: "4-6周"
+    priorities: [P1]
+    requirements:
+      - REQ-EPIC-AI-003
+      - REQ-EPIC-AI-004
+      - REQ-EPIC-TASK-002
+      - REQ-EPIC-MONITOR-001
+      - REQ-EPIC-COLLAB-001
+      - REQ-EPIC-WORKFLOW-001
+      - REQ-EPIC-ANALYTICS-001
+      - REQ-EPIC-CONFIG-001
+      - REQ-EPIC-INTEGRATION-001
