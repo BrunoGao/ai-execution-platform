@@ -1,0 +1,533 @@
+{
+  "contract_id": "CTR-REQ-EPIC-AI-001",
+  "requirement_id": "REQ-EPIC-AI-001",
+  "title": "Prompt契约管理系统执行契约",
+  "version": "1.0",
+  "created_at": "2025-10-29T22:30:00Z",
+  "status": "ready_for_execution",
+
+  "executive_summary": {
+    "objective": "构建企业级Prompt契约治理与质量管控平台",
+    "scope": "模板管理、版本控制、权限治理、安全执行",
+    "estimated_duration": "6-8周",
+    "team_size": "4-6人",
+    "budget_points": 13
+  },
+
+  "task_breakdown": [
+    {
+      "task_id": "T-FE-REQ-EPIC-AI-001",
+      "title": "Prompt契约管理前端界面",
+      "type": "frontend",
+      "priority": "P0",
+      "estimated_hours": 120,
+      "assignee_role": "Frontend Developer",
+
+      "subtasks": [
+        {
+          "subtask_id": "T-FE-REQ-EPIC-AI-001-01",
+          "title": "可视化Prompt编辑器组件",
+          "description": "基于Quill.js和Monaco Editor实现富文本+代码双模式编辑器",
+          "acceptance_criteria": [
+            "支持Markdown语法高亮",
+            "实时预览功能",
+            "参数变量高亮显示",
+            "自动保存功能",
+            "编辑响应时间 < 200ms"
+          ],
+          "technical_requirements": {
+            "framework": "Vue3 + TypeScript",
+            "components": ["Quill.js", "Monaco Editor", "Element Plus"],
+            "deliverables": [
+              "src/components/PromptEditor.vue",
+              "src/components/PreviewPane.vue",
+              "src/utils/templateValidator.js"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-FE-REQ-EPIC-AI-001-02",
+          "title": "模板管理界面",
+          "description": "模板列表、分类、搜索、标签管理界面",
+          "acceptance_criteria": [
+            "支持分页显示模板列表",
+            "多维度筛选功能",
+            "拖拽排序功能",
+            "批量操作支持",
+            "响应式设计适配移动端"
+          ],
+          "technical_requirements": {
+            "framework": "Vue3 + TypeScript",
+            "state_management": "Pinia",
+            "deliverables": [
+              "src/views/TemplateManagement.vue",
+              "src/components/TemplateCard.vue",
+              "src/components/FilterPanel.vue"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-FE-REQ-EPIC-AI-001-03",
+          "title": "版本控制界面",
+          "description": "版本历史、对比、回滚功能界面",
+          "acceptance_criteria": [
+            "可视化版本时间线",
+            "版本差异对比显示",
+            "一键回滚功能",
+            "版本标签和备注",
+            "冲突解决界面"
+          ],
+          "technical_requirements": {
+            "framework": "Vue3 + TypeScript",
+            "components": ["Monaco Editor Diff", "Timeline"],
+            "deliverables": [
+              "src/views/VersionControl.vue",
+              "src/components/VersionDiff.vue",
+              "src/components/VersionTimeline.vue"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-FE-REQ-EPIC-AI-001-04",
+          "title": "权限控制界面",
+          "description": "用户权限管理、审批流程界面",
+          "acceptance_criteria": [
+            "角色权限矩阵配置",
+            "审批流程可视化",
+            "权限申请和审批界面",
+            "操作日志查看",
+            "批量权限分配"
+          ],
+          "technical_requirements": {
+            "framework": "Vue3 + TypeScript",
+            "ui_library": "Element Plus",
+            "deliverables": [
+              "src/views/PermissionManagement.vue",
+              "src/components/ApprovalWorkflow.vue",
+              "src/components/RoleMatrix.vue"
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "task_id": "T-API-REQ-EPIC-AI-001",
+      "title": "Prompt契约管理API服务",
+      "type": "backend",
+      "priority": "P0",
+      "estimated_hours": 160,
+      "assignee_role": "Backend Developer",
+
+      "subtasks": [
+        {
+          "subtask_id": "T-API-REQ-EPIC-AI-001-01",
+          "title": "模板管理API",
+          "description": "模板CRUD操作、分类管理API",
+          "acceptance_criteria": [
+            "RESTful API设计规范",
+            "参数校验和错误处理",
+            "API响应时间 < 100ms",
+            "支持批量操作",
+            "完整的API文档"
+          ],
+          "technical_requirements": {
+            "framework": "FastAPI + Pydantic",
+            "database": "PostgreSQL + SQLAlchemy",
+            "endpoints": [
+              "POST /api/v1/prompts/create",
+              "GET /api/v1/prompts",
+              "GET /api/v1/prompts/{id}",
+              "PUT /api/v1/prompts/{id}",
+              "DELETE /api/v1/prompts/{id}"
+            ],
+            "deliverables": [
+              "src/api/routers/prompts.py",
+              "src/schemas/prompt_schemas.py",
+              "src/services/prompt_service.py",
+              "tests/test_prompts_api.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-API-REQ-EPIC-AI-001-02",
+          "title": "版本控制API",
+          "description": "模板版本管理、对比、回滚API",
+          "acceptance_criteria": [
+            "原子性版本操作",
+            "版本差异算法优化",
+            "回滚操作事务支持",
+            "版本存储压缩",
+            "并发版本冲突处理"
+          ],
+          "technical_requirements": {
+            "framework": "FastAPI + Pydantic",
+            "version_control": "Git integration",
+            "endpoints": [
+              "POST /api/v1/prompts/{id}/version",
+              "GET /api/v1/prompts/{id}/versions",
+              "GET /api/v1/prompts/{id}/diff",
+              "POST /api/v1/prompts/{id}/rollback"
+            ],
+            "deliverables": [
+              "src/api/routers/versions.py",
+              "src/services/version_service.py",
+              "src/utils/diff_algorithm.py",
+              "tests/test_versions_api.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-API-REQ-EPIC-AI-001-03",
+          "title": "权限认证API",
+          "description": "用户认证、权限控制API",
+          "acceptance_criteria": [
+            "JWT Token认证",
+            "RBAC权限模型",
+            "API访问频率限制",
+            "权限缓存优化",
+            "安全审计日志"
+          ],
+          "technical_requirements": {
+            "framework": "FastAPI + Pydantic",
+            "auth_library": "python-jose",
+            "cache": "Redis",
+            "endpoints": [
+              "POST /api/v1/auth/login",
+              "POST /api/v1/auth/refresh",
+              "GET /api/v1/auth/permissions",
+              "POST /api/v1/auth/approve"
+            ],
+            "deliverables": [
+              "src/api/routers/auth.py",
+              "src/middleware/auth_middleware.py",
+              "src/services/permission_service.py",
+              "tests/test_auth_api.py"
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "task_id": "T-BE-REQ-EPIC-AI-001",
+      "title": "模板引擎和业务逻辑",
+      "type": "backend",
+      "priority": "P0",
+      "estimated_hours": 140,
+      "assignee_role": "Backend Developer",
+
+      "subtasks": [
+        {
+          "subtask_id": "T-BE-REQ-EPIC-AI-001-01",
+          "title": "模板渲染引擎",
+          "description": "基于Jinja2的模板参数化渲染引擎",
+          "acceptance_criteria": [
+            "支持复杂数据结构参数",
+            "模板语法校验",
+            "渲染性能优化",
+            "错误信息友好提示",
+            "沙箱执行环境"
+          ],
+          "technical_requirements": {
+            "engine": "Jinja2",
+            "security": "Sandbox execution",
+            "performance": "< 100ms渲染时间",
+            "deliverables": [
+              "src/services/template_engine.py",
+              "src/services/sandbox_executor.py",
+              "src/utils/validator.py",
+              "tests/test_template_engine.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-BE-REQ-EPIC-AI-001-02",
+          "title": "版本管理系统",
+          "description": "基于Git的版本控制和差异计算",
+          "acceptance_criteria": [
+            "增量版本存储",
+            "高效差异算法",
+            "分支合并支持",
+            "冲突自动检测",
+            "版本压缩存储"
+          ],
+          "technical_requirements": {
+            "version_control": "GitPython",
+            "diff_algorithm": "Myers diff",
+            "storage": "Compressed delta",
+            "deliverables": [
+              "src/services/git_version_manager.py",
+              "src/services/diff_calculator.py",
+              "src/utils/compression.py",
+              "tests/test_version_manager.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-BE-REQ-EPIC-AI-001-03",
+          "title": "安全扫描服务",
+          "description": "模板内容安全检查和注入防护",
+          "acceptance_criteria": [
+            "恶意代码检测",
+            "注入攻击防护",
+            "敏感信息识别",
+            "安全规则引擎",
+            "实时威胁情报"
+          ],
+          "technical_requirements": {
+            "security_scanner": "Custom rules + YARA",
+            "sandbox": "Restricted execution",
+            "ai_detection": "Pattern recognition",
+            "deliverables": [
+              "src/services/security_scanner.py",
+              "src/services/injection_protector.py",
+              "src/utils/threat_detector.py",
+              "tests/test_security.py"
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "task_id": "T-DB-REQ-EPIC-AI-001",
+      "title": "数据库设计和持久化层",
+      "type": "database",
+      "priority": "P0",
+      "estimated_hours": 80,
+      "assignee_role": "Database Engineer",
+
+      "subtasks": [
+        {
+          "subtask_id": "T-DB-REQ-EPIC-AI-001-01",
+          "title": "数据库表结构设计",
+          "description": "模板、版本、用户权限相关表设计",
+          "acceptance_criteria": [
+            "规范化数据库设计",
+            "索引优化查询性能",
+            "外键约束数据一致性",
+            "支持事务回滚",
+            "备份恢复策略"
+          ],
+          "technical_requirements": {
+            "database": "PostgreSQL 14+",
+            "orm": "SQLAlchemy 2.0",
+            "migration": "Alembic",
+            "deliverables": [
+              "migrations/versions/001_create_prompts_table.py",
+              "migrations/versions/002_create_versions_table.py",
+              "migrations/versions/003_create_permissions_table.py",
+              "src/models/prompt.py",
+              "src/models/version.py",
+              "src/models/permission.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-DB-REQ-EPIC-AI-001-02",
+          "title": "数据访问层开发",
+          "description": "Repository模式和数据访问对象",
+          "acceptance_criteria": [
+            "统一数据访问接口",
+            "查询性能优化",
+            "连接池管理",
+            "事务自动管理",
+            "缓存策略实现"
+          ],
+          "technical_requirements": {
+            "pattern": "Repository + Unit of Work",
+            "cache": "Redis",
+            "pool": "SQLAlchemy Pool",
+            "deliverables": [
+              "src/repositories/prompt_repository.py",
+              "src/repositories/version_repository.py",
+              "src/repositories/user_repository.py",
+              "src/database/session.py"
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "task_id": "T-OPS-REQ-EPIC-AI-001",
+      "title": "运维和集成服务",
+      "type": "devops",
+      "priority": "P1",
+      "estimated_hours": 100,
+      "assignee_role": "DevOps Engineer",
+
+      "subtasks": [
+        {
+          "subtask_id": "T-OPS-REQ-EPIC-AI-001-01",
+          "title": "容器化部署",
+          "description": "Docker容器化和K8s部署配置",
+          "acceptance_criteria": [
+            "多环境容器化支持",
+            "自动化CI/CD流水线",
+            "健康检查和监控",
+            "日志聚合和分析",
+            "快速回滚机制"
+          ],
+          "technical_requirements": {
+            "containerization": "Docker + Docker Compose",
+            "orchestration": "Kubernetes",
+            "ci_cd": "GitHub Actions",
+            "monitoring": "Prometheus + Grafana",
+            "deliverables": [
+              "Dockerfile",
+              "docker-compose.yml",
+              "k8s/deployment.yaml",
+              "k8s/service.yaml",
+              ".github/workflows/ci.yml"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-OPS-REQ-EPIC-AI-001-02",
+          "title": "外部服务集成",
+          "description": "Claude API、Git、MinIO集成配置",
+          "acceptance_criteria": [
+            "Claude API调用封装",
+            "Git仓库自动化操作",
+            "MinIO文件存储管理",
+            "Redis缓存配置",
+            "服务降级和熔断"
+          ],
+          "technical_requirements": {
+            "api_client": "httpx + asyncio",
+            "git_client": "GitPython",
+            "storage_client": "minio-py",
+            "cache_client": "redis-py",
+            "deliverables": [
+              "src/external/claude_client.py",
+              "src/external/git_client.py",
+              "src/external/minio_client.py",
+              "src/external/redis_client.py"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+
+  "quality_gates": [
+    {
+      "gate_name": "代码质量门禁",
+      "criteria": [
+        "代码覆盖率 > 85%",
+        "静态代码分析通过",
+        "安全扫描无高危漏洞",
+        "性能测试通过",
+        "文档完整性 > 90%"
+      ],
+      "automated_checks": [
+        "pytest coverage",
+        "sonarqube analysis",
+        "bandit security scan",
+        "locust performance test",
+        "sphinx documentation check"
+      ]
+    },
+    {
+      "gate_name": "功能验收门禁",
+      "criteria": [
+        "所有功能测试用例通过",
+        "用户验收测试通过",
+        "兼容性测试通过",
+        "安全测试通过",
+        "性能指标达标"
+      ],
+      "manual_reviews": [
+        "Product Owner Acceptance",
+        "Security Team Review",
+        "Performance Team Sign-off"
+      ]
+    }
+  ],
+
+  "success_metrics": {
+    "technical_kpis": {
+      "api_response_time": "< 100ms (P95)",
+      "system_availability": "> 99.9%",
+      "template_rendering_success_rate": "> 99.9%",
+      "concurrent_user_support": "> 1000",
+      "data_consistency": "100%"
+    },
+    "business_kpis": {
+      "prompt_creation_efficiency": "+80%",
+      "contract_reuse_rate": "> 90%",
+      "ai_execution_consistency": "+95%",
+      "approval_cycle_time": "< 10 minutes",
+      "user_adoption_rate": "> 95%"
+    },
+    "quality_metrics": {
+      "defect_density": "< 1 per KLOC",
+      "customer_satisfaction": "> 4.5/5",
+      "training_completion_rate": "> 90%",
+      "security_incident_rate": "0"
+    }
+  },
+
+  "risk_mitigation": {
+    "technical_risks": [
+      {
+        "risk": "模板注入攻击",
+        "probability": "Low",
+        "impact": "High",
+        "mitigation": "沙箱执行 + 参数校验 + 安全扫描"
+      },
+      {
+        "risk": "大版本管理性能问题",
+        "probability": "Medium",
+        "impact": "Medium",
+        "mitigation": "增量存储 + 压缩算法 + 缓存优化"
+      }
+    ],
+    "business_risks": [
+      {
+        "risk": "用户采用率低",
+        "probability": "Low",
+        "impact": "High",
+        "mitigation": "简化操作流程 + 提供模板库 + 培训支持"
+      }
+    ]
+  },
+
+  "dependencies": {
+    "upstream": [
+      "REQ-EPIC-INFRA-001",
+      "REQ-EPIC-USER-001",
+      "REQ-EPIC-SECURITY-001"
+    ],
+    "downstream": [
+      "REQ-EPIC-AI-002",
+      "REQ-EPIC-AI-003",
+      "REQ-EPIC-QA-001"
+    ],
+    "external_services": [
+      "Claude API",
+      "Git Service",
+      "MinIO Storage",
+      "Redis Cache"
+    ]
+  },
+
+  "communication_plan": {
+    "stakeholders": [
+      "Product Manager",
+      "Development Team",
+      "Security Team",
+      "QA Team",
+      "DevOps Team"
+    ],
+    "reporting_frequency": "Weekly",
+    "milestone_reviews": [
+      "Frontend MVP Completion (Week 3)",
+      "Backend API Completion (Week 5)",
+      "Integration Testing Start (Week 6)",
+      "Production Deployment (Week 8)"
+    ]
+  }
+}
