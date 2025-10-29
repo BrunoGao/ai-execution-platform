@@ -8,7 +8,7 @@ requirement:
   metadata:
     source_document: docs/requirements/03-mvp-implementation-plan.md
     source_section: Sprint 1: 核心功能开发
-    created_at: '2025-2025-10-29T21:00:00Z'
+    created_at: '2025-10-29T21:00:00Z'
     version: v1.0
     author: Claude Code Assistant
     epic: 需求管理平台
