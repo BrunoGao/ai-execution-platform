@@ -7,35 +7,42 @@ graph TD
     %% 基础设施层
     USER[USER-001<br/>用户认证] --> ALL[所有其他EPIC]
     CONFIG[CONFIG-001<br/>配置管理] --> ALL
+    INFRA[INFRA-001<br/>基础设施] --> ALL
 
     %% 核心业务层
-    TASK[TASK-001<br/>需求管理] --> WORKFLOW[WORKFLOW-001<br/>工作流引擎]
+    TASK[TASK-001<br/>需求管理] --> TASK2[TASK-002<br/>智能分解]
+    TASK --> WORKFLOW[WORKFLOW-001<br/>工作流引擎]
+    TASK --> COLLAB[COLLAB-001<br/>团队协作]
     TASK --> QA[QA-001<br/>质量审核]
-    TASK --> AI[AI-001<br/>AI模型管理]
+
+    %% AI任务依赖
+    TASK2 --> AI2[AI-002<br/>执行调度器]
+    AI2 --> AI3[AI-003<br/>结果验证器]
+    AI2 --> AI4[AI-004<br/>过程追踪器]
 
     %% 工作流依赖链
+    WORKFLOW --> AI1[AI-001<br/>AI模型管理]
     WORKFLOW --> INTEGRATION[INTEGRATION-001<br/>集成平台]
-    WORKFLOW --> MONITOR[MONITOR-001<br/>监控告警]
 
     %% AI能力依赖
-    AI --> TASK
-    AI --> WORKFLOW
-    AI --> QA
-    AI --> ANALYTICS[ANALYTICS-001<br/>数据分析]
+    AI1 --> TASK
+    AI1 --> WORKFLOW
+    AI1 --> QA
+    AI1 --> ANALYTICS[ANALYTICS-001<br/>数据分析]
 
     %% 质量保证依赖
     QA --> TASK
-    QA --> AI
+    QA --> AI3
     QA --> SECURITY[SECURITY-001<br/>安全防护]
 
     %% 监控和安全依赖
-    MONITOR --> ALL
+    MONITOR[MONITOR-001<br/>监控告警] --> ALL
     SECURITY --> ALL
 
     %% 数据分析依赖
     ANALYTICS --> TASK
     ANALYTICS --> WORKFLOW
-    ANALYTICS --> AI
+    ANALYTICS --> AI1
     ANALYTICS --> QA
 
     %% 样式定义
@@ -44,26 +51,32 @@ graph TD
     classDef extended fill:#e8f5e8
     classDef support fill:#fff3e0
 
-    class USER,CONFIG infrastructure
-    class TASK,WORKFLOW core
-    class AI,QA,INTEGRATION,ANALYTICS extended
+    class USER,CONFIG,INFRA infrastructure
+    class TASK,TASK2,WORKFLOW,COLLAB,QA core
+    class AI1,AI2,AI3,AI4,INTEGRATION,ANALYTICS extended
     class MONITOR,SECURITY support
 ```
 
 ## 🔗 详细依赖矩阵
 
-| EPIC | USER-001 | CONFIG-001 | TASK-001 | WORKFLOW-001 | QA-001 | AI-001 | INTEGRATION-001 | MONITOR-001 | SECURITY-001 | ANALYTICS-001 |
-|------|----------|------------|----------|--------------|--------|--------|------------------|-------------|---------------|----------------|
-| **USER-001** | - | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **CONFIG-001** | ❌ | - | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **TASK-001** | ✅ | ✅ | - | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **WORKFLOW-001** | ✅ | ✅ | ✅ | - | ❌ | ❌ | ✅ | ✅ | ❌ | ❌ |
-| **QA-001** | ✅ | ✅ | ✅ | ❌ | - | ✅ | ❌ | ❌ | ✅ | ❌ |
-| **AI-001** | ✅ | ✅ | ✅ | ✅ | ❌ | - | ❌ | ❌ | ❌ | ✅ |
-| **INTEGRATION-001** | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | - | ❌ | ❌ | ❌ |
-| **MONITOR-001** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | - | ❌ | ✅ |
-| **SECURITY-001** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | - | ❌ |
-| **ANALYTICS-001** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | - |
+| EPIC | USER | CONFIG | INFRA | TASK | TASK2 | WORKFLOW | COLLAB | QA | AI1 | AI2 | AI3 | AI4 | INTEGRATION | MONITOR | SECURITY | ANALYTICS |
+|------|------|---------|-------|------|-------|----------|--------|----|-----|-----|-----|-----|-------------|---------|----------|-----------|
+| **USER-001** | - | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **CONFIG-001** | ❌ | - | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **INFRA-001** | ❌ | ❌ | - | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **TASK-001** | ✅ | ✅ | ✅ | - | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **TASK-002** | ✅ | ✅ | ✅ | ✅ | - | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **WORKFLOW-001** | ✅ | ✅ | ✅ | ✅ | ❌ | - | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ |
+| **COLLAB-001** | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | - | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **QA-001** | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | - | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| **AI-001** | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | - | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| **AI-002** | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | - | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| **AI-003** | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | - | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **AI-004** | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | - | ❌ | ❌ | ❌ | ❌ |
+| **INTEGRATION-001** | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | - | ❌ | ❌ | ❌ |
+| **MONITOR-001** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | - | ❌ | ✅ |
+| **SECURITY-001** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | - | ❌ |
+| **ANALYTICS-001** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | - |
 
 **图例**: ✅ = 强依赖 | ❌ = 无直接依赖
 
@@ -72,40 +85,52 @@ graph TD
 ### Level 0: 基础设施依赖 (Foundation Layer)
 - **USER-001**: 用户认证和权限管理 - 所有其他模块的认证基础
 - **CONFIG-001**: 配置管理 - 提供全局配置能力
+- **INFRA-001**: 基础设施管理 - 提供基础设施资源管理
 
 ### Level 1: 核心业务依赖 (Core Business Layer)
-- **TASK-001**: 需求管理 - 依赖用户和配置，是工作流的基础
-- **WORKFLOW-001**: 工作流引擎 - 依赖用户、配置、任务管理
+- **TASK-001**: 需求管理 - 依赖用户、配置、基础设施，是核心业务基础
+- **TASK-002**: 智能任务分解 - 依赖任务管理，提供AI驱动的任务优化
+- **WORKFLOW-001**: 工作流引擎 - 依赖基础设施、任务管理，提供流程自动化
+- **COLLAB-001**: 团队协作 - 依赖基础设施、任务管理，提供团队协作能力
+- **QA-001**: 质量审核 - 依赖基础设施、任务管理，提供质量保证
 
-### Level 2: 扩展业务依赖 (Extended Business Layer)
-- **QA-001**: 质量审核 - 依赖任务管理和AI能力
-- **AI-001**: AI模型管理 - 依赖用户、配置、任务、工作流
-- **INTEGRATION-001**: 集成平台 - 依赖用户、配置、工作流
+### Level 2: AI能力依赖 (AI Capabilities Layer)
+- **AI-001**: AI模型管理 - 依赖基础设施、工作流，提供AI模型管理
+- **AI-002**: AI执行调度器 - 依赖任务分解，提供AI任务调度执行
+- **AI-003**: 执行结果验证器 - 依赖AI调度器，提供AI质量验证
+- **AI-004**: AI执行过程追踪器 - 依赖AI调度器，提供AI过程监控
 
-### Level 3: 支撑服务依赖 (Support Services Layer)
-- **MONITOR-001**: 监控告警 - 依赖所有业务模块进行监控
-- **SECURITY-001**: 安全防护 - 依赖所有模块提供安全保护
-- **ANALYTICS-001**: 数据分析 - 依赖所有业务模块的数据
+### Level 3: 扩展服务依赖 (Extension Services Layer)
+- **INTEGRATION-001**: 集成平台 - 依赖基础设施、工作流，提供第三方集成
+- **MONITOR-001**: 监控告警 - 依赖基础设施，监控所有业务模块
+- **SECURITY-001**: 安全防护 - 依赖基础设施，为所有模块提供安全保护
+- **ANALYTICS-001**: 数据分析 - 依赖基础设施、AI模型管理，提供数据分析
 
 ## 📋 关键路径分析
 
-### 关键路径1: 用户工作流路径
+### 关键路径1: 基础设施到核心业务路径
 ```
 USER-001 → TASK-001 → WORKFLOW-001 → INTEGRATION-001
 ```
 **描述**: 从用户认证到工作流执行再到第三方集成的完整业务流程
 
-### 关键路径2: AI增强路径
+### 关键路径2: AI增强业务路径
 ```
-USER-001 → TASK-001 → AI-001 → QA-001 → ANALYTICS-001
+USER-001 → TASK-001 → TASK-002 → AI-002 → AI-003 → QA-001
 ```
-**描述**: AI能力集成到任务管理、质量审核和数据分析的增强路径
+**描述**: AI能力集成到任务管理、智能分解、调度执行、质量验证的增强路径
 
-### 关键路径3: 系统保障路径
+### 关键路径3: AI模型管理路径
 ```
-USER-001 → MONITOR-001 → SECURITY-001 → [所有其他EPIC]
+USER-001 → AI-001 → TASK-001 → WORKFLOW-001 → ANALYTICS-001
 ```
-**描述**: 系统监控和安全保障对所有业务模块的支持
+**描述**: AI模型管理应用到任务、工作流和数据分析的完整路径
+
+### 关键路径4: 系统保障路径
+```
+USER-001 → INFRA-001 → MONITOR-001 → SECURITY-001 → [所有其他EPIC]
+```
+**描述**: 系统基础设施、监控和安全保障对所有业务模块的支持
 
 ## 🔄 数据流依赖
 
@@ -153,20 +178,26 @@ flowchart LR
 ### Phase 1: 基础设施 (Week 1-2)
 1. USER-001 (用户认证)
 2. CONFIG-001 (配置管理)
+3. INFRA-001 (基础设施管理)
 
 ### Phase 2: 核心业务 (Week 3-6)
-3. TASK-001 (需求管理)
-4. WORKFLOW-001 (工作流引擎)
+4. TASK-001 (需求管理)
+5. TASK-002 (智能任务分解)
+6. WORKFLOW-001 (工作流引擎)
+7. COLLAB-001 (团队协作)
+8. QA-001 (质量审核)
 
-### Phase 3: 扩展能力 (Week 7-9)
-5. AI-001 (AI模型管理)
-6. QA-001 (质量审核)
-7. INTEGRATION-001 (集成平台)
+### Phase 3: AI能力 (Week 7-9)
+9. AI-001 (AI模型管理)
+10. AI-002 (AI执行调度器)
+11. AI-003 (执行结果验证器)
+12. AI-004 (AI执行过程追踪器)
 
-### Phase 4: 支撑服务 (Week 10-12)
-8. MONITOR-001 (监控告警)
-9. SECURITY-001 (安全防护)
-10. ANALYTICS-001 (数据分析)
+### Phase 4: 扩展服务 (Week 10-12)
+13. INTEGRATION-001 (集成平台)
+14. MONITOR-001 (监控告警)
+15. SECURITY-001 (安全防护)
+16. ANALYTICS-001 (数据分析)
 
 ## 🎯 共享服务识别
 

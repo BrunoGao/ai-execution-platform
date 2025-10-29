@@ -10,7 +10,7 @@
 | **最后更新** | 2024-01-01 |
 | **负责人** | Bruno Gao |
 | **文档状态** | Active |
-| **总EPIC数量** | 10 |
+| **总EPIC数量** | 16 |
 | **总Story Points** | TBD |
 
 ## 🎯 系统愿景
@@ -24,31 +24,45 @@
 | REQ-EPIC-USER-001 | 用户认证和权限管理 | P0 | TBD | Planning | Bruno Gao | 2周 | 基础认证安全 |
 | REQ-EPIC-CONFIG-001 | 配置管理 | P1 | TBD | Planning | Bruno Gao | 1周 | 动态配置能力 |
 | REQ-EPIC-TASK-001 | 需求创建和协作 | P0 | TBD | Planning | Bruno Gao | 2周 | 核心业务流程 |
+| REQ-EPIC-TASK-002 | 智能任务分解和分配 | P1 | TBD | Planning | Bruno Gao | 2周 | AI任务优化 |
 | REQ-EPIC-WORKFLOW-001 | 工作流自动化引擎 | P0 | TBD | Planning | Bruno Gao | 3周 | 流程自动化 |
 | REQ-EPIC-QA-001 | 质量审核工作流 | P1 | TBD | Planning | Bruno Gao | 2周 | 质量保证 |
+| REQ-EPIC-COLLAB-001 | 团队协作与沟通系统 | P1 | TBD | Planning | Bruno Gao | 2周 | 团队协作 |
 | REQ-EPIC-AI-001 | AI模型管理 | P1 | TBD | Planning | Bruno Gao | 2周 | AI能力集成 |
+| REQ-EPIC-AI-002 | AI任务执行调度器 | P0 | TBD | Planning | Bruno Gao | 2周 | AI调度执行 |
+| REQ-EPIC-AI-003 | 执行结果验证器 | P0 | TBD | Planning | Bruno Gao | 1周 | AI质量验证 |
+| REQ-EPIC-AI-004 | AI执行过程追踪器 | P1 | TBD | Planning | Bruno Gao | 1周 | AI过程监控 |
 | REQ-EPIC-INTEGRATION-001 | 集成平台 | P1 | TBD | Planning | Bruno Gao | 2周 | 第三方连接 |
 | REQ-EPIC-MONITOR-001 | 监控告警平台 | P2 | TBD | Planning | Bruno Gao | 2周 | 系统可观测性 |
 | REQ-EPIC-SECURITY-001 | 安全防护系统 | P2 | TBD | Planning | Bruno Gao | 2周 | 安全合规 |
+| REQ-EPIC-INFRA-001 | 基础设施管理 | P1 | TBD | Planning | Bruno Gao | 1周 | 基础设施 |
 | REQ-EPIC-ANALYTICS-001 | 数据分析报表 | P2 | TBD | Planning | Bruno Gao | 1周 | 业务洞察 |
 
 ## 🏗️ 系统架构分层
 
 ### 基础设施层 (Infrastructure Layer)
-- **配置管理** (CONFIG-001)
-- **监控告警** (MONITOR-001)
-- **安全防护** (SECURITY-001)
+- **用户认证** (USER-001) - 基础认证和权限管理
+- **配置管理** (CONFIG-001) - 系统配置和参数管理
+- **基础设施管理** (INFRA-001) - 基础设施资源管理
 
 ### 核心业务层 (Core Business Layer)
-- **用户认证** (USER-001)
-- **需求管理** (TASK-001)
-- **工作流引擎** (WORKFLOW-001)
+- **需求管理** (TASK-001) - 需求创建和协作管理
+- **智能任务分解** (TASK-002) - AI驱动的任务分解和分配
+- **工作流引擎** (WORKFLOW-001) - 工作流自动化执行
+- **团队协作** (COLLAB-001) - 团队沟通和协作系统
+- **质量审核** (QA-001) - 质量控制和审核工作流
 
-### 扩展业务层 (Extended Business Layer)
-- **AI模型管理** (AI-001)
-- **质量审核** (QA-001)
-- **数据分析** (ANALYTICS-001)
-- **集成平台** (INTEGRATION-001)
+### AI能力层 (AI Capabilities Layer)
+- **AI模型管理** (AI-001) - AI模型注册和管理
+- **AI执行调度器** (AI-002) - AI任务调度和执行
+- **执行结果验证器** (AI-003) - AI执行质量验证
+- **AI过程追踪器** (AI-004) - AI执行过程监控
+
+### 扩展服务层 (Extension Services Layer)
+- **集成平台** (INTEGRATION-001) - 第三方系统集成
+- **监控告警** (MONITOR-001) - 系统监控和告警
+- **安全防护** (SECURITY-001) - 安全合规和防护
+- **数据分析** (ANALYTICS-001) - 数据分析和报表
 
 ## 🎯 核心价值主张
 
