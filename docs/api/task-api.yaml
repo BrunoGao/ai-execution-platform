@@ -1,0 +1,2190 @@
+openapi: 3.0.3
+info:
+  title: 需求管理API
+  description: 基于REQ-EPIC-TASK-001的需求创建和管理系统API接口规范
+  version: 1.0.0
+  contact:
+    name: AI Execution Platform Team
+    email: platform@company.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://api.ljwx.com/v1
+    description: 生产环境
+  - url: https://staging-api.ljwx.com/v1
+    description: 测试环境
+  - url: http://localhost:8000/v1
+    description: 开发环境
+
+tags:
+  - name: Requirements
+    description: 需求管理相关接口
+  - name: Comments
+    description: 评论管理相关接口
+  - name: Attachments
+    description: 附件管理相关接口
+  - name: Workflows
+    description: 工作流管理相关接口
+  - name: Projects
+    description: 项目管理相关接口
+  - name: Search
+    description: 搜索相关接口
+  - name: Metrics
+    description: 统计指标相关接口
+
+paths:
+  /requirements:
+    get:
+      tags:
+        - Requirements
+      summary: 获取需求列表
+      description: 分页获取需求列表，支持多种过滤和排序条件
+      operationId: listRequirements
+      parameters:
+        - name: project_id
+          in: query
+          description: 项目ID
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: state
+          in: query
+          description: 状态过滤
+          required: false
+          schema:
+            type: string
+            enum: [draft, review, in_progress, in_acceptance, done, closed]
+        - name: priority
+          in: query
+          description: 优先级过滤
+          required: false
+          schema:
+            type: string
+            enum: [P0, P1, P2, P3, P4]
+        - name: assignee_id
+          in: query
+          description: 分配人ID过滤
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: reporter_id
+          in: query
+          description: 报告人ID过滤
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: tags
+          in: query
+          description: 标签过滤，多个标签用逗号分隔
+          required: false
+          schema:
+            type: string
+        - name: q
+          in: query
+          description: 搜索关键词
+          required: false
+          schema:
+            type: string
+        - name: sort_by
+          in: query
+          description: 排序字段
+          required: false
+          schema:
+            type: string
+            enum: [created_at, updated_at, priority, due_date, title]
+            default: updated_at
+        - name: sort_order
+          in: query
+          description: 排序方向
+          required: false
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+        - name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: size
+          in: query
+          description: 每页大小
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: 成功获取需求列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Requirement'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                  filters:
+                    $ref: '#/components/schemas/FilterSummary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - Requirements
+      summary: 创建需求
+      description: 创建新的需求
+      operationId: createRequirement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRequirementRequest'
+      responses:
+        '201':
+          description: 需求创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Requirement'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          description: 数据验证失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+
+  /requirements/{id}:
+    get:
+      tags:
+        - Requirements
+      summary: 获取需求详情
+      description: 根据ID获取需求的详细信息
+      operationId: getRequirement
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: include
+          in: query
+          description: 包含的额外信息
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [comments, attachments, versions, activities]
+            style: form
+            explode: false
+      responses:
+        '200':
+          description: 成功获取需求详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequirementDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    put:
+      tags:
+        - Requirements
+      summary: 更新需求
+      description: 更新需求信息，支持乐观锁并发控制
+      operationId: updateRequirement
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: If-Match
+          in: header
+          description: 版本号，用于乐观锁控制
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRequirementRequest'
+      responses:
+        '200':
+          description: 需求更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Requirement'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: 版本冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionConflictError'
+
+    delete:
+      tags:
+        - Requirements
+      summary: 删除需求
+      description: 删除指定需求
+      operationId: deleteRequirement
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: 需求删除成功
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /requirements/{id}/transition:
+    post:
+      tags:
+        - Requirements
+      summary: 状态转移
+      description: 执行需求状态转移，包含工作流验证
+      operationId: transitionRequirement
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransitionRequest'
+      responses:
+        '200':
+          description: 状态转移成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransitionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          description: 转移条件不满足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransitionValidationError'
+
+  /requirements/{id}/versions:
+    get:
+      tags:
+        - Requirements
+      summary: 获取需求版本列表
+      description: 获取指定需求的所有历史版本
+      operationId: listRequirementVersions
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: size
+          in: query
+          description: 每页大小
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: 成功获取版本列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RequirementVersion'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /requirements/{id}/versions/{version_no}:
+    get:
+      tags:
+        - Requirements
+      summary: 获取指定版本详情
+      description: 获取需求的指定版本详情
+      operationId: getRequirementVersion
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: version_no
+          in: path
+          description: 版本号
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 成功获取版本详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequirementVersion'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /requirements/{id}/diff:
+    get:
+      tags:
+        - Requirements
+      summary: 获取版本差异
+      description: 比较两个版本之间的差异
+      operationId: getRequirementDiff
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: from_version
+          in: query
+          description: 起始版本号
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+        - name: to_version
+          in: query
+          description: 目标版本号
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+        - name: format
+          in: query
+          description: 差异格式
+          required: false
+          schema:
+            type: string
+            enum: [json, html, text]
+            default: json
+      responses:
+        '200':
+          description: 成功获取版本差异
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequirementDiff'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /requirements/{id}/watch:
+    post:
+      tags:
+        - Requirements
+      summary: 关注/取消关注需求
+      description: 关注或取消关注指定需求
+      operationId: watchRequirement
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action:
+                  type: string
+                  enum: [watch, unwatch]
+                  description: 关注或取消关注
+                notification_settings:
+                  $ref: '#/components/schemas/NotificationSettings'
+      responses:
+        '200':
+          description: 关注状态更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /requirements/{id}/assignee:
+    put:
+      tags:
+        - Requirements
+      summary: 分配需求
+      description: 分配需求给指定用户
+      operationId: assignRequirement
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                assignee_id:
+                  type: integer
+                  format: int64
+                  description: 分配人ID
+                comment:
+                  type: string
+                  description: 分配说明
+      responses:
+        '200':
+          description: 分配成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssignmentResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /requirements/{id}/comments:
+    get:
+      tags:
+        - Comments
+      summary: 获取评论列表
+      description: 获取需求的评论列表
+      operationId: listComments
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: parent_id
+          in: query
+          description: 父评论ID，用于获取回复
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: size
+          in: query
+          description: 每页大小
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: 成功获取评论列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Comment'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    post:
+      tags:
+        - Comments
+      summary: 添加评论
+      description: 为需求添加评论
+      operationId: createComment
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCommentRequest'
+      responses:
+        '201':
+          description: 评论创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          description: 数据验证失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+
+  /comments/{comment_id}:
+    put:
+      tags:
+        - Comments
+      summary: 更新评论
+      description: 更新指定评论
+      operationId: updateComment
+      parameters:
+        - name: comment_id
+          in: path
+          description: 评论ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCommentRequest'
+      responses:
+        '200':
+          description: 评论更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Comment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      tags:
+        - Comments
+      summary: 删除评论
+      description: 删除指定评论
+      operationId: deleteComment
+      parameters:
+        - name: comment_id
+          in: path
+          description: 评论ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: 评论删除成功
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /requirements/{id}/attachments/presign:
+    post:
+      tags:
+        - Attachments
+      summary: 获取附件上传预签名URL
+      description: 获取用于上传附件的预签名URL
+      operationId: getPresignedUploadUrl
+      parameters:
+        - name: id
+          in: path
+          description: 需求ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PresignedUploadRequest'
+      responses:
+        '200':
+          description: 预签名URL生成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PresignedUploadResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          description: 文件验证失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileValidationError'
+
+  /attachments/callback:
+    post:
+      tags:
+        - Attachments
+      summary: 附件上传完成回调
+      description: MinIO上传完成后的回调接口
+      operationId: attachmentUploadCallback
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadCallbackRequest'
+      responses:
+        '200':
+          description: 回调处理成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [success, processing, failed]
+                  attachment_id:
+                    type: integer
+                    format: int64
+                  message:
+                    type: string
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /attachments/{attachment_id}:
+    get:
+      tags:
+        - Attachments
+      summary: 获取附件下载URL
+      description: 获取附件的下载URL
+      operationId: getAttachmentDownloadUrl
+      parameters:
+        - name: attachment_id
+          in: path
+          description: 附件ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: download
+          in: query
+          description: 是否直接下载
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: 下载URL生成成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DownloadUrlResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      tags:
+        - Attachments
+      summary: 删除附件
+      description: 删除指定附件
+      operationId: deleteAttachment
+      parameters:
+        - name: attachment_id
+          in: path
+          description: 附件ID
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: 附件删除成功
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /search/requirements:
+    get:
+      tags:
+        - Search
+      summary: 搜索需求
+      description: 使用Elasticsearch搜索需求
+      operationId: searchRequirements
+      parameters:
+        - name: q
+          in: query
+          description: 搜索关键词
+          required: true
+          schema:
+            type: string
+            minLength: 1
+        - name: project_id
+          in: query
+          description: 项目ID限制
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: filters
+          in: query
+          description: 过滤条件JSON
+          required: false
+          schema:
+            type: string
+        - name: sort_by
+          in: query
+          description: 排序字段
+          required: false
+          schema:
+            type: string
+            enum: [_score, created_at, updated_at, priority]
+            default: _score
+        - name: sort_order
+          in: query
+          description: 排序方向
+          required: false
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+        - name: page
+          in: query
+          description: 页码
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: size
+          in: query
+          description: 每页大小
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: 搜索成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SearchRequirement'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+                  aggregations:
+                    type: object
+                    description: 搜索聚合结果
+                  search_time:
+                    type: number
+                    description: 搜索耗时(毫秒)
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /metrics/requirements/funnel:
+    get:
+      tags:
+        - Metrics
+      summary: 需求漏斗统计
+      description: 获取需求状态漏斗统计数据
+      operationId: getRequirementFunnelMetrics
+      parameters:
+        - name: project_id
+          in: query
+          description: 项目ID
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: date_range
+          in: query
+          description: 日期范围
+          required: false
+          schema:
+            type: string
+            enum: [7d, 30d, 90d, 1y]
+            default: 30d
+        - name: group_by
+          in: query
+          description: 分组维度
+          required: false
+          schema:
+            type: string
+            enum: [state, priority, assignee, created_month]
+            default: state
+      responses:
+        '200':
+          description: 统计数据获取成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FunnelMetrics'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /metrics/requirements/cycle-time:
+    get:
+      tags:
+        - Metrics
+      summary: 需求周期时间统计
+      description: 获取需求从创建到完成的周期时间统计
+      operationId: getRequirementCycleTimeMetrics
+      parameters:
+        - name: project_id
+          in: query
+          description: 项目ID
+          required: false
+          schema:
+            type: integer
+            format: int64
+        - name: date_range
+          in: query
+          description: 日期范围
+          required: false
+          schema:
+            type: string
+            enum: [30d, 90d, 1y]
+            default: 90d
+        - name: group_by
+          in: query
+          description: 分组维度
+          required: false
+          schema:
+            type: string
+            enum: [priority, assignee, month, quarter]
+            default: month
+      responses:
+        '200':
+          description: 统计数据获取成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CycleTimeMetrics'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  schemas:
+    # 基础模型
+    Requirement:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 需求ID
+        code:
+          type: string
+          description: 需求编号
+        title:
+          type: string
+          description: 需求标题
+        content_html:
+          type: string
+          description: 渲染后的HTML内容
+        state:
+          type: string
+          enum: [draft, review, in_progress, in_acceptance, done, closed]
+          description: 需求状态
+        priority:
+          type: string
+          enum: [P0, P1, P2, P3, P4]
+          description: 优先级
+        project_id:
+          type: integer
+          format: int64
+          description: 项目ID
+        assignee_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 分配人ID
+        reporter_id:
+          type: integer
+          format: int64
+          description: 报告人ID
+        tags:
+          type: array
+          items:
+            type: string
+          description: 标签列表
+        watchers:
+          type: array
+          items:
+            type: integer
+            format: int64
+          description: 关注者ID列表
+        version_no:
+          type: integer
+          description: 版本号
+        start_date:
+          type: string
+          format: date
+          nullable: true
+          description: 开始日期
+        due_date:
+          type: string
+          format: date
+          nullable: true
+          description: 截止日期
+        story_points:
+          type: integer
+          nullable: true
+          description: 故事点数
+        complexity:
+          type: string
+          enum: [low, medium, high, very_high]
+          description: 复杂度
+        comment_count:
+          type: integer
+          description: 评论数量
+        attachment_count:
+          type: integer
+          description: 附件数量
+        view_count:
+          type: integer
+          description: 查看次数
+        created_at:
+          type: string
+          format: date-time
+          description: 创建时间
+        updated_at:
+          type: string
+          format: date-time
+          description: 更新时间
+
+    RequirementDetail:
+      allOf:
+        - $ref: '#/components/schemas/Requirement'
+        - type: object
+          properties:
+            content_md:
+              type: string
+              description: Markdown格式内容
+            acceptance_criteria:
+              type: string
+              nullable: true
+              description: 验收标准
+            definition_of_done:
+              type: string
+              nullable: true
+              description: 完成定义
+            estimated_hours:
+              type: integer
+              nullable: true
+              description: 预估工时
+            actual_hours:
+              type: integer
+              nullable: true
+              description: 实际工时
+            parent_id:
+              type: integer
+              format: int64
+              nullable: true
+              description: 父需求ID
+            epic_id:
+              type: integer
+              format: int64
+              nullable: true
+              description: 史诗需求ID
+            depends_on:
+              type: array
+              items:
+                type: integer
+                format: int64
+              description: 依赖的需求ID列表
+            blocks:
+              type: array
+              items:
+                type: integer
+                format: int64
+              description: 阻塞的需求ID列表
+            assignee:
+              $ref: '#/components/schemas/User'
+            reporter:
+              $ref: '#/components/schemas/User'
+            comments:
+              type: array
+              items:
+                $ref: '#/components/schemas/Comment'
+              description: 评论列表
+            attachments:
+              type: array
+              items:
+                $ref: '#/components/schemas/Attachment'
+              description: 附件列表
+            versions:
+              type: array
+              items:
+                $ref: '#/components/schemas/RequirementVersion'
+              description: 版本列表
+            activities:
+              type: array
+              items:
+                $ref: '#/components/schemas/Activity'
+              description: 活动记录
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 用户ID
+        username:
+          type: string
+          description: 用户名
+        full_name:
+          type: string
+          description: 全名
+        email:
+          type: string
+          format: email
+          description: 邮箱
+        avatar:
+          type: string
+          nullable: true
+          description: 头像URL
+
+    Comment:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 评论ID
+        req_id:
+          type: integer
+          format: int64
+          description: 需求ID
+        parent_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 父评论ID
+        content_md:
+          type: string
+          description: Markdown内容
+        content_html:
+          type: string
+          description: HTML内容
+        author_id:
+          type: integer
+          format: int64
+          description: 作者ID
+        author_name:
+          type: string
+          description: 作者姓名
+        author_avatar:
+          type: string
+          nullable: true
+          description: 作者头像
+        mentions:
+          type: array
+          items:
+            type: integer
+            format: int64
+          description: @提及的用户ID列表
+        is_edited:
+          type: boolean
+          description: 是否已编辑
+        edited_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: 编辑时间
+        created_at:
+          type: string
+          format: date-time
+          description: 创建时间
+        updated_at:
+          type: string
+          format: date-time
+          description: 更新时间
+        replies:
+          type: array
+          items:
+            $ref: '#/components/schemas/Comment'
+          description: 回复列表
+
+    Attachment:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 附件ID
+        req_id:
+          type: integer
+          format: int64
+          description: 需求ID
+        filename:
+          type: string
+          description: 文件名
+        original_filename:
+          type: string
+          description: 原始文件名
+        mime:
+          type: string
+          description: MIME类型
+        size_bytes:
+          type: integer
+          format: int64
+          description: 文件大小(字节)
+        av_scanned:
+          type: boolean
+          description: 是否已病毒扫描
+        av_result:
+          type: string
+          enum: [clean, infected, blocked, error, unknown]
+          description: 病毒扫描结果
+        sensitive_data_detected:
+          type: boolean
+          description: 是否检测到敏感信息
+        preview_available:
+          type: boolean
+          description: 是否可预览
+        uploaded_by:
+          type: integer
+          format: int64
+          description: 上传者ID
+        uploaded_by_name:
+          type: string
+          description: 上传者姓名
+        download_count:
+          type: integer
+          description: 下载次数
+        created_at:
+          type: string
+          format: date-time
+          description: 创建时间
+
+    RequirementVersion:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 版本ID
+        req_id:
+          type: integer
+          format: int64
+          description: 需求ID
+        version_no:
+          type: integer
+          description: 版本号
+        title:
+          type: string
+          description: 标题
+        content_md:
+          type: string
+          description: Markdown内容
+        content_html:
+          type: string
+          description: HTML内容
+        state:
+          type: string
+          enum: [draft, review, in_progress, in_acceptance, done, closed]
+          description: 状态
+        priority:
+          type: string
+          enum: [P0, P1, P2, P3, P4]
+          description: 优先级
+        assignee_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 分配人ID
+        tags:
+          type: array
+          items:
+            type: string
+          description: 标签列表
+        change_summary:
+          type: string
+          nullable: true
+          description: 变更摘要
+        changed_fields:
+          type: array
+          items:
+            type: string
+          description: 变更字段列表
+        created_by:
+          type: integer
+          format: int64
+          description: 创建者ID
+        created_at:
+          type: string
+          format: date-time
+          description: 创建时间
+
+    Activity:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 活动ID
+        req_id:
+          type: integer
+          format: int64
+          description: 需求ID
+        user_id:
+          type: integer
+          format: int64
+          description: 用户ID
+        activity_type:
+          type: string
+          enum: [created, updated, assigned, unassigned, state_changed, commented, attachment_added, attachment_removed, watched, unwatched]
+          description: 活动类型
+        title:
+          type: string
+          description: 活动标题
+        description:
+          type: string
+          nullable: true
+          description: 活动描述
+        activity_data:
+          type: object
+          description: 活动数据
+        created_at:
+          type: string
+          format: date-time
+          description: 创建时间
+
+    # 请求模型
+    CreateRequirementRequest:
+      type: object
+      required:
+        - project_id
+        - title
+        - content_md
+      properties:
+        project_id:
+          type: integer
+          format: int64
+          description: 项目ID
+        title:
+          type: string
+          maxLength: 255
+          description: 需求标题
+        content_md:
+          type: string
+          maxLength: 100000
+          description: Markdown内容
+        priority:
+          type: string
+          enum: [P0, P1, P2, P3, P4]
+          default: P2
+          description: 优先级
+        assignee_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 分配人ID
+        tags:
+          type: array
+          items:
+            type: string
+          description: 标签列表
+        start_date:
+          type: string
+          format: date
+          nullable: true
+          description: 开始日期
+        due_date:
+          type: string
+          format: date
+          nullable: true
+          description: 截止日期
+        estimated_hours:
+          type: integer
+          nullable: true
+          minimum: 0
+          description: 预估工时
+        story_points:
+          type: integer
+          nullable: true
+          minimum: 0
+          description: 故事点数
+        complexity:
+          type: string
+          enum: [low, medium, high, very_high]
+          default: medium
+          description: 复杂度
+        acceptance_criteria:
+          type: string
+          nullable: true
+          description: 验收标准
+        definition_of_done:
+          type: string
+          nullable: true
+          description: 完成定义
+        parent_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 父需求ID
+        epic_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 史诗需求ID
+        depends_on:
+          type: array
+          items:
+            type: integer
+            format: int64
+          description: 依赖的需求ID列表
+        metadata:
+          type: object
+          description: 元数据
+
+    UpdateRequirementRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 255
+          description: 需求标题
+        content_md:
+          type: string
+          maxLength: 100000
+          description: Markdown内容
+        priority:
+          type: string
+          enum: [P0, P1, P2, P3, P4]
+          description: 优先级
+        assignee_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 分配人ID
+        tags:
+          type: array
+          items:
+            type: string
+          description: 标签列表
+        start_date:
+          type: string
+          format: date
+          nullable: true
+          description: 开始日期
+        due_date:
+          type: string
+          format: date
+          nullable: true
+          description: 截止日期
+        estimated_hours:
+          type: integer
+          nullable: true
+          minimum: 0
+          description: 预估工时
+        actual_hours:
+          type: integer
+          nullable: true
+          minimum: 0
+          description: 实际工时
+        story_points:
+          type: integer
+          nullable: true
+          minimum: 0
+          description: 故事点数
+        complexity:
+          type: string
+          enum: [low, medium, high, very_high]
+          description: 复杂度
+        acceptance_criteria:
+          type: string
+          nullable: true
+          description: 验收标准
+        definition_of_done:
+          type: string
+          nullable: true
+          description: 完成定义
+        depends_on:
+          type: array
+          items:
+            type: integer
+            format: int64
+          description: 依赖的需求ID列表
+        metadata:
+          type: object
+          description: 元数据
+
+    TransitionRequest:
+      type: object
+      required:
+        - to_state
+      properties:
+        to_state:
+          type: string
+          enum: [draft, review, in_progress, in_acceptance, done, closed]
+          description: 目标状态
+        comment:
+          type: string
+          description: 转移说明
+        reason:
+          type: string
+          description: 转移原因
+        force:
+          type: boolean
+          default: false
+          description: 是否强制转移
+
+    CreateCommentRequest:
+      type: object
+      required:
+        - content_md
+      properties:
+        content_md:
+          type: string
+          maxLength: 10000
+          description: Markdown内容
+        parent_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 父评论ID
+
+    UpdateCommentRequest:
+      type: object
+      required:
+        - content_md
+      properties:
+        content_md:
+          type: string
+          maxLength: 10000
+          description: Markdown内容
+
+    PresignedUploadRequest:
+      type: object
+      required:
+        - filename
+        - mime
+        - size_bytes
+      properties:
+        filename:
+          type: string
+          maxLength: 255
+          description: 文件名
+        mime:
+          type: string
+          description: MIME类型
+        size_bytes:
+          type: integer
+          format: int64
+          minimum: 1
+          maximum: 104857600  # 100MB
+          description: 文件大小(字节)
+        comment_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 评论ID(评论附件)
+
+    UploadCallbackRequest:
+      type: object
+      required:
+        - object_key
+        - filename
+        - mime
+        - size_bytes
+        - uploaded_by
+      properties:
+        object_key:
+          type: string
+          description: MinIO对象键
+        filename:
+          type: string
+          description: 文件名
+        mime:
+          type: string
+          description: MIME类型
+        size_bytes:
+          type: integer
+          format: int64
+          description: 文件大小
+        uploaded_by:
+          type: integer
+          format: int64
+          description: 上传者ID
+        req_id:
+          type: integer
+          format: int64
+          description: 需求ID
+        comment_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 评论ID
+
+    NotificationSettings:
+      type: object
+      properties:
+        notify_on_state_change:
+          type: boolean
+          default: true
+          description: 状态变更通知
+        notify_on_comment:
+          type: boolean
+          default: true
+          description: 评论通知
+        notify_on_assignment:
+          type: boolean
+          default: true
+          description: 分配通知
+        notify_on_mention:
+          type: boolean
+          default: true
+          description: 提及通知
+
+    # 响应模型
+    TransitionResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: 是否成功
+        transition_id:
+          type: integer
+          format: int64
+          description: 转移记录ID
+        from_state:
+          type: string
+          description: 原状态
+        to_state:
+          type: string
+          description: 新状态
+        message:
+          type: string
+          description: 响应消息
+        requirements_met:
+          type: array
+          items:
+            type: string
+          description: 满足的条件列表
+        warnings:
+          type: array
+          items:
+            type: string
+          description: 警告信息列表
+
+    VersionConflictError:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: [VERSION_CONFLICT]
+          description: 错误类型
+        message:
+          type: string
+          description: 错误消息
+        current_version:
+          type: integer
+          description: 当前版本号
+        requested_version:
+          type: integer
+          description: 请求的版本号
+        diff:
+          type: object
+          description: 版本差异信息
+
+    TransitionValidationError:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: [TRANSITION_VALIDATION_FAILED]
+          description: 错误类型
+        message:
+          type: string
+          description: 错误消息
+        validation_errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                description: 字段名
+              rule:
+                type: string
+                description: 规则名
+              message:
+                type: string
+                description: 错误消息
+          description: 验证错误列表
+
+    ValidationError:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: [VALIDATION_ERROR]
+          description: 错误类型
+        message:
+          type: string
+          description: 错误消息
+        field_errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+          description: 字段验证错误
+
+    FileValidationError:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: [FILE_VALIDATION_ERROR]
+          description: 错误类型
+        message:
+          type: string
+          description: 错误消息
+        file_errors:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+                enum: [size_exceeded, type_not_allowed, infected, sensitive_data]
+                description: 错误类型
+              message:
+                type: string
+                description: 错误消息
+              details:
+                type: object
+                description: 详细信息
+          description: 文件验证错误
+
+    PresignedUploadResponse:
+      type: object
+      properties:
+        upload_url:
+          type: string
+          format: uri
+          description: 上传URL
+        object_key:
+          type: string
+          description: 对象键
+        expires_at:
+          type: string
+          format: date-time
+          description: 过期时间
+        max_file_size:
+          type: integer
+          format: int64
+          description: 最大文件大小
+        allowed_types:
+          type: array
+          items:
+            type: string
+          description: 允许的MIME类型
+
+    DownloadUrlResponse:
+      type: object
+      properties:
+        download_url:
+          type: string
+          format: uri
+          description: 下载URL
+        filename:
+          type: string
+          description: 文件名
+        mime:
+          type: string
+          description: MIME类型
+        size_bytes:
+          type: integer
+          format: int64
+          description: 文件大小
+        expires_at:
+          type: string
+          format: date-time
+          description: 过期时间
+
+    WatchResponse:
+      type: object
+      properties:
+        action:
+          type: string
+          enum: [watched, unwatched]
+          description: 操作结果
+        watcher_count:
+          type: integer
+          description: 关注者数量
+        notification_settings:
+          $ref: '#/components/schemas/NotificationSettings'
+
+    AssignmentResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: 是否成功
+        assignee_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 分配人ID
+        assignee_name:
+          type: string
+          nullable: true
+          description: 分配人姓名
+        assigned_at:
+          type: string
+          format: date-time
+          description: 分配时间
+        assigned_by:
+          type: integer
+          format: int64
+          description: 分配操作人ID
+
+    RequirementDiff:
+      type: object
+      properties:
+        from_version:
+          type: integer
+          description: 起始版本
+        to_version:
+          type: integer
+          description: 目标版本
+        diff_format:
+          type: string
+          enum: [json, html, text]
+          description: 差异格式
+        diff_data:
+          type: object
+          description: 差异数据
+        summary:
+          type: object
+          properties:
+            added_lines:
+              type: integer
+              description: 新增行数
+            removed_lines:
+              type: integer
+              description: 删除行数
+            changed_fields:
+              type: array
+              items:
+                type: string
+              description: 变更字段列表
+          description: 差异摘要
+
+    SearchRequirement:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 需求ID
+        code:
+          type: string
+          description: 需求编号
+        title:
+          type: string
+          description: 标题
+        content_snippet:
+          type: string
+          description: 内容片段
+        state:
+          type: string
+          description: 状态
+        priority:
+          type: string
+          description: 优先级
+        assignee_name:
+          type: string
+          nullable: true
+          description: 分配人姓名
+        project_name:
+          type: string
+          description: 项目名称
+        tags:
+          type: array
+          items:
+            type: string
+          description: 标签列表
+        highlights:
+          type: object
+          description: 高亮信息
+        score:
+          type: number
+          description: 相关性评分
+        created_at:
+          type: string
+          format: date-time
+          description: 创建时间
+        updated_at:
+          type: string
+          format: date-time
+          description: 更新时间
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          description: 当前页码
+        size:
+          type: integer
+          description: 每页大小
+        total:
+          type: integer
+          description: 总记录数
+        pages:
+          type: integer
+          description: 总页数
+        has_next:
+          type: boolean
+          description: 是否有下一页
+        has_prev:
+          type: boolean
+          description: 是否有上一页
+
+    FilterSummary:
+      type: object
+      properties:
+        applied_filters:
+          type: object
+          description: 应用的过滤器
+        available_filters:
+          type: object
+          description: 可用的过滤器
+        filter_counts:
+          type: object
+          description: 过滤器计数
+
+    FunnelMetrics:
+      type: object
+      properties:
+        date_range:
+          type: string
+          description: 日期范围
+        project_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 项目ID
+        group_by:
+          type: string
+          description: 分组维度
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+                description: 分组键
+              label:
+                type: string
+                description: 分组标签
+              value:
+                type: integer
+                description: 数量
+              percentage:
+                type: number
+                description: 百分比
+          description: 漏斗数据
+        total:
+          type: integer
+          description: 总数
+        conversion_rates:
+          type: object
+          description: 转化率
+
+    CycleTimeMetrics:
+      type: object
+      properties:
+        date_range:
+          type: string
+          description: 日期范围
+        project_id:
+          type: integer
+          format: int64
+          nullable: true
+          description: 项目ID
+        group_by:
+          type: string
+          description: 分组维度
+        statistics:
+          type: object
+          properties:
+            median:
+              type: number
+              description: 中位数
+            mean:
+              type: number
+              description: 平均值
+            min:
+              type: number
+              description: 最小值
+            max:
+              type: number
+              description: 最大值
+            p90:
+              type: number
+              description: 90分位
+            p95:
+              type: number
+              description: 95分位
+          description: 统计信息
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              key:
+                type: string
+                description: 分组键
+              label:
+                type: string
+                description: 分组标签
+              cycle_time:
+                type: number
+                description: 周期时间
+              count:
+                type: integer
+                description: 需求数量
+          description: 详细数据
+
+    # 通用响应模型
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: 错误类型
+        message:
+          type: string
+          description: 错误消息
+        details:
+          type: object
+          description: 错误详情
+        request_id:
+          type: string
+          description: 请求ID
+        timestamp:
+          type: string
+          format: date-time
+          description: 错误时间
+
+  # 响应定义
+  responses:
+    BadRequest:
+      description: 请求参数错误
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    Unauthorized:
+      description: 未授权访问
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    Forbidden:
+      description: 权限不足
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    NotFound:
+      description: 资源不存在
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    InternalServerError:
+      description: 服务器内部错误
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  # 安全方案
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT Bearer Token认证
+
+security:
+  - BearerAuth: []
