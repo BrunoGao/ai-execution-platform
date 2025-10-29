@@ -1,0 +1,20 @@
+{
+  "timestamp": "2025-10-29T20:44:05.213758",
+  "statistics": {
+    "processed_files": 7,
+    "failed_files": 0,
+    "total_requirements": 0,
+    "generated_yaml_files": 0,
+    "processing_time": 0,
+    "validation_issues": 684
+  },
+  "performance": {
+    "files_per_second": 0,
+    "requirements_per_second": 0,
+    "average_requirements_per_file": 0.0
+  },
+  "quality": {
+    "success_rate": "100.0%",
+    "average_issues_per_requirement": 0
+  }
+}

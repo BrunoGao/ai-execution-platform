@@ -1,0 +1,4807 @@
+{
+  "timestamp": "2025-10-29T20:44:05.210378",
+  "total_requirements": 405,
+  "overall_score": 0.0,
+  "issues": {
+    "critical": [
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-001"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-004"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-008"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-018"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-020"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-021"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-024"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-026"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-034"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-039"
+      },
+      {
+        "level": "critical",
+        "code": "TITLE_TOO_SHORT",
+        "message": "标题过短: '总结'",
+        "suggestion": "标题应至少包含3个字符",
+        "requirement_id": "REQ-20251029-048"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-049"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-051"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-052"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-055"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-058"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-061"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-063"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-064"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-065"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-067"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-068"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-069"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-070"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-071"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-073"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-074"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-076"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-077"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-078"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-079"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-080"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-082"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-083"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-084"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-085"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-086"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-087"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-088"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-089"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-090"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-092"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-093"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-094"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-095"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-096"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-097"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-098"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-099"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-100"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-105"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-136"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-141"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-157"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-167"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-171"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-172"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-183"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-186"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-189"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-203"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-204"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-206"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-209"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-210"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-211"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-218"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-227"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-229"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-235"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-236"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-244"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-252"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-262"
+      },
+      {
+        "level": "critical",
+        "code": "TITLE_TOO_SHORT",
+        "message": "标题过短: '概述'",
+        "suggestion": "标题应至少包含3个字符",
+        "requirement_id": "REQ-20251029-271"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-273"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-275"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-280"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-298"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-300"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-303"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-304"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-309"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-310"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-311"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-312"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-313"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-314"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-315"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-320"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-321"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-322"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-323"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-324"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-325"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-326"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-329"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-330"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-331"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-332"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-333"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-334"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-335"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-338"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-339"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-340"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-341"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-342"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-343"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-344"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-345"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-346"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-347"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-354"
+      },
+      {
+        "level": "critical",
+        "code": "TITLE_TOO_SHORT",
+        "message": "标题过短: '概述'",
+        "suggestion": "标题应至少包含3个字符",
+        "requirement_id": "REQ-20251029-355"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-356"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-363"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-364"
+      },
+      {
+        "level": "critical",
+        "code": "DESCRIPTION_TOO_SHORT",
+        "message": "描述过短或为空",
+        "suggestion": "描述应至少包含20个字符",
+        "requirement_id": "REQ-20251029-401"
+      }
+    ],
+    "warning": [
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-032"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-033"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-033"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-034"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-034"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-035"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-035"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-036"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-036"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-037"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-038"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-038"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-039"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-039"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-040"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-040"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-041"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-041"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-064"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-064"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-065"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-065"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-066"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-066"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-067"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-067"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-068"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-068"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-069"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-069"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-070"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-070"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-071"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-071"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-072"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-072"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-073"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-073"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-074"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-074"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-075"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-075"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-076"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-076"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-077"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-077"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-078"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-078"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-079"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-079"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-080"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-080"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-081"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-081"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-082"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-082"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-083"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-083"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-084"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-084"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-085"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-085"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-086"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-086"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-087"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-087"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-088"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-088"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-089"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-089"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-090"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-090"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-091"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-091"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-092"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-092"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-093"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-093"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-094"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-094"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-095"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-095"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-096"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-096"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-097"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-097"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-098"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-098"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-099"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-099"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-100"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-100"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-101"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-101"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-106"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-106"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-107"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-107"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-108"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-108"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-109"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-109"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-110"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-110"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-111"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-111"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-112"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-112"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-113"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-113"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-114"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-114"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-115"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-115"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-116"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-116"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-117"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-117"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-118"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-118"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-119"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-119"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-120"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-120"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-121"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-121"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-122"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-122"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-123"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-123"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-124"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-124"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-125"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-125"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-126"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-126"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-127"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-127"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-128"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-128"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-129"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-129"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-130"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-130"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-131"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-131"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-132"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-133"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-133"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-134"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-134"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-135"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-135"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-136"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-136"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-137"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-138"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-138"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-139"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-139"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-140"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-140"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-141"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-141"
+      },
+      {
+        "level": "warning",
+        "code": "PLACEHOLDER_CONTENT",
+        "message": "内容包含占位符或模板文本",
+        "suggestion": "请用具体的描述替换占位符内容",
+        "requirement_id": "REQ-20251029-187"
+      },
+      {
+        "level": "warning",
+        "code": "PLACEHOLDER_CONTENT",
+        "message": "内容包含占位符或模板文本",
+        "suggestion": "请用具体的描述替换占位符内容",
+        "requirement_id": "REQ-20251029-284"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-304"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-304"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-305"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-305"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-306"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-306"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-307"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-307"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-308"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-308"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-309"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-309"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-310"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-310"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-311"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-311"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-312"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-312"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-313"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-313"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-314"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-314"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-315"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-315"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-316"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-316"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-317"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-317"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-318"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-318"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-319"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-319"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-320"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-320"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-321"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-321"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-322"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-322"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-323"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-323"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-324"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-324"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-325"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-325"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-326"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-326"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-327"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-327"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-328"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-328"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-329"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-329"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-330"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-330"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-331"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-331"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-332"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-332"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-333"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-333"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-334"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-334"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-335"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-335"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-336"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-336"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-337"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-337"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-338"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-338"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-339"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-339"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-340"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-340"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-341"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-341"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-342"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-342"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-343"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-343"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-344"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-344"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-345"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-345"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-346"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-346"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACCEPTANCE_CRITERIA",
+        "message": "功能需求缺少验收标准",
+        "suggestion": "添加具体的验收标准以便验证功能实现",
+        "requirement_id": "REQ-20251029-347"
+      },
+      {
+        "level": "warning",
+        "code": "MISSING_ACTION",
+        "message": "功能需求缺少明确的操作描述",
+        "suggestion": "明确需要实现的具体功能或操作",
+        "requirement_id": "REQ-20251029-347"
+      },
+      {
+        "level": "warning",
+        "code": "PLACEHOLDER_CONTENT",
+        "message": "内容包含占位符或模板文本",
+        "suggestion": "请用具体的描述替换占位符内容",
+        "requirement_id": "REQ-20251029-370"
+      }
+    ],
+    "info": [
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-001"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-002"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-003"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-004"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-005"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-006"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-007"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-008"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-009"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-010"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-011"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-012"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-013"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-014"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-015"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-016"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-017"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-018"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-019"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-019"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-020"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-021"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-022"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-023"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-024"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-025"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-026"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-027"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-028"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-029"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-030"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-031"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-042"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-043"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-044"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-045"
+      },
+      {
+        "level": "info",
+        "code": "COMPLEXITY_MISMATCH",
+        "message": "标记为复杂需求但描述较短",
+        "suggestion": "补充详细描述或调整复杂度评级",
+        "requirement_id": "REQ-20251029-045"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-046"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-047"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-048"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-049"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-050"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-051"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-052"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-053"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-054"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-055"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-056"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-057"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-058"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-059"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-060"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-061"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-062"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-063"
+      },
+      {
+        "level": "info",
+        "code": "COMPLEXITY_MISMATCH",
+        "message": "标记为复杂需求但描述较短",
+        "suggestion": "补充详细描述或调整复杂度评级",
+        "requirement_id": "REQ-20251029-087"
+      },
+      {
+        "level": "info",
+        "code": "COMPLEXITY_MISMATCH",
+        "message": "标记为复杂需求但描述较短",
+        "suggestion": "补充详细描述或调整复杂度评级",
+        "requirement_id": "REQ-20251029-097"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-102"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-103"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-104"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-105"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-142"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-143"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-144"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-145"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-146"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-147"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-148"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-149"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-150"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-151"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-152"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-153"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-154"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-155"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-156"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-157"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-158"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-159"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-160"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-161"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-162"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-163"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-164"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-165"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-166"
+      },
+      {
+        "level": "info",
+        "code": "COMPLEXITY_MISMATCH",
+        "message": "标记为复杂需求但描述较短",
+        "suggestion": "补充详细描述或调整复杂度评级",
+        "requirement_id": "REQ-20251029-166"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-167"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-168"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-169"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-170"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-171"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-172"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-174"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-177"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-178"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-180"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-181"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-182"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-182"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-183"
+      },
+      {
+        "level": "info",
+        "code": "DESCRIPTION_TOO_LONG",
+        "message": "描述较长: 4720 字符",
+        "suggestion": "考虑简化描述或分解为多个需求",
+        "requirement_id": "REQ-20251029-184"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-184"
+      },
+      {
+        "level": "info",
+        "code": "DESCRIPTION_TOO_LONG",
+        "message": "描述较长: 5479 字符",
+        "suggestion": "考虑简化描述或分解为多个需求",
+        "requirement_id": "REQ-20251029-185"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-185"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-186"
+      },
+      {
+        "level": "info",
+        "code": "DESCRIPTION_TOO_LONG",
+        "message": "描述较长: 4343 字符",
+        "suggestion": "考虑简化描述或分解为多个需求",
+        "requirement_id": "REQ-20251029-187"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-187"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-187"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-188"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-188"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-189"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-190"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-190"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-191"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-191"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-192"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-193"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-193"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-194"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-195"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-196"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-197"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-198"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-199"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-200"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-201"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-202"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-203"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-204"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-205"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-206"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-207"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-208"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-209"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-210"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-211"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-212"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-213"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-214"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-215"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-216"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-217"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-218"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-222"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-223"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-223"
+      },
+      {
+        "level": "info",
+        "code": "DESCRIPTION_TOO_LONG",
+        "message": "描述较长: 2504 字符",
+        "suggestion": "考虑简化描述或分解为多个需求",
+        "requirement_id": "REQ-20251029-224"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-224"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-224"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-225"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-225"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-226"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-227"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-228"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-229"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-230"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-231"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-232"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-233"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-234"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-235"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-236"
+      },
+      {
+        "level": "info",
+        "code": "DESCRIPTION_TOO_LONG",
+        "message": "描述较长: 2191 字符",
+        "suggestion": "考虑简化描述或分解为多个需求",
+        "requirement_id": "REQ-20251029-237"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-237"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-237"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-238"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-239"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-239"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-240"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-241"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-242"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-243"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-244"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-245"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-246"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-247"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-248"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-249"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-250"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-251"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-252"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-253"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-254"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-254"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-255"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-256"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-257"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-257"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-258"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-259"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-260"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-260"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-261"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-261"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-262"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-263"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-264"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-265"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-266"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-267"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-268"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-269"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-270"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-271"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-272"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-273"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-274"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-275"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-276"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-277"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-278"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-279"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-280"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-281"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-282"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-283"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-283"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-284"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-285"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-285"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-286"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-287"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-288"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-288"
+      },
+      {
+        "level": "info",
+        "code": "DESCRIPTION_TOO_LONG",
+        "message": "描述较长: 2598 字符",
+        "suggestion": "考虑简化描述或分解为多个需求",
+        "requirement_id": "REQ-20251029-289"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-289"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-289"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-290"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-290"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-291"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-293"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-294"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-294"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-295"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-296"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-296"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-297"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-297"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-298"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-299"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-300"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-301"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-302"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-302"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-303"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-348"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-349"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-350"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-351"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-352"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-353"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-354"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-355"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-356"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-357"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-358"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-359"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-360"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-361"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-362"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-363"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-364"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-365"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-366"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-367"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-368"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-369"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-370"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-371"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-372"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-373"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-373"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-374"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-375"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-376"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-376"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-377"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-377"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-378"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-379"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-380"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-381"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-382"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-382"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-383"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-383"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-384"
+      },
+      {
+        "level": "info",
+        "code": "REPETITIVE_CONTENT",
+        "message": "描述可能包含重复内容",
+        "suggestion": "检查并简化重复的表述",
+        "requirement_id": "REQ-20251029-385"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-385"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-386"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-387"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-388"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-389"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-390"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-391"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-392"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-393"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-394"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-395"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-396"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-397"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-398"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-399"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-400"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-401"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-402"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-403"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-404"
+      },
+      {
+        "level": "info",
+        "code": "TITLE_DESCRIPTION_INCONSISTENCY",
+        "message": "标题和描述内容相关性较低",
+        "suggestion": "确保标题和描述内容一致",
+        "requirement_id": "REQ-20251029-405"
+      }
+    ]
+  },
+  "recommendations": [
+    "有 116 个需求描述过短，建议补充详细的功能描述",
+    "有 128 个功能需求缺少验收标准，建议添加具体的验收条件",
+    "发现 3 个占位符内容，请替换为具体的描述",
+    "发现 119 个严重问题，建议优先处理"
+  ]
+}

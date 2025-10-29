@@ -1,0 +1,45 @@
+{
+  "timestamp": "2025-01-29T10:30:00Z",
+  "summary": {
+    "total_checks": 8,
+    "passed_checks": 4,
+    "failed_checks": 4,
+    "success_rate": "50.0%"
+  },
+  "detailed_results": {
+    "Python版本": true,
+    "必需包": false,
+    "目录结构": true,
+    "核心文件": false,
+    "配置文件": true,
+    "外部服务": false,
+    "工具功能": false,
+    "语法检查": true
+  },
+  "issues": [
+    "包 sqlalchemy 未安装",
+    "包 alembic 未安装",
+    "包 redis 未安装",
+    "包 pyyaml 未安装",
+    "包 jinja2 未安装",
+    "包 pytest 未安装",
+    "包 black 未安装",
+    "包 ruff 未安装",
+    "包 mypy 未安装",
+    "包 bandit 未安装",
+    "文件 tools/execution-engine/claude_executor.py 不存在",
+    "文件 tools/pipeline/pipeline_orchestrator.py 不存在",
+    "流水线编排器功能异常"
+  ],
+  "warnings": [
+    "Redis连接失败: No module named 'redis'",
+    "PostgreSQL检查失败: No module named 'sqlalchemy'"
+  ],
+  "recommendations": [
+    "存在严重问题，需要立即解决后才能正常使用",
+    "定期运行 `python scripts/verify_setup.py` 检查系统状态",
+    "确保Redis和PostgreSQL服务正常运行",
+    "定期更新依赖包版本",
+    "查看docs/目录获取详细使用指南"
+  ]
+}

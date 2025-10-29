@@ -1,0 +1,85 @@
+{
+  "timestamp": "2025-10-29T20:44:05.209829",
+  "summary": {
+    "total_files": 7,
+    "successful_files": 7,
+    "failed_files": 0,
+    "success_rate": "100.0%",
+    "total_requirements": 405
+  },
+  "document_types": {
+    "实施计划": {
+      "files": 2,
+      "requirements": 84
+    },
+    "用户故事": {
+      "files": 1,
+      "requirements": 98
+    },
+    "平台概述": {
+      "files": 1,
+      "requirements": 20
+    },
+    "技术规范": {
+      "files": 1,
+      "requirements": 68
+    },
+    "UI设计": {
+      "files": 1,
+      "requirements": 83
+    },
+    "API规范": {
+      "files": 1,
+      "requirements": 52
+    }
+  },
+  "requirement_types": {
+    "implementation": 5,
+    "general": 272,
+    "functional": 128
+  },
+  "files": [
+    {
+      "file_path": "docs/requirements/03-mvp-implementation-plan.md",
+      "status": "success",
+      "requirement_count": 48,
+      "error": null
+    },
+    {
+      "file_path": "docs/requirements/02-user-stories.md",
+      "status": "success",
+      "requirement_count": 98,
+      "error": null
+    },
+    {
+      "file_path": "docs/requirements/01-platform-overview.md",
+      "status": "success",
+      "requirement_count": 20,
+      "error": null
+    },
+    {
+      "file_path": "docs/requirements/06-implementation-roadmap.md",
+      "status": "success",
+      "requirement_count": 36,
+      "error": null
+    },
+    {
+      "file_path": "docs/requirements/04-technical-specifications.md",
+      "status": "success",
+      "requirement_count": 68,
+      "error": null
+    },
+    {
+      "file_path": "docs/requirements/05-frontend-ui-design-optimization.md",
+      "status": "success",
+      "requirement_count": 83,
+      "error": null
+    },
+    {
+      "file_path": "docs/requirements/07-api-specification.md",
+      "status": "success",
+      "requirement_count": 52,
+      "error": null
+    }
+  ]
+}
