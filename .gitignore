@@ -127,6 +127,16 @@ requirements/parsed/
 *.sqlite
 *.sqlite3
 
+# Transformation workflow test outputs
+execution-test-output*/
+execution/
+!tools/execution/
+
+# Temporary execution artifacts
+tmp/
+temp/
+*.tmp
+
 # AI/ML
 models/
 checkpoints/
