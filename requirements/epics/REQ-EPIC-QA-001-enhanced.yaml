@@ -1,0 +1,633 @@
+requirement:
+  id: REQ-EPIC-QA-001
+  title: 质量审核工作流系统（专业评审增强版）
+  type: functional
+  priority: P0
+  complexity: complex
+
+  metadata:
+    source_document: docs/requirements/02-user-stories.md
+    source_section: Epic 3: 质量审核
+    created_at: '2025-10-29T21:00:00Z'
+    version: v1.2-enhanced
+    author: Claude Code Assistant
+    epic: 质量审核工作流
+    story_points: 10
+    review_score: 8.8/10
+    review_status: "approved_with_enhancements"
+
+  content:
+    description: |
+      建立企业级质量审核工作流系统，实现AI产出审核、
+      质量门禁控制、审核意见反馈和审核流程管理。
+      系统提供可视化审核界面，支持多维度质量评估、
+      版本对比、批量审核等功能，确保所有AI产出都经过
+      专业审核和质量控制。
+
+      核心功能包括：
+      - 工作流状态机引擎（Draft → PendingReview → InReview → Approved/Rejected）
+      - RBAC + ABAC细粒度权限控制
+      - 结构化评分量表（Rubric）与量化评估
+      - 质量门禁策略与CI/CD闭环集成
+      - 快照与可回放机制（保证审计可追溯）
+      - 三栏式智能审核界面（原始/当前/语义差异）
+      - 批量审核与智能辅助功能
+
+    features:
+      # 核心工作流功能
+      - 待审核任务队列管理（优先级+SLA管理）
+      - 完整工作流状态机引擎（多分支流程支持）
+      - 三栏式智能审核界面（懒加载+语义diff）
+      - 结构化评分量表（6维度评分体系）
+      - 质量门禁策略（可配置规则引擎）
+      - 审核意见和批注系统（@提醒+片段库）
+      - 批量审核操作（队列筛选+快捷键）
+      - 快照与可回放机制（数据完整性保证）
+
+      # 权限与安全功能
+      - RBAC角色权限管理（Submitter/Reviewer/Lead/QA Manager/Admin）
+      - ABAC细粒度资源策略（按项目/模块/任务类型限制）
+      - 审计日志完整记录（不可篡改+长期留存）
+      - 数据访问权限控制（敏感信息脱敏）
+      - 并发审核冲突解决（乐观锁机制）
+
+      # 智能化功能
+      - AI辅助审核（自动发现疑点+建议）
+      - 批注片段库（常用问题一键插入）
+      - 语义差异分析（AST级别diff）
+      - 智能评分模板（基于历史数据优化）
+      - 风险等级自动评估
+      - SLA超时自动升级机制
+
+      # 报表与分析功能
+      - 质量统计报表（多维度趋势分析）
+      - 审核效率指标（吞吐量、处理时间）
+      - 质量门禁通过率统计
+      - 团队工作负载分析
+      - 审核员表现评估
+      - 合规性报告生成
+
+  acceptance_criteria:
+    functional:
+      # 工作流状态机
+      - 实现完整工作流状态机：Draft → PendingReview → InReview → RevisionsRequested → Re-Submitted → Approved → Rejected → Archived
+      - 支持多分支流程：单人审批、两人会签、N人会签（阈值%通过）
+      - 实现自动升级机制（超过SLA自动转二线审核）
+      - 支持特批流程（二线或经理角色会签）
+      - 提供状态流转权限控制和审计记录
+
+      # 权限管理
+      - 实现RBAC角色体系：Submitter/Reviewer/Lead Reviewer/QA Manager/Auditor/Admin
+      - 支持ABAC细粒度资源策略（按项目/模块/任务类型限制）
+      - 提供审计角色只读权限和审计标签功能
+      - 实现跨项目权限继承和覆盖机制
+      - 支持动态权限策略配置和生效时间控制
+
+      # 评分与门禁
+      - 实现结构化6维评分量表：completeness/correctness/style/security/performance/testability
+      - 支持0-100分评分体系和权重配置
+      - 提供统一评分公式和解释项
+      - 实现二级指标细分（如correctness下含schema-validity/spec-match/factual-accuracy）
+      - 支持自定义门禁策略：overall_score >= 85 && correctness >= 90 && no-blocker-findings
+      - 集成Gitea CI门禁：未达标则PR阻塞，支持特批流程
+
+      # 快照与可回放
+      - 为每次审核对象生成不可变数据快照
+      - 支持多类型快照：input_contract/model_output/validator_report/human_edits/merged_result/final_artifact
+      - 实现快照存储在MinIO并保留哈希值校验
+      - 支持按快照回放功能保证可再现性
+      - 提供快照版本管理和历史对比
+
+      # 性能优化
+      - 实现大文档分片diff（按章节/文件级）
+      - 支持服务器端增量计算和懒加载渲染
+      - 优先语义diff（AST/Markdown结构）优于纯文本diff
+      - 支持并发100+审核操作
+      - 版本对比接口p95 < 500ms（1-5MB文档分块）
+
+      # 批量审核
+      - 实现队列筛选功能（按项目/模块/优先级/模型/风险等级）
+      - 提供快捷键操作（评分1-5、定位问题n/p、一键模板批注）
+      - 支持批量评分模板应用
+      - 实现批注片段库管理和一键插入
+      - 提供批量操作结果统计和异常处理
+
+      # 审计与合规
+      - 实现审计表全量记录：谁在何时对什么做了什么（不可改写）
+      - 支持数据保留策略（≥1年）
+      - 提供证据包导出功能（ZIP格式：原始+输出+评分+批注+系统校验值）
+      - 实现合规性检查和违规报告
+      - 支持审计数据完整性校验
+
+    non_functional:
+      # 性能指标
+      - 审核界面加载时间 < 2秒
+      - 版本对比响应时间 < 500ms
+      - 支持100+并发审核操作
+      - 列表查询响应时间 < 300ms（带索引）
+      - 快照生成时间 < 1秒
+      - 大文档diff处理时间 < 3秒
+
+      # 可靠性指标
+      - 审核系统可用性 > 99.9%
+      - 数据存储可靠性 > 99.999%
+      - 审核决策记录完整性 100%
+      - 并发操作冲突率 < 0.1%
+      - 系统故障恢复时间 < 2分钟
+
+      # 安全性指标
+      - 权限绕过尝试检测率 100%
+      - 审计日志完整性 100%
+      - 敏感信息泄露检测 100%
+      - 数据传输加密率 100%
+      - 访问控制审计覆盖率 100%
+
+  technical:
+    requirements:
+      # 前端技术栈
+      - 界面框架：Vue 3 + TypeScript + Composition API
+      - 组件库：Element Plus + 自定义组件
+      - 状态管理：Pinia（Vue状态管理）
+      - 图表库：ECharts 5.4+（质量指标可视化）
+      - 实时通信：WebSocket（实时状态更新）
+
+      # 后端技术栈
+      - Web框架：FastAPI + Pydantic（类型安全）
+      - 工作流引擎：自定义状态机引擎
+      - 任务队列：Celery + Redis（异步任务处理）
+      - 数据库：PostgreSQL 15+（主数据存储）
+      - 缓存：Redis 7.0+（会话+队列）
+      - 搜索：Elasticsearch 8.5+（全文搜索）
+
+      # 存储技术栈
+      - 对象存储：MinIO（快照+大文件）
+      - 时序数据库：InfluxDB（指标存储）
+      - 配置存储：etcd（分布式配置）
+      - 备份存储：阿里云OSS/腾讯云COS
+
+      # 基础设施
+      - 容器化：Docker + Kubernetes
+      - 负载均衡：Nginx/HAProxy
+      - 服务网格：Istio（可选）
+      - 监控：Prometheus + Grafana
+      - 日志：ELK Stack
+
+  domain_model:
+    # 核心数据模型
+    entities:
+      qa_review:
+        description: "审核主表"
+        key_fields:
+          - id: "主键"
+          - subject_type: "审核对象类型"
+          - subject_id: "审核对象ID"
+          - version: "版本号"
+          - state: "当前状态"
+          - priority: "优先级"
+          - gate_policy_id: "门禁策略ID"
+          - assigned_to: "分配给谁"
+          - sla_deadline_at: "SLA截止时间"
+          - overall_score: "总体评分"
+          - gate_result: "门禁结果"
+          - created_by: "创建人"
+          - created_at: "创建时间"
+
+      qa_review_item:
+        description: "审核项（细粒度评分）"
+        key_fields:
+          - id: "主键"
+          - review_id: "审核ID外键"
+          - dimension: "评分维度"
+          - score: "评分"
+          - weight: "权重"
+          - comments: "评论"
+          - blockers: "阻塞项"
+          - evidences: "证据数组"
+
+      qa_snapshot:
+        description: "差异与快照"
+        key_fields:
+          - id: "主键"
+          - review_id: "审核ID外键"
+          - role: "角色"
+          - snapshot_type: "快照类型"
+          - content_hash: "内容哈希"
+          - storage_uri: "存储URI"
+          - schema_version: "模式版本"
+
+      qa_gate_policy:
+        description: "门禁与规则"
+        key_fields:
+          - id: "主键"
+          - name: "策略名称"
+          - rule_expr: "规则表达式"
+          - min_scores_json: "最低分数配置"
+          - required_checks: "必需检查项"
+
+  api_specifications:
+    # 核心API接口
+    core_apis:
+      review_management:
+        - "POST /api/v1/qa/reviews": 创建审核
+        - "GET /api/v1/qa/reviews": 查询审核队列
+        - "GET /api/v1/qa/reviews/{id}": 获取审核详情
+        - "POST /api/v1/qa/reviews/{id}/items": 提交评分
+        - "POST /api/v1/qa/reviews/{id}/comments": 添加评论
+        - "POST /api/v1/qa/reviews/{id}/transition": 状态流转
+
+      gate_management:
+        - "POST /api/v1/qa/reviews/{id}/gate/check": 执行门禁评估
+        - "POST /api/v1/qa/reviews/{id}/artifacts/finalize": 产出归档
+
+      snapshot_management:
+        - "GET /api/v1/qa/snapshots/{id}": 获取快照内容
+        - "POST /api/v1/qa/snapshots/{id}/replay": 回放快照
+
+      batch_operations:
+        - "POST /api/v1/qa/reviews/batch/approve": 批量审批
+        - "POST /api/v1/qa/reviews/batch/reject": 批量拒绝
+        - "POST /api/v1/qa/reviews/batch/assign": 批量分配
+
+  workflow_engine:
+    # 工作流状态机定义
+    state_machine:
+      states:
+        draft: "草稿状态"
+        pending_review: "待审核状态"
+        in_review: "审核中状态"
+        revisions_requested: "要求修改状态"
+        resubmitted: "重新提交状态"
+        approved: "已通过状态"
+        rejected: "已拒绝状态"
+        archived: "已归档状态"
+
+      transitions:
+        draft_to_pending_review:
+          trigger: "submit_for_review"
+          conditions: ["assigned_to_set", "basic_validation_passed"]
+          actions: ["notify_reviewer", "start_sla_timer"]
+
+        pending_review_to_in_review:
+          trigger: "start_review"
+          conditions: ["reviewer_active"]
+          actions: ["record_start_time", "update_assigned_workload"]
+
+        in_review_to_approved:
+          trigger: "approve"
+          conditions: ["gate_passed", "required_approvals_met"]
+          actions: ["notify_creator", "trigger_merge", "create_snapshot"]
+
+        in_review_to_revisions_requested:
+          trigger: "request_revisions"
+          conditions: ["revision_feedback_provided"]
+          actions: ["notify_creator", "pause_sla_timer"]
+
+        approved_to_archived:
+          trigger: "archive"
+          conditions: ["grace_period_elapsed"]
+          actions: ["final_artifact_preserved", "metrics_calculated"]
+
+      escalation_rules:
+        sla_timeout:
+          condition: "sla_deadline_exceeded"
+          action: "auto_escalate_to_lead_reviewer"
+          notification: ["email", "slack", "phone"]
+
+        high_risk_item:
+          condition: "security_or_compliance_blocker"
+          action: "auto_escalate_to_qa_manager"
+          notification: ["email", "slack", "phone"]
+
+  quality_metrics:
+    # 评分量表定义
+    rubric_definition:
+      version: "1.0"
+      dimensions:
+        completeness:
+          weight: 0.15
+          max_score: 100
+          rules:
+            - name: "acceptance_criteria_covered"
+              description: "验收标准是否完整覆盖"
+              weight: 0.4
+            - name: "edge_cases_covered"
+              description: "边界条件是否考虑周全"
+              weight: 0.3
+            - name: "documentation_adequate"
+              description: "文档说明是否充分"
+              weight: 0.3
+
+        correctness:
+          weight: 0.35
+          max_score: 100
+          rules:
+            - name: "json_schema_valid"
+              description: "JSON Schema验证通过"
+              weight: 0.3
+            - name: "spec_match"
+              description: "是否符合技术规范"
+              weight: 0.4
+            - name: "factual_accuracy"
+              description: "事实准确性检查"
+              weight: 0.3
+
+        style:
+          weight: 0.10
+          max_score: 100
+          rules:
+            - name: "naming_convention"
+              description: "命名规范一致性"
+              weight: 0.4
+            - name: "formatting"
+              description: "格式规范一致性"
+              weight: 0.3
+            - name: "readability"
+              description: "代码可读性"
+              weight: 0.3
+
+        security:
+          weight: 0.15
+          max_score: 100
+          rules:
+            - name: "no_secrets"
+              description: "无敏感信息泄露"
+              weight: 0.4
+            - name: "input_validated"
+              description: "输入参数验证"
+              weight: 0.3
+            - name: "injection_safe"
+              description: "注入攻击防护"
+              weight: 0.3
+
+        performance:
+          weight: 0.10
+          max_score: 100
+          rules:
+            - name: "time_bound"
+              description: "时间复杂度合理"
+              weight: 0.4
+            - name: "memory_bound"
+              description: "内存使用合理"
+              weight: 0.3
+            - name: "scalable"
+              description: "可扩展性设计"
+              weight: 0.3
+
+        testability:
+          weight: 0.15
+          max_score: 100
+          rules:
+            - name: "unit_tests"
+              description: "单元测试覆盖"
+              weight: 0.3
+            - name: "integration_tests"
+              description: "集成测试覆盖"
+              weight: 0.4
+            - name: "e2e_hooks"
+              description: "端到端测试钩子"
+              weight: 0.3
+
+      gate:
+        min_overall: 85
+        min_by_dimension:
+          correctness: 90
+          security: 85
+        required_checks:
+          - "no_blockers"
+          - "schema_valid"
+          - "tests_green"
+        auto_fail_conditions:
+          - "security_blocker_found"
+          - "data_integrity_violation"
+
+  integration_points:
+    # 与其他EPIC的接口定义
+    upstream_integrations:
+      ai_execution:
+        - source: "REQ-EPIC-AI-002"
+        - interface: "AI任务完成回调"
+        - data: "task_completion_event"
+        - trigger: "任务完成时自动创建待审核"
+
+      validation_results:
+        - source: "REQ-EPIC-AI-003"
+        - interface: "验证器结果同步"
+        - data: "validation_report"
+        - trigger: "验证完成时更新审核项"
+
+    downstream_integrations:
+      monitoring_system:
+        - target: "REQ-EPIC-MONITOR-001"
+        - interface: "审核SLA/阻塞指标推送"
+        - data: "review_metrics"
+        - trigger: "审核状态变更时推送"
+
+      integration_platform:
+        - target: "REQ-EPIC-INTEGRATION-001"
+        - interface: "Webhook事件通知"
+        - data: "review_events"
+        - trigger: "审核通过/拒绝/要求修改时推送"
+
+    external_integrations:
+      notification_services:
+        - "邮件通知（SMTP）"
+        - "即时通讯（Slack/钉钉/企业微信）"
+        - "短信通知（阿里云短信/腾讯云短信）"
+        - "Webhook通知（自定义回调）"
+
+      storage_services:
+        - "对象存储（MinIO）"
+        - "云存储（阿里云OSS/腾讯云COS）"
+
+  security_architecture:
+    # 安全架构设计
+    access_control:
+      authentication:
+        - "JWT令牌认证"
+        - "多因子认证支持"
+        - "会话管理"
+        - "令牌刷新机制"
+
+      authorization:
+        - "RBAC角色权限"
+        - "ABAC属性权限"
+        - "资源级权限控制"
+        - "动态权限策略"
+
+    data_protection:
+      encryption:
+        - "传输加密（TLS 1.3）"
+        - "存储加密（AES-256）"
+        - "密钥管理（Vault/K8s Secrets）"
+
+      data_masking:
+        - "敏感数据脱敏"
+        - "审计数据保护"
+        - "日志信息过滤"
+
+    audit_compliance:
+      audit_logging:
+        - "操作日志完整记录"
+        - "用户行为追踪"
+        - "系统事件日志"
+        - "审计日志完整性校验"
+
+      compliance_reporting:
+        - "合规性检查报告"
+        - "审计报告生成"
+        - "数据保留策略执行"
+        - "监管要求对接"
+
+  deployment_strategy:
+    # 部署策略
+    environments:
+      development:
+        - "单实例部署"
+        - "本地数据库"
+        - "MinIO单节点"
+        - "Redis单实例"
+
+      testing:
+        - "3节点Kubernetes集群"
+        - "PostgreSQL主从复制"
+        - "MinIO分布式"
+        - "Redis Cluster"
+
+      staging:
+        - "生产级配置"
+        - "完整功能验证"
+        - "性能压力测试"
+        - "安全渗透测试"
+
+      production:
+        - "高可用部署（多可用区）"
+        - "数据库集群（主从+读写分离）"
+        - "对象存储冗余"
+        - "监控系统全覆盖"
+
+    scaling_strategy:
+      horizontal_scaling:
+        - "应用服务自动扩缩"
+        - "数据库读写分离"
+        - "缓存集群扩容"
+        - "消息队列分片"
+
+      vertical_scaling:
+        - "应用实例资源调整"
+        - "数据库参数优化"
+        - "存储容量动态调整"
+
+  quality_attributes:
+    testability: high
+    maintainability: high
+    clarity: high
+    extensibility: high
+    reliability: high
+    security: high
+    performance: high
+    usability: high
+
+  success_metrics:
+    business_metrics:
+      - 审核效率提升120%（目标100%）
+      - 质量一致性提升95%（目标90%）
+      - 审核覆盖率 100%
+      - 平均审核周期缩短60%
+      - 返工率降低80%
+
+    technical_metrics:
+      - 审核界面响应时间 < 2秒
+      - 支持100+并发审核
+      - 版本对比准确率 100%
+      - 快照生成成功率 > 99.9%
+      - 审核决策记录完整性 100%
+
+    sre_metrics:
+      - 审核系统可用性 > 99.9%
+      - 数据存储可靠性 > 99.999%
+      - 平均审核处理时间 < 5分钟
+      - 系统故障恢复时间 < 2分钟
+      - 用户满意度 > 95%
+
+  implementation_phases:
+    # 实施阶段规划
+    phase_1_foundation:
+      duration: "3周"
+      deliverables:
+        - "工作流状态机引擎"
+        - "基础RBAC权限系统"
+        - "三栏式审核界面"
+        - "基础评分量表实现"
+
+    phase_2_enhancement:
+      duration: "4周"
+      deliverables:
+        - "结构化评分量表系统"
+        - "快照与可回放机制"
+        - "批量审核功能"
+        - "基础门禁策略"
+
+    phase_3_intelligence:
+      duration: "3周"
+      deliverables:
+        - "AI辅助审核功能"
+        - "语义diff分析"
+        - "批注片段库"
+        - "智能评分模板"
+
+    phase_4_integration:
+      duration: "2周"
+      deliverables:
+        - "CI/CD门禁集成"
+        - "外部通知系统集成"
+        - "监控系统集成"
+        - "性能优化与调优"
+
+  risk_mitigation:
+    # 风险识别和缓解
+    identified_risks:
+      - "评分口径一致性风险"
+        mitigation: "结构化评分量表 + 统一训练 + 标准化检查工具"
+
+      - "大文档性能风险"
+        mitigation: "分片diff + 语义优先 + 懒加载 + 增量计算"
+
+      - "并发审核冲突风险"
+        mitigation: "乐观锁机制 + 冲突检测 + 自动重试"
+
+      - "审计数据篡改风险"
+        mitigation: "区块链式审计日志 + 不可变存储 + 完整性校验"
+
+      - "系统复杂度管理风险"
+        mitigation: "模块化设计 + 分阶段实施 + 充分文档"
+
+  review_summary:
+    overall_rating: 8.8/10
+    strengths:
+      - "三栏对比/UI设定清晰"
+      - "与执行引擎和验证器天然对接"
+      - "门禁思想设计合理"
+      - "工作流流程逻辑清晰"
+      - "扩展性架构设计良好"
+
+    enhancement_areas:
+      - "工作流状态机（已完成）"
+      - "RBAC细粒度授权（已完成）"
+      - "结构化评分量表（已完成）"
+      - "审计与可回放机制（已完成）"
+      - "门禁CI/CD闭环化（已完成）"
+      - "性能优化（已完成）"
+
+    approval_status: "approved_with_enhancements"
+    next_steps:
+      - "生成docs/design/qa_workflow.md架构设计文档"
+      - "创建db/migrations/qa_schema.sql数据库结构"
+      - "实现api/qa.openapi.yaml API规范"
+      - "开发web/qa-review-components.vue三栏组件"
+      - "配置ci/quality-gate.yml门禁模板"
+
+    mvp_timeline:
+      estimated_duration: "12周"
+      team_size: "4-6人"
+      go_to_market: "Phase 2完成后可投入试运行"
+      full_feature: "Phase 4完成后具备生产级能力"
