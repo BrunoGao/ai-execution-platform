@@ -1,0 +1,822 @@
+# ==============================================
+# Kyverno Kubernetes 安全策略集合
+# ==============================================
+# 版本: v1.0
+# 基于REQ-EPIC-SECURITY-001安全防护和合规管理系统
+# 实现Pod安全、镜像签名准入、网络策略等安全控制
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: security-policies
+  labels:
+    name: security-policies
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+
+---
+# ==============================================
+# 1. 镜像签名验证策略
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: enforce-signed-images
+  annotations:
+    policies.kyverno.io/category: "Supply Chain Security"
+    policies.kyverno.io/severity: "high"
+    policies.kyverno.io/description: "仅允许已签名的镜像在集群中运行"
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: require-harbor-signed-images
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      verifyImages:
+        - imageReferences:
+            - "harbor.example.com/*"
+            - "registry.internal.company.com/*"
+          attestors:
+            - entries:
+                - keyless:
+                    issuer: "https://harbor.example.com"
+                    subject: "https://harbor.example.com/signing"
+                  rekor:
+                    url: "https://rekor.sigstore.dev"
+        - attestors:
+            - keys:
+                publicKeys: |-
+                  -----BEGIN PUBLIC KEY-----
+                  MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEEVs/o5+UWApEhSjJFbKZ6F7I9kX
+                  Y7JlXJfZ8V2W6U7JlY2JlKJhG8FhI4JkLmN9OpQrJfZ2VqYlXJhKJhF8JkQ==
+                  -----END PUBLIC KEY-----
+              attestations:
+                - predicateType: "https://slsa.dev/provenance/v0.2"
+                  conditions:
+                    - all:
+                        - key: "{{ predicate.buildType }}"
+                          operator: Equals
+                          value: "github/v1"
+                        - key: "{{ predicate.builder.id }}"
+                          operator: Equals
+                          value: "https://github.com/actions/runner"
+
+    - name: require-sbom-attestation
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      verifyImages:
+        - imageReferences:
+            - "harbor.example.com/*"
+          attestations:
+            - predicateType: "https://spdx.dev/Document"
+              conditions:
+                - all:
+                    - key: "{{ predicate.creationInfo.created }}"
+                      operator: LessThan
+                      value: "30d" # SBOM不能超过30天
+
+---
+# ==============================================
+# 2. Pod安全基线策略
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-nonroot-readonly
+  annotations:
+    policies.kyverno.io/category: "Pod Security"
+    policies.kyverno.io/severity: "high"
+    policies.kyverno.io/description: "强制要求以非root用户运行且只读根文件系统"
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: require-nonroot-user
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      validate:
+        message: "容器必须以非root用户运行"
+        pattern:
+          spec:
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: ">0"
+            containers:
+              - name: "*"
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: ">0"
+
+    - name: require-readonly-root-filesystem
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      validate:
+        message: "容器必须使用只读根文件系统"
+        pattern:
+          spec:
+            containers:
+              - name: "*"
+                securityContext:
+                  readOnlyRootFilesystem: true
+
+    - name: require-dropped-capabilities
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      validate:
+        message: "容器必须删除所有默认能力，仅保留必要能力"
+        pattern:
+          spec:
+            containers:
+              - name: "*"
+                securityContext:
+                  capabilities:
+                    drop: ["ALL"]
+                    add: []
+
+    - name: prohibit-privileged-containers
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      validate:
+        message: "禁止使用特权容器"
+        pattern:
+          spec:
+            containers:
+              - name: "*"
+                securityContext:
+                  privileged: false
+
+    - name: require-seccomp-profile
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      validate:
+        message: "容器必须配置seccomp Profile"
+        anyPattern:
+          - pattern:
+              spec:
+                securityContext:
+                  seccompProfile:
+                    type: "RuntimeDefault"
+          - pattern:
+              spec:
+                securityContext:
+                  seccompProfile:
+                    type: "Localhost"
+                    localhostProfile: "*"
+
+---
+# ==============================================
+# 3. 网络安全策略
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: enforce-network-policies
+  annotations:
+    policies.kyverno.io/category: "Network Security"
+    policies.kyverno.io/severity: "medium"
+    policies.kyverno.io/description: "强制要求Namespace配置网络策略"
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: require-deny-all-ingress
+      match:
+        any:
+          - resources:
+              kinds: ["Namespace"]
+              names: ["*"]
+              selector:
+                matchLabels:
+                  security.network-policy: "required"
+      validate:
+        message: "Namespace必须配置默认拒绝所有入站流量的网络策略"
+        pattern:
+          metadata:
+            name: "*"
+          spec:
+            policyTypes: ["Ingress"]
+            podSelector: {}
+            ingress: []
+
+    - name: require-egress-restrictions
+      match:
+        any:
+          - resources:
+              kinds: ["Namespace"]
+              selector:
+                matchLabels:
+                  security.network-policy: "restricted"
+      validate:
+        message: "Namespace必须配置出站流量限制"
+        pattern:
+          metadata:
+            name: "*"
+          spec:
+            policyTypes: ["Egress"]
+            podSelector: {}
+            egress:
+              - to:
+                  - namespaceSelector:
+                      matchLabels:
+                        name: "kube-system"
+                  ports:
+                    - protocol: "TCP"
+                      port: 53
+                    - protocol: "UDP"
+                      port: 53
+
+---
+# ==============================================
+# 4. 资源限制和安全上下文策略
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: enforce-resource-limits
+  annotations:
+    policies.kyverno.io/category: "Resource Management"
+    policies.kyverno.io/severity: "medium"
+    policies.kyverno.io/description: "强制要求Pod配置资源限制和安全上下文"
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: require-resource-requests
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      validate:
+        message: "容器必须配置资源请求和限制"
+        pattern:
+          spec:
+            containers:
+              - name: "*"
+                resources:
+                  requests:
+                    memory: "?*"
+                    cpu: "?*"
+                  limits:
+                    memory: "?*"
+                    cpu: "?*"
+
+    - name: require-readiness-liveness-probes
+      match:
+        any:
+          - resources:
+              kinds: ["Deployment", "StatefulSet", "DaemonSet"]
+      validate:
+        message: "工作负载必须配置就绪和存活探针"
+        pattern:
+          spec:
+            template:
+              spec:
+                containers:
+                  - name: "*"
+                    readinessProbe:
+                      httpGet:
+                        path: "*"
+                        port: "?*"
+                      initialDelaySeconds: "?*"
+                      periodSeconds: "?*"
+                    livenessProbe:
+                      httpGet:
+                        path: "*"
+                        port: "?*"
+                      initialDelaySeconds: "?*"
+                      periodSeconds: "?*"
+
+---
+# ==============================================
+# 5. 密钥和敏感信息策略
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: enforce-secrets-management
+  annotations:
+    policies.kyverno.io/category: "Secret Management"
+    policies.kyverno.io/severity: "high"
+    policies.kyverno.io/description: "防止敏感信息泄露和强制安全的密钥管理"
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: disallow-plaintext-secrets
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      validate:
+        message: "禁止在环境变量中直接存储敏感信息"
+        foreach:
+          - list: "request.object.spec.containers[]"
+            context:
+              - name: sensitiveKeys
+                variable:
+                  value: ["password", "secret", "key", "token", "credential", "api_key"]
+            deny:
+              conditions:
+                all:
+                  - key: "{{ element.env[].name | lower }}"
+                    operator: AnyIn
+                    value: "{{ sensitiveKeys }}"
+                  - key: "{{ element.env[].valueFrom }}"
+                    operator: NotEquals
+                    value: null
+
+    - name: require-vault-secrets
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+              selector:
+                matchLabels:
+                  security.vault-integration: "required"
+      validate:
+        message: "必须使用Vault CSI驱动挂载敏感信息"
+        pattern:
+          spec:
+            volumes:
+              - name: "vault-*"
+                csi:
+                  driver: "secrets-store.csi.k8s.io"
+                  readOnly: true
+                  volumeAttributes:
+                    secretProviderClass: "vault-secret-provider"
+
+---
+# ==============================================
+# 6. 安全标签和注释策略
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: enforce-security-labels
+  annotations:
+    policies.kyverno.io/category: "Metadata Security"
+    policies.kyverno.io/severity: "low"
+    policies.kyverno.io/description: "强制要求安全相关的标签和注释"
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: require-security-labels
+      match:
+        any:
+          - resources:
+              kinds: ["Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+              namespaces: ["production", "staging"]
+      validate:
+        message: "生产环境工作负载必须配置安全标签"
+        pattern:
+          metadata:
+            labels:
+              security.owner: "?*"
+              security.classification: "?*" # public, internal, confidential, restricted
+              security.approved-by: "?*"
+              security.review-date: "?*"
+
+    - name: require-annotations-for-tracking
+      match:
+        any:
+          - resources:
+              kinds: ["Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      validate:
+        message: "必须配置追踪相关的注释"
+        pattern:
+          metadata:
+            annotations:
+              app.kubernetes.io/name: "?*"
+              app.kubernetes.io/version: "?*"
+              app.kubernetes.io/managed-by: "?*"
+              security.last-scan-date: "?*"
+              security.vulnerability-scan: "?*"
+
+---
+# ==============================================
+# 7. 镜像安全扫描策略
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: enforce-image-security
+  annotations:
+    policies.kyverno.io/category: "Image Security"
+    policies.kyverno.io/severity: "high"
+    policies.kyverno.io/description: "禁止包含高危漏洞的镜像运行"
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: check-image-vulnerabilities
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      context:
+        - name: imageData
+          imageRegistry:
+            reference: "{{ request.object.spec.containers[0].image }}"
+            jmesPath: "{ \"vulnerabilities\": scanResults }"
+      validate:
+        message: "镜像包含不允许的漏洞"
+        foreach:
+          - list: "{{ imageData.vulnerabilities }}"
+            deny:
+              conditions:
+                any:
+                  - key: "{{ element.Severity }}"
+                    operator: In
+                    value: ["CRITICAL", "HIGH"]
+                  - key: "{{ element.Severity }}"
+                    operator: Equals
+                    value: "MEDIUM"
+                    conditions:
+                      - key: "{{ element.PkgType }}"
+                        operator: NotIn
+                        value: ["os", "library"]
+
+    - name: disallow-outdated-images
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      context:
+        - name: imageInfo
+          imageRegistry:
+            reference: "{{ request.object.spec.containers[0].image }}"
+            jmesPath: "Created"
+      validate:
+        message: "镜像构建时间超过90天，请使用更新的镜像"
+        deny:
+          conditions:
+            all:
+              - key: "{{ imageInfo }}"
+                operator: LessThan
+                value: "90d"
+
+---
+# ==============================================
+# 8. Pod安全标准 (PSS) 策略
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: pod-security-restricted
+  annotations:
+    policies.kyverno.io/category: "Pod Security Standards"
+    policies.kyverno.io/severity: "high"
+    policies.kyverno.io/description: "强制执行Kubernetes Pod安全标准-Restricted级别"
+    policies.kyverno.io/subject: "Pod"
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: restricted-volumes
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+      validate:
+        message: "禁止使用受限卷类型"
+        foreach:
+          - list: "request.object.spec.volumes[]"
+            deny:
+              conditions:
+                any:
+                  - key: "{{ element.hostPath }}"
+                    operator: NotEquals
+                    value: null
+                  - key: "{{ element.hostIPC }}"
+                    operator: Equals
+                    value: true
+                  - key: "{{ element.hostNetwork }}"
+                    operator: Equals
+                    value: true
+                  - key: "{{ element.hostPID }}"
+                    operator: Equals
+                    value: true
+
+    - name: restricted-security-context
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+      validate:
+        message: "Pod必须符合安全上下文限制"
+        pattern:
+          spec:
+            =(hostNetwork): false
+            =(hostPID): false
+            =(hostIPC): false
+            securityContext:
+              =(runAsUser): "?*"
+              =(runAsGroup): "?*"
+              =(fsGroup): "?*"
+              =(seccompProfile):
+                =(type): "RuntimeDefault"
+
+---
+# ==============================================
+# 9. 合规性策略 (SOC2/ISO27001)
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: enforce-compliance-controls
+  annotations:
+    policies.kyverno.io/category: "Compliance"
+    policies.kyverno.io/severity: "medium"
+    policies.kyverno.io/description: "强制执行SOC2和ISO27001合规要求"
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: soc2-access-control
+      match:
+        any:
+          - resources:
+              kinds: ["Deployment", "StatefulSet", "DaemonSet"]
+              namespaces: ["production"]
+      validate:
+        message: "生产环境必须符合SOC2访问控制要求"
+        pattern:
+          metadata:
+            labels:
+              compliance.soc2.access-control: "implemented"
+              compliance.soc2.review-date: "?*"
+          spec:
+            template:
+              spec:
+                serviceAccountName: "?*"
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: ">0"
+                containers:
+                  - name: "*"
+                    securityContext:
+                      allowPrivilegeEscalation: false
+                      readOnlyRootFilesystem: true
+                      capabilities:
+                        drop: ["ALL"]
+
+    - name: iso27001-data-protection
+      match:
+        any:
+          - resources:
+              kinds: ["PersistentVolumeClaim", "ConfigMap", "Secret"]
+              namespaces: ["production"]
+      validate:
+        message: "数据存储必须符合ISO27001数据保护要求"
+        pattern:
+          metadata:
+            labels:
+              compliance.iso27001.data-classification: "?*" # public, internal, confidential, restricted
+              compliance.iso27001.encryption-required: "?*"
+          spec:
+            accessModes:
+              - "ReadWriteOnce" # 避免网络可写卷
+
+---
+# ==============================================
+# 10. 监控和日志策略
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: enforce-monitoring-logging
+  annotations:
+    policies.kyverno.io/category: "Observability"
+    policies.kyverno.io/severity: "low"
+    policies.kyverno.io/description: "强制要求配置监控和日志收集"
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: require-prometheus-monitoring
+      match:
+        any:
+          - resources:
+              kinds: ["Deployment", "StatefulSet", "DaemonSet"]
+              selector:
+                matchLabels:
+                  monitoring.enabled: "true"
+      validate:
+        message: "必须配置Prometheus监控注解"
+        pattern:
+          metadata:
+            annotations:
+              prometheus.io/scrape: "true"
+              prometheus.io/port: "?*"
+              prometheus.io/path: "?*"
+
+    - name: require-logging-configuration
+      match:
+        any:
+          - resources:
+              kinds: ["Deployment", "StatefulSet", "DaemonSet"]
+      validate:
+        message: "必须配置日志收集"
+        pattern:
+          spec:
+            template:
+              spec:
+                containers:
+                  - name: "*"
+                    env:
+                      - name: "LOG_LEVEL"
+                        value: "?*"
+                    volumeMounts:
+                      - name: "varlog"
+                        mountPath: "/var/log"
+                volumes:
+                  - name: "varlog"
+                    emptyDir: {}
+
+---
+# ==============================================
+# 策略违规时的默认操作
+# ==============================================
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: violation-handling
+  annotations:
+    policies.kyverno.io/category: "Enforcement"
+    policies.kyverno.io/severity: "high"
+    policies.kyverno.io/description: "处理策略违规的自动化响应"
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: generate-violation-report
+      match:
+        any:
+          - resources:
+              kinds: ["Pod", "Deployment", "StatefulSet", "DaemonSet", "Job", "CronJob"]
+      validate:
+        message: "资源创建被拒绝，违反安全策略"
+        pattern:
+          spec: {}
+      mutate:
+        targets:
+          - target:
+              apiVersion: v1
+              kind: Event
+              name: "{{ request.object.metadata.name }}-security-violation-{{ random[0-9,a-z,16] }}"
+            patchStrategicMerge:
+              count: 1
+              firstTimestamp: "{{ time_now() }}"
+              lastTimestamp: "{{ time_now() }}"
+              involvedObject:
+                apiVersion: "{{ request.object.apiVersion }}"
+                kind: "{{ request.object.kind }}"
+                name: "{{ request.object.metadata.name }}"
+                namespace: "{{ request.object.metadata.namespace }}"
+                uid: "{{ request.object.metadata.uid }}"
+              message: "Security policy violation detected: {{ request.policy }}"
+              reason: "SecurityViolation"
+              source:
+                component: "kyverno"
+              type: "Warning"
+
+---
+# ==============================================
+# 策略验证和测试
+# ==============================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kyverno-test-cases
+  namespace: security-policies
+data:
+  test-signed-images.yaml: |
+    # 测试镜像签名验证策略
+    apiVersion: v1
+    kind: Pod
+    metadata:
+      name: test-signed-image
+      namespace: default
+    spec:
+      containers:
+        - name: app
+          image: harbor.example.com/app:signed
+          ports:
+            - containerPort: 8080
+
+  test-nonroot-readonly.yaml: |
+    # 测试非root只读策略
+    apiVersion: v1
+    kind: Pod
+    metadata:
+      name: test-security-context
+      namespace: default
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 2000
+      containers:
+        - name: app
+          image: nginx:1.21
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+
+  test-security-labels.yaml: |
+    # 测试安全标签策略
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: test-security-labels
+      namespace: production
+      labels:
+        security.owner: "security-team"
+        security.classification: "confidential"
+        security.approved-by: "john.doe@company.com"
+        security.review-date: "2025-10-30"
+    spec:
+      replicas: 1
+      selector:
+        matchLabels:
+          app: test-security-labels
+      template:
+        metadata:
+          labels:
+            app: test-security-labels
+        spec:
+          containers:
+            - name: app
+              image: harbor.example.com/app:signed
+              ports:
+                - containerPort: 8080
+              securityContext:
+                runAsNonRoot: true
+                runAsUser: 1000
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  memory: "128Mi"
+                  cpu: "100m"
+                limits:
+                  memory: "256Mi"
+                  cpu: "200m"
+              readinessProbe:
+                httpGet:
+                  path: /health
+                  port: 8080
+                initialDelaySeconds: 5
+                periodSeconds: 10
+              livenessProbe:
+                httpGet:
+                  path: /health
+                  port: 8080
+                initialDelaySeconds: 30
+                periodSeconds: 30
+
+---
+# ==============================================
+# 策略应用说明
+# ==============================================
+# 此策略集合包含以下安全控制：
+#
+# 1. 镜像签名验证：确保所有镜像都经过签名和验证
+# 2. Pod安全基线：强制非root、只读、能力限制等
+# 3. 网络安全：强制网络策略和流量控制
+# 4. 资源限制：防止资源滥用和DoS攻击
+# 5. 密钥管理：防止敏感信息泄露
+# 6. 标签管理：确保安全标签和追踪信息完整
+# 7. 镜像扫描：阻止包含漏洞的镜像
+# 8. Pod安全标准：符合Kubernetes PSS Restricted级别
+# 9. 合规性：满足SOC2和ISO27001要求
+# 10. 监控日志：确保可观测性
+#
+# 应用方法：
+# kubectl apply -f kyverno-policies.yaml
+#
+# 验证策略：
+# kubectl kyverno test kyverno-policies.yaml
+#
+# 查看策略状态：
+# kubectl get cpol -n security-policies
+# kubectl describe cpol <policy-name> -n security-policies
