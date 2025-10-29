@@ -254,35 +254,52 @@ class EnhancedContractGenerator:
         return documents
 
     def create_prompt_template(self, work_item: Dict[str, Any], design: Dict[str, Any]) -> PromptTemplate:
-        """创建Prompt模板"""
-        print(f"📝 创建Prompt模板: {work_item['title']}")
+        """创建增强的Prompt模板"""
+        print(f"📝 创建增强Prompt模板: {work_item['title']}")
 
-        work_item_type = work_item.get("type", "")
-        work_item_title = work_item.get("title", "")
-        work_item_priority = work_item.get("priority", "P1")
+        # 导入增强的prompt生成器
+        try:
+            from tools.generators.enhanced_prompt_generator import EnhancedPromptGenerator
+            enhanced_generator = EnhancedPromptGenerator()
+            enhanced_prompt = enhanced_generator.generate_enhanced_prompt(work_item, design)
 
-        # 角色定义
-        role_definition = self._generate_role_definition(work_item_type, work_item_priority)
+            return PromptTemplate(
+                role_definition=enhanced_prompt["role_definition"],
+                task_description=enhanced_prompt["task_description"],
+                technical_constraints=enhanced_prompt["technical_constraints"],
+                deliverables=enhanced_prompt["deliverables"],
+                examples=enhanced_prompt["code_examples"]
+            )
 
-        # 任务描述
-        task_description = self._generate_task_description(work_item, design)
+        except ImportError:
+            # 如果增强生成器不可用，使用原始方法
+            print("⚠️ 警告: 增强prompt生成器不可用，使用原始模板")
+            work_item_type = work_item.get("type", "")
+            work_item_title = work_item.get("title", "")
+            work_item_priority = work_item.get("priority", "P1")
 
-        # 技术约束
-        technical_constraints = self._generate_technical_constraints(work_item, design)
+            # 角色定义
+            role_definition = self._generate_role_definition(work_item_type, work_item_priority)
 
-        # 交付物
-        deliverables = self._generate_deliverables(work_item, design)
+            # 任务描述
+            task_description = self._generate_task_description(work_item, design)
 
-        # 示例
-        examples = self._generate_examples(work_item_type, work_item_title)
+            # 技术约束
+            technical_constraints = self._generate_technical_constraints(work_item, design)
 
-        return PromptTemplate(
-            role_definition=role_definition,
-            task_description=task_description,
-            technical_constraints=technical_constraints,
-            deliverables=deliverables,
-            examples=examples
-        )
+            # 交付物
+            deliverables = self._generate_deliverables(work_item, design)
+
+            # 示例
+            examples = self._generate_examples(work_item_type, work_item_title)
+
+            return PromptTemplate(
+                role_definition=role_definition,
+                task_description=task_description,
+                technical_constraints=technical_constraints,
+                deliverables=deliverables,
+                examples=examples
+            )
 
     def _generate_role_definition(self, work_item_type: str, priority: str) -> str:
         """生成角色定义"""
