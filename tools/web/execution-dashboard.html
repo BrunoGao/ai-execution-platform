@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude执行管理控制台</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <script src="https://unpkg.com/echarts@5/dist/echarts.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+        }
+        .dashboard-container {
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .header .subtitle {
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+        .main-content {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #409eff;
+        }
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .panel {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .panel-header {
+            background: #f8f9fa;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+            font-weight: 600;
+        }
+        .panel-content {
+            padding: 1.5rem;
+        }
+        .execution-item {
+            padding: 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+        .execution-item:hover {
+            border-color: #409eff;
+            box-shadow: 0 2px 8px rgba(64, 158, 255, 0.1);
+        }
+        .execution-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .execution-id {
+            font-weight: 600;
+            color: #333;
+        }
+        .execution-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .status-running { background: #e6f7ff; color: #1890ff; }
+        .status-completed { background: #f6ffed; color: #52c41a; }
+        .status-failed { background: #fff2f0; color: #ff4d4f; }
+        .status-pending_review { background: #fffbe6; color: #faad14; }
+        .execution-meta {
+            display: flex;
+            gap: 1rem;
+            color: #666;
+            font-size: 0.875rem;
+        }
+        .violation-item {
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            border-left: 4px solid;
+            background: #f8f9fa;
+            border-radius: 0 4px 4px 0;
+        }
+        .violation-critical { border-left-color: #ff4d4f; }
+        .violation-high { border-left-color: #fa8c16; }
+        .violation-medium { border-left-color: #faad14; }
+        .violation-low { border-left-color: #52c41a; }
+        .violation-message {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        .violation-details {
+            font-size: 0.875rem;
+            color: #666;
+        }
+        .chart-container {
+            height: 300px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="dashboard-container">
+            <!-- 头部 -->
+            <div class="header">
+                <h1>🤖 Claude执行管理控制台</h1>
+                <div class="subtitle">Process-Driven AI Execution 管理平台</div>
+            </div>
+
+            <!-- 主内容 -->
+            <div class="main-content">
+                <!-- 统计卡片 -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-value">{{ stats.totalExecutions }}</div>
+                        <div class="stat-label">总执行次数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #52c41a">{{ stats.successRate }}%</div>
+                        <div class="stat-label">成功率</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #faad14">{{ stats.pendingReviews }}</div>
+                        <div class="stat-label">待审核任务</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #ff4d4f">{{ stats.violationsCount }}</div>
+                        <div class="stat-label">违规次数</div>
+                    </div>
+                </div>
+
+                <!-- 主要内容网格 -->
+                <div class="content-grid">
+                    <!-- 执行队列 -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <span>📋 执行队列</span>
+                            <el-button size="small" type="primary" @click="refreshExecutions">刷新</el-button>
+                        </div>
+                        <div class="panel-content">
+                            <div v-if="executions.length === 0" class="empty-state">
+                                暂无执行任务
+                            </div>
+                            <div v-for="execution in executions" :key="execution.id" class="execution-item">
+                                <div class="execution-header">
+                                    <span class="execution-id">{{ execution.id }}</span>
+                                    <span :class="'execution-status status-' + execution.status">
+                                        {{ getStatusText(execution.status) }}
+                                    </span>
+                                </div>
+                                <div class="execution-meta">
+                                    <span>🎯 {{ execution.phase }} / {{ execution.mode }}</span>
+                                    <span>⏱️ {{ execution.duration }}s</span>
+                                    <span>📁 {{ execution.deliverablesCount }}个文件</span>
+                                </div>
+                                <div v-if="execution.violationsCount > 0" style="margin-top: 0.5rem;">
+                                    <el-tag size="small" type="warning">⚠️ {{ execution.violationsCount }}个违规</el-tag>
+                                </div>
+                                <div style="margin-top: 1rem;">
+                                    <el-button size="small" @click="viewExecutionDetails(execution)">查看详情</el-button>
+                                    <el-button v-if="execution.status === 'pending_review'"
+                                             size="small" type="success" @click="reviewExecution(execution)">
+                                        开始审核
+                                    </el-button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 质量监控 -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <span>📊 质量监控</span>
+                        </div>
+                        <div class="panel-content">
+                            <div id="qualityChart" class="chart-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 违规监控 -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <span>🚨 违规监控</span>
+                        <el-select v-model="violationFilter" size="small" style="width: 120px;">
+                            <el-option label="全部" value=""></el-option>
+                            <el-option label="严重" value="critical"></el-option>
+                            <el-option label="高风险" value="high"></el-option>
+                            <el-option label="中风险" value="medium"></el-option>
+                            <el-option label="低风险" value="low"></el-option>
+                        </el-select>
+                    </div>
+                    <div class="panel-content">
+                        <div v-if="filteredViolations.length === 0" class="empty-state">
+                            暂无违规记录
+                        </div>
+                        <div v-for="violation in filteredViolations" :key="violation.id"
+                             :class="'violation-item violation-' + violation.severity">
+                            <div class="violation-message">{{ violation.message }}</div>
+                            <div class="violation-details">
+                                <span v-if="violation.filePath">📁 {{ violation.filePath }}</span>
+                                <span v-if="violation.lineNumber">Line {{ violation.lineNumber }}</span>
+                                <span>• {{ formatTime(violation.timestamp) }}</span>
+                            </div>
+                            <div v-if="violation.suggestion" style="margin-top: 0.5rem; font-size: 0.875rem;">
+                                💡 建议: {{ violation.suggestion }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 执行详情对话框 -->
+        <el-dialog v-model="showExecutionDialog" title="执行详情" width="80%">
+            <div v-if="selectedExecution">
+                <el-descriptions :column="2" border>
+                    <el-descriptions-item label="执行ID">{{ selectedExecution.id }}</el-descriptions-item>
+                    <el-descriptions-item label="状态">
+                        <span :class="'execution-status status-' + selectedExecution.status">
+                            {{ getStatusText(selectedExecution.status) }}
+                        </span>
+                    </el-descriptions-item>
+                    <el-descriptions-item label="阶段">{{ selectedExecution.phase }}</el-descriptions-item>
+                    <el-descriptions-item label="模式">{{ selectedExecution.mode }}</el-descriptions-item>
+                    <el-descriptions-item label="需求ID">{{ selectedExecution.requirementId }}</el-descriptions-item>
+                    <el-descriptions-item label="耗时">{{ selectedExecution.duration }}秒</el-descriptions-item>
+                </el-descriptions>
+
+                <div style="margin-top: 2rem;">
+                    <h4>交付物 ({{ selectedExecution.deliverables?.length || 0 }})</h4>
+                    <el-table :data="selectedExecution.deliverables" style="width: 100%">
+                        <el-table-column prop="path" label="文件路径"></el-table-column>
+                        <el-table-column prop="type" label="类型" width="100"></el-table-column>
+                        <el-table-column prop="size" label="大小" width="100">
+                            <template #default="scope">
+                                {{ formatFileSize(scope.row.size) }}
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                </div>
+
+                <div v-if="selectedExecution.violations?.length > 0" style="margin-top: 2rem;">
+                    <h4>违规记录 ({{ selectedExecution.violations.length }})</h4>
+                    <div v-for="violation in selectedExecution.violations" :key="violation.id"
+                         :class="'violation-item violation-' + violation.severity">
+                        <div class="violation-message">{{ violation.message }}</div>
+                        <div class="violation-details">
+                            <span v-if="violation.filePath">📁 {{ violation.filePath }}</span>
+                            <span v-if="violation.lineNumber">Line {{ violation.lineNumber }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <template #footer>
+                <el-button @click="showExecutionDialog = false">关闭</el-button>
+                <el-button v-if="selectedExecution?.status === 'pending_review'"
+                         type="success" @click="reviewExecution(selectedExecution)">
+                    开始审核
+                </el-button>
+            </template>
+        </el-dialog>
+
+        <!-- 审核对话框 -->
+        <el-dialog v-model="showReviewDialog" title="审核任务" width="60%">
+            <div v-if="reviewingExecution">
+                <el-form :model="reviewForm" label-width="100px">
+                    <el-form-item label="审核结果">
+                        <el-radio-group v-model="reviewForm.decision">
+                            <el-radio label="approve">✅ 通过</el-radio>
+                            <el-radio label="request_changes">🔄 需要修改</el-radio>
+                            <el-radio label="reject">❌ 驳回</el-radio>
+                        </el-radio-group>
+                    </el-form-item>
+                    <el-form-item label="质量评分">
+                        <el-rate v-model="reviewForm.qualityScore" :max="10"></el-rate>
+                        <span style="margin-left: 1rem;">{{ reviewForm.qualityScore }}/10</span>
+                    </el-form-item>
+                    <el-form-item label="审核意见">
+                        <el-input v-model="reviewForm.comments"
+                                 type="textarea"
+                                 :rows="4"
+                                 placeholder="请输入审核意见..."></el-input>
+                    </el-form-item>
+                </el-form>
+
+                <div v-if="reviewingExecution.violations?.length > 0" style="margin-top: 1rem;">
+                    <h4>需要处理的违规</h4>
+                    <div v-for="violation in reviewingExecution.violations" :key="violation.id"
+                         :class="'violation-item violation-' + violation.severity">
+                        <div class="violation-message">{{ violation.message }}</div>
+                        <div style="margin-top: 0.5rem;">
+                            <el-checkbox v-model="reviewForm.resolvedViolations[violation.id]">
+                                已处理此违规
+                            </el-checkbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <template #footer>
+                <el-button @click="showReviewDialog = false">取消</el-button>
+                <el-button type="primary" @click="submitReview">提交审核</el-button>
+            </template>
+        </el-dialog>
+
+        <!-- 加载遮罩 -->
+        <div v-if="loading" class="loading-overlay">
+            <el-loading-directive></el-loading-directive>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+        const { ElMessage, ElMessageBox } = ElementPlus;
+
+        createApp({
+            data() {
+                return {
+                    loading: false,
+                    executions: [],
+                    violations: [],
+                    stats: {
+                        totalExecutions: 0,
+                        successRate: 0,
+                        pendingReviews: 0,
+                        violationsCount: 0
+                    },
+                    violationFilter: '',
+                    showExecutionDialog: false,
+                    selectedExecution: null,
+                    showReviewDialog: false,
+                    reviewingExecution: null,
+                    reviewForm: {
+                        decision: 'approve',
+                        qualityScore: 8,
+                        comments: '',
+                        resolvedViolations: {}
+                    }
+                }
+            },
+            computed: {
+                filteredViolations() {
+                    if (!this.violationFilter) return this.violations;
+                    return this.violations.filter(v => v.severity === this.violationFilter);
+                }
+            },
+            mounted() {
+                this.loadData();
+                this.initQualityChart();
+                // 每30秒自动刷新
+                setInterval(this.loadData, 30000);
+            },
+            methods: {
+                async loadData() {
+                    this.loading = true;
+                    try {
+                        // 模拟API调用
+                        await this.loadExecutions();
+                        await this.loadViolations();
+                        await this.loadStats();
+                    } catch (error) {
+                        ElMessage.error('加载数据失败');
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+
+                async loadExecutions() {
+                    // 模拟数据
+                    this.executions = [
+                        {
+                            id: 'EXE-2025-1234',
+                            status: 'completed',
+                            phase: 'development',
+                            mode: 'development',
+                            duration: 245,
+                            deliverablesCount: 3,
+                            violationsCount: 1,
+                            requirementId: 'REQ-2025-0001',
+                            deliverables: [
+                                { path: 'src/services/user_service.py', type: 'code', size: 2048 },
+                                { path: 'tests/test_user_service.py', type: 'test', size: 1024 },
+                                { path: 'docs/api/user-service.md', type: 'doc', size: 512 }
+                            ],
+                            violations: [
+                                {
+                                    id: 'V-001',
+                                    severity: 'medium',
+                                    message: '发现未使用的导入',
+                                    filePath: 'src/services/user_service.py',
+                                    lineNumber: 15,
+                                    suggestion: '移除未使用的导入语句'
+                                }
+                            ]
+                        },
+                        {
+                            id: 'EXE-2025-1235',
+                            status: 'pending_review',
+                            phase: 'development',
+                            mode: 'development',
+                            duration: 189,
+                            deliverablesCount: 2,
+                            violationsCount: 0,
+                            requirementId: 'REQ-2025-0002',
+                            deliverables: [
+                                { path: 'src/services/auth_service.py', type: 'code', size: 1536 },
+                                { path: 'tests/test_auth_service.py', type: 'test', size: 768 }
+                            ],
+                            violations: []
+                        },
+                        {
+                            id: 'EXE-2025-1236',
+                            status: 'failed',
+                            phase: 'development',
+                            mode: 'development',
+                            duration: 67,
+                            deliverablesCount: 0,
+                            violationsCount: 2,
+                            requirementId: 'REQ-2025-0003',
+                            deliverables: [],
+                            violations: [
+                                {
+                                    id: 'V-002',
+                                    severity: 'critical',
+                                    message: 'Claude API调用失败',
+                                    suggestion: '检查API密钥和网络连接'
+                                },
+                                {
+                                    id: 'V-003',
+                                    severity: 'high',
+                                    message: '质量门禁失败',
+                                    suggestion: '修复代码质量问题后重新执行'
+                                }
+                            ]
+                        }
+                    ];
+                },
+
+                async loadViolations() {
+                    // 模拟违规数据
+                    this.violations = [
+                        {
+                            id: 'V-001',
+                            severity: 'medium',
+                            message: '发现未使用的导入',
+                            filePath: 'src/services/user_service.py',
+                            lineNumber: 15,
+                            timestamp: new Date(Date.now() - 3600000).toISOString(),
+                            suggestion: '移除未使用的导入语句'
+                        },
+                        {
+                            id: 'V-002',
+                            severity: 'critical',
+                            message: 'Claude API调用失败',
+                            timestamp: new Date(Date.now() - 7200000).toISOString(),
+                            suggestion: '检查API密钥和网络连接'
+                        },
+                        {
+                            id: 'V-003',
+                            severity: 'high',
+                            message: '质量门禁失败',
+                            timestamp: new Date(Date.now() - 7200000).toISOString(),
+                            suggestion: '修复代码质量问题后重新执行'
+                        },
+                        {
+                            id: 'V-004',
+                            severity: 'low',
+                            message: '文档格式不规范',
+                            filePath: 'docs/api/user-service.md',
+                            lineNumber: 8,
+                            timestamp: new Date(Date.now() - 10800000).toISOString(),
+                            suggestion: '按照文档模板调整格式'
+                        }
+                    ];
+                },
+
+                async loadStats() {
+                    // 计算统计数据
+                    this.stats.totalExecutions = this.executions.length;
+                    const completedCount = this.executions.filter(e => e.status === 'completed').length;
+                    this.stats.successRate = this.stats.totalExecutions > 0 ?
+                        Math.round((completedCount / this.stats.totalExecutions) * 100) : 0;
+                    this.stats.pendingReviews = this.executions.filter(e => e.status === 'pending_review').length;
+                    this.stats.violationsCount = this.violations.length;
+                },
+
+                initQualityChart() {
+                    this.$nextTick(() => {
+                        const chart = echarts.init(document.getElementById('qualityChart'));
+                        const option = {
+                            title: {
+                                text: '执行质量趋势',
+                                left: 'center',
+                                textStyle: {
+                                    fontSize: 14,
+                                    fontWeight: 'normal'
+                                }
+                            },
+                            tooltip: {
+                                trigger: 'axis'
+                            },
+                            legend: {
+                                data: ['成功率', '平均质量分'],
+                                bottom: 0
+                            },
+                            xAxis: {
+                                type: 'category',
+                                data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+                            },
+                            yAxis: {
+                                type: 'value',
+                                min: 0,
+                                max: 100
+                            },
+                            series: [
+                                {
+                                    name: '成功率',
+                                    type: 'line',
+                                    data: [85, 88, 82, 90, 87, 92, 89],
+                                    smooth: true,
+                                    itemStyle: { color: '#52c41a' }
+                                },
+                                {
+                                    name: '平均质量分',
+                                    type: 'line',
+                                    data: [82, 85, 80, 88, 84, 90, 86],
+                                    smooth: true,
+                                    itemStyle: { color: '#1890ff' }
+                                }
+                            ]
+                        };
+                        chart.setOption(option);
+
+                        // 响应式调整
+                        window.addEventListener('resize', () => {
+                            chart.resize();
+                        });
+                    });
+                },
+
+                refreshExecutions() {
+                    this.loadData();
+                    ElMessage.success('数据已刷新');
+                },
+
+                viewExecutionDetails(execution) {
+                    this.selectedExecution = execution;
+                    this.showExecutionDialog = true;
+                },
+
+                reviewExecution(execution) {
+                    this.reviewingExecution = execution;
+                    this.reviewForm = {
+                        decision: 'approve',
+                        qualityScore: 8,
+                        comments: '',
+                        resolvedViolations: {}
+                    };
+                    this.showReviewDialog = true;
+                    this.showExecutionDialog = false;
+                },
+
+                async submitReview() {
+                    try {
+                        // 模拟提交审核
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+
+                        ElMessage.success('审核提交成功');
+                        this.showReviewDialog = false;
+                        this.refreshExecutions();
+                    } catch (error) {
+                        ElMessage.error('审核提交失败');
+                    }
+                },
+
+                getStatusText(status) {
+                    const statusMap = {
+                        'running': '运行中',
+                        'completed': '已完成',
+                        'failed': '失败',
+                        'pending_review': '待审核'
+                    };
+                    return statusMap[status] || status;
+                },
+
+                formatTime(timestamp) {
+                    return new Date(timestamp).toLocaleString('zh-CN');
+                },
+
+                formatFileSize(bytes) {
+                    if (bytes === 0) return '0 B';
+                    const k = 1024;
+                    const sizes = ['B', 'KB', 'MB', 'GB'];
+                    const i = Math.floor(Math.log(bytes) / Math.log(k));
+                    return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+                }
+            }
+        }).use(ElementPlus).mount('#app');
+    </script>
+</body>
+</html>
