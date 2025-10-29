@@ -1,0 +1,57 @@
+requirement:
+  id: REQ-20251029-060
+  title: 作为 Developer，我希望能够：
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/02-user-stories.md
+    source_section: 作为 Developer，我希望能够：
+    created_at: '2025-10-29T20:44:04.591035'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '- **Story 3.6**: 接收审核反馈，以便及时修改问题
+
+      - **Story 3.7**: 重新提交修改后的产出，以便完成审核流程
+
+      - **Story 3.8**: 学习审核标准，以便提高首次通过率'
+    raw_content: '- **Story 3.6**: 接收审核反馈，以便及时修改问题
+
+      - **Story 3.7**: 重新提交修改后的产出，以便完成审核流程
+
+      - **Story 3.8**: 学习审核标准，以便提高首次通过率'
+    features:
+    - '**Story 3.6**: 接收审核反馈，以便及时修改问题'
+    - '**Story 3.7**: 重新提交修改后的产出，以便完成审核流程'
+    - '**Story 3.8**: 学习审核标准，以便提高首次通过率'
+    - '**Story 3.6**: 接收审核反馈，以便及时修改问题'
+    - '**Story 3.7**: 重新提交修改后的产出，以便完成审核流程'
+    - '**Story 3.8**: 学习审核标准，以便提高首次通过率'
+  acceptance_criteria:
+    functional:
+    - '*Story 3.6**: 接收审核反馈，以便及时修改问题'
+    - '*Story 3.7**: 重新提交修改后的产出，以便完成审核流程'
+    - '*Story 3.8**: 学习审核标准，以便提高首次通过率'
+    - '*Story 3.6**: 接收审核反馈，以便及时修改问题'
+    - '*Story 3.7**: 重新提交修改后的产出，以便完成审核流程'
+    - '*Story 3.8**: 学习审核标准，以便提高首次通过率'
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

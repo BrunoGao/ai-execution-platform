@@ -1,0 +1,80 @@
+requirement:
+  id: REQ-20251029-245
+  title: 请求限流
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 请求限流
+    created_at: '2025-10-29T20:44:04.604190'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```python
+
+      from slowapi import Limiter, _rate_limit_exceeded_handler
+
+      from slowapi.util import get_remote_address
+
+      from slowapi.errors import RateLimitExceeded
+
+      limiter = Limiter(key_func=get_remote_address)
+
+      @app.exception_handler(RateLimitExceeded)
+
+      async def rate_limit_exception_handler(request: Request, exc: RateLimitExceeded):
+
+      return JSONResponse(
+
+      status_code=429,
+
+      content={"detail": "请求过于频繁，请稍后再试"}
+
+      )
+
+      @app.get("/api/v1/requirements")
+
+      @limiter.limit("100/minute")
+
+      async def list_requirements(request: Request):
+
+      pass
+
+      ```'
+    raw_content: "```python\nfrom slowapi import Limiter, _rate_limit_exceeded_handler\n\
+      from slowapi.util import get_remote_address\nfrom slowapi.errors import RateLimitExceeded\n\
+      \nlimiter = Limiter(key_func=get_remote_address)\n\n@app.exception_handler(RateLimitExceeded)\n\
+      async def rate_limit_exception_handler(request: Request, exc: RateLimitExceeded):\n\
+      \    return JSONResponse(\n        status_code=429,\n        content={\"detail\"\
+      : \"请求过于频繁，请稍后再试\"}\n    )\n\n@app.get(\"/api/v1/requirements\")\n@limiter.limit(\"\
+      100/minute\")\nasync def list_requirements(request: Request):\n    pass\n```"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - import Limiter, _rate_limit_exceeded_handler
+    - .util import get_remote_address
+    - .errors import RateLimitExceeded
+    - /v1/requirements")
+    - import Limiter, _rate_limit_exceeded_handler
+    - .util import get_remote_address
+    - .errors import RateLimitExceeded
+    - /v1/requirements")
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

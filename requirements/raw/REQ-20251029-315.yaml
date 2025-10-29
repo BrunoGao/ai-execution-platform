@@ -1,0 +1,42 @@
+requirement:
+  id: REQ-20251029-315
+  title: '*Week 1: 基础框架**'
+  type: functional
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: 'Phase 1: 核心功能 (2周)'
+    created_at: '2025-10-29T20:44:04.616876'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: feature_based
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '*Week 1: 基础框架**'
+    raw_content: '*Week 1: 基础框架**'
+    features:
+    - '*Week 1: 基础框架**'
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: low
+    maintainability: medium
+    clarity: low
+  success_metrics:
+    business_metrics:
+    - 用户满意度
+    - 功能使用率
+    technical_metrics:
+    - 功能完整性
+    - 性能指标
+    quality_metrics:
+    - 缺陷率
+    - 代码覆盖率

@@ -1,0 +1,98 @@
+requirement:
+  id: REQ-20251029-221
+  title: '状态管理: Pinia 2.1'
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: '状态管理: Pinia 2.1'
+    created_at: '2025-10-29T20:44:04.601439'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```typescript
+
+      // stores/user.ts
+
+      import { defineStore } from ''pinia''
+
+      import { ref, computed } from ''vue''
+
+      import type { User } from ''@/types/user''
+
+      export const useUserStore = defineStore(''user'', () => {
+
+      const user = ref<User | null>(null)
+
+      const token = ref<string>('''')
+
+      const isLoggedIn = computed(() => !!token.value)
+
+      const login = async (credentials: LoginCredentials) => {
+
+      const response = await authApi.login(credentials)
+
+      user.value = response.user
+
+      token.value = response.token
+
+      }
+
+      const logout = () => {
+
+      user.value = null
+
+      token.value = ''''
+
+      }
+
+      return {
+
+      user,
+
+      token,
+
+      isLoggedIn,
+
+      login,
+
+      logout
+
+      }
+
+      })
+
+      ```'
+    raw_content: "```typescript\n// stores/user.ts\nimport { defineStore } from 'pinia'\n\
+      import { ref, computed } from 'vue'\nimport type { User } from '@/types/user'\n\
+      \nexport const useUserStore = defineStore('user', () => {\n  const user = ref<User\
+      \ | null>(null)\n  const token = ref<string>('')\n\n  const isLoggedIn = computed(()\
+      \ => !!token.value)\n\n  const login = async (credentials: LoginCredentials)\
+      \ => {\n    const response = await authApi.login(credentials)\n    user.value\
+      \ = response.user\n    token.value = response.token\n  }\n\n  const logout =\
+      \ () => {\n    user.value = null\n    token.value = ''\n  }\n\n  return {\n\
+      \    user,\n    token,\n    isLoggedIn,\n    login,\n    logout\n  }\n})\n```"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - .login(credentials)
+    - .login(credentials)
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

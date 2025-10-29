@@ -1,0 +1,127 @@
+requirement:
+  id: REQ-20251029-293
+  title: 2. 强制Diff审阅
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: 2. 强制Diff审阅
+    created_at: '2025-10-29T20:44:04.615021'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```vue
+
+      <template>
+
+      <div class="diff-review-section">
+
+      <div class="diff-requirement">
+
+      <el-alert
+
+      title="强制要求"
+
+      type="warning"
+
+      description="必须完成所有文件的差异审阅后才能提交评审"
+
+      show-icon
+
+      :closable="false"
+
+      />
+
+      </div>
+
+      <MonacoDiff
+
+      v-for="file in changedFiles"
+
+      :key="file.path"
+
+      :original="file.original"
+
+      :modified="file.modified"
+
+      :language="file.language"
+
+      @reviewed="handleFileReviewed"
+
+      />
+
+      <div class="review-summary">
+
+      <el-progress
+
+      :percentage="reviewProgress"
+
+      :status="reviewProgress === 100 ? ''success'' : ''warning''"
+
+      />
+
+      <p>已审阅 {{ reviewedFiles.length }} / {{ changedFiles.length }} 个文件</p>
+
+      </div>
+
+      <div class="review-actions">
+
+      <el-button
+
+      type="primary"
+
+      @click="submitReview"
+
+      :disabled="reviewProgress < 100"
+
+      >
+
+      提交评审
+
+      </el-button>
+
+      </div>
+
+      </div>
+
+      </template>
+
+      ```'
+    raw_content: "```vue\n<template>\n  <div class=\"diff-review-section\">\n    <div\
+      \ class=\"diff-requirement\">\n      <el-alert\n        title=\"强制要求\"\n   \
+      \     type=\"warning\"\n        description=\"必须完成所有文件的差异审阅后才能提交评审\"\n     \
+      \   show-icon\n        :closable=\"false\"\n      />\n    </div>\n\n    <MonacoDiff\n\
+      \      v-for=\"file in changedFiles\"\n      :key=\"file.path\"\n      :original=\"\
+      file.original\"\n      :modified=\"file.modified\"\n      :language=\"file.language\"\
+      \n      @reviewed=\"handleFileReviewed\"\n    />\n\n    <div class=\"review-summary\"\
+      >\n      <el-progress\n        :percentage=\"reviewProgress\"\n        :status=\"\
+      reviewProgress === 100 ? 'success' : 'warning'\"\n      />\n      <p>已审阅 {{\
+      \ reviewedFiles.length }} / {{ changedFiles.length }} 个文件</p>\n    </div>\n\n\
+      \    <div class=\"review-actions\">\n      <el-button\n        type=\"primary\"\
+      \n        @click=\"submitReview\"\n        :disabled=\"reviewProgress < 100\"\
+      \n      >\n        提交评审\n      </el-button>\n    </div>\n  </div>\n</template>\n\
+      ```"
+    constraints:
+    - 完成所有文件的差异审阅后才能提交评审"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

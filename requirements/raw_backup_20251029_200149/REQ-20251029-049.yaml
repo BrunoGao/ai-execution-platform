@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-049
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.869449'
+    source_document: docs/requirements/03-mvp-implementation-plan.md
+    source_section: MVP实施计划
+    version: v1.0
+  priority: P2
+  title: MVP实施计划
+  type: functional

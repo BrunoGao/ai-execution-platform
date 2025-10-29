@@ -1,0 +1,80 @@
+requirement:
+  id: REQ-20251029-380
+  title: 获取待评审列表
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/07-api-specification.md
+    source_section: 获取待评审列表
+    created_at: '2025-10-29T20:44:04.609883'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '```http
+
+      GET /api/v1/reviews/pending
+
+      ```
+
+      **查询参数:**
+
+      ```
+
+      priority?: string      # 优先级筛选 (P0|P1|P2|P3)
+
+      reviewer_id?: string   # 评审人筛选
+
+      overdue_only?: boolean # 仅显示超时的评审
+
+      limit?: int           # 返回数量限制
+
+      ```'
+    raw_content: '```http
+
+      GET /api/v1/reviews/pending
+
+      ```
+
+
+      **查询参数:**
+
+      ```
+
+      priority?: string      # 优先级筛选 (P0|P1|P2|P3)
+
+      reviewer_id?: string   # 评审人筛选
+
+      overdue_only?: boolean # 仅显示超时的评审
+
+      limit?: int           # 返回数量限制
+
+      ```'
+    features:
+    - '*查询参数:**'
+    - '*查询参数:**'
+  acceptance_criteria:
+    functional:
+    - 查询参数:**
+    - 查询参数:**
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - /v1/reviews/pending
+    - /v1/reviews/pending
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

@@ -1,0 +1,55 @@
+requirement:
+  id: REQ-20251029-247
+  title: 预加载关联数据，避免N+1查询
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 预加载关联数据，避免N+1查询
+    created_at: '2025-10-29T20:44:04.604304'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: 'from sqlalchemy.orm import joinedload, selectinload
+
+      def get_requirements_with_details(db: Session):
+
+      return db.query(Requirement)\
+
+      .options(
+
+      joinedload(Requirement.assignee),
+
+      selectinload(Requirement.specs),
+
+      selectinload(Requirement.tasks)
+
+      )\
+
+      .all()'
+    raw_content: "from sqlalchemy.orm import joinedload, selectinload\n\ndef get_requirements_with_details(db:\
+      \ Session):\n    return db.query(Requirement)\\\n        .options(\n       \
+      \     joinedload(Requirement.assignee),\n            selectinload(Requirement.specs),\n\
+      \            selectinload(Requirement.tasks)\n        )\\\n        .all()"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

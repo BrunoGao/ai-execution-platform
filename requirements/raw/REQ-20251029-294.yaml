@@ -1,0 +1,112 @@
+requirement:
+  id: REQ-20251029-294
+  title: 3. Checklist必填验证
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: 3. Checklist必填验证
+    created_at: '2025-10-29T20:44:04.615168'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```typescript
+
+      interface ChecklistValidation {
+
+      requiredItems: string[];
+
+      completedItems: string[];
+
+      minCommentLength: number;
+
+      }
+
+      function validateChecklist(
+
+      checklist: ChecklistItem[],
+
+      validation: ChecklistValidation
+
+      ): ValidationResult {
+
+      const requiredIncomplete = validation.requiredItems.filter(
+
+      itemId => !validation.completedItems.includes(itemId)
+
+      );
+
+      if (requiredIncomplete.length > 0) {
+
+      return {
+
+      valid: false,
+
+      errors: [`以下必填项未完成: ${requiredIncomplete.join('', '')}`]
+
+      };
+
+      }
+
+      const itemsWithoutComment = checklist
+
+      .filter(item => validation.requiredItems.includes(item.id) && !item.comment)
+
+      .map(item => item.title);
+
+      if (itemsWithoutComment.length > 0) {
+
+      return {
+
+      valid: false,
+
+      errors: [`以下必填项缺少评审意见: ${itemsWithoutComment.join('', '')}`]
+
+      };
+
+      }
+
+      return { valid: true };
+
+      }
+
+      ```'
+    raw_content: "```typescript\ninterface ChecklistValidation {\n  requiredItems:\
+      \ string[];\n  completedItems: string[];\n  minCommentLength: number;\n}\n\n\
+      function validateChecklist(\n  checklist: ChecklistItem[],\n  validation: ChecklistValidation\n\
+      ): ValidationResult {\n  const requiredIncomplete = validation.requiredItems.filter(\n\
+      \    itemId => !validation.completedItems.includes(itemId)\n  );\n\n  if (requiredIncomplete.length\
+      \ > 0) {\n    return {\n      valid: false,\n      errors: [`以下必填项未完成: ${requiredIncomplete.join(',\
+      \ ')}`]\n    };\n  }\n\n  const itemsWithoutComment = checklist\n    .filter(item\
+      \ => validation.requiredItems.includes(item.id) && !item.comment)\n    .map(item\
+      \ => item.title);\n\n  if (itemsWithoutComment.length > 0) {\n    return {\n\
+      \      valid: false,\n      errors: [`以下必填项缺少评审意见: ${itemsWithoutComment.join(',\
+      \ ')}`]\n    };\n  }\n\n  return { valid: true };\n}\n```"
+    constraints:
+    - 'Items: string[];'
+    - Incomplete = validation.requiredItems.filter(
+    - Incomplete.length > 0) {
+    - Incomplete.join(', ')}`]
+    - Items.includes(item.id) && !item.comment)
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

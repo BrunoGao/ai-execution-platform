@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-023
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.856272'
+    source_document: docs/requirements/02-user-stories.md
+    source_section: 角色定义
+    version: v1.0
+  priority: P2
+  title: 角色定义
+  type: functional

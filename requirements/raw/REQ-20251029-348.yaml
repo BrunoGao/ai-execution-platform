@@ -1,0 +1,50 @@
+requirement:
+  id: REQ-20251029-348
+  title: 功能验收
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: 功能验收
+    created_at: '2025-10-29T20:44:04.617344'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '1. **全流程可追溯**: 从Execution回看Prompt、变量、输出、Diff、Checklist、PR、CI的完整链路
+
+      2. **防越轨机制**: 无Schema合规不能提交评审、无Checklist不能通过、门禁红灯不能合并
+
+      3. **资产复用**: Prompt模板与变量绑定可落地复用，带通过率指标
+
+      4. **审计完备**: 所有关键操作可审计，按人/项目/时间可查询'
+    raw_content: '1. **全流程可追溯**: 从Execution回看Prompt、变量、输出、Diff、Checklist、PR、CI的完整链路
+
+      2. **防越轨机制**: 无Schema合规不能提交评审、无Checklist不能通过、门禁红灯不能合并
+
+      3. **资产复用**: Prompt模板与变量绑定可落地复用，带通过率指标
+
+      4. **审计完备**: 所有关键操作可审计，按人/项目/时间可查询'
+    constraints:
+    - 提交评审、无Checklist不能通过、门禁红灯不能合并
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

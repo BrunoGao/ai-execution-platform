@@ -1,0 +1,64 @@
+requirement:
+  id: REQ-20251029-169
+  title: 核心功能模块
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/06-implementation-roadmap.md
+    source_section: 核心功能模块
+    created_at: '2025-10-29T20:44:04.593654'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '1. **工作台 Dashboard** - KPI指标展示和流程监控
+
+      2. **需求库 Requirements** - 需求生命周期管理
+
+      3. **任务板 Tasks** - Kanban看板和任务管理
+
+      4. **AI执行流 Executions** - 核心执行引擎和六栏布局
+
+      5. **评审与门禁 Reviews** - 质量控制体系
+
+      6. **DevOps看板** - CI/CD集成展示
+
+      7. **Prompt资产库** - 模板管理和复用
+
+      8. **审计与报表** - 数据分析和追溯'
+    raw_content: '1. **工作台 Dashboard** - KPI指标展示和流程监控
+
+      2. **需求库 Requirements** - 需求生命周期管理
+
+      3. **任务板 Tasks** - Kanban看板和任务管理
+
+      4. **AI执行流 Executions** - 核心执行引擎和六栏布局
+
+      5. **评审与门禁 Reviews** - 质量控制体系
+
+      6. **DevOps看板** - CI/CD集成展示
+
+      7. **Prompt资产库** - 模板管理和复用
+
+      8. **审计与报表** - 数据分析和追溯'
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

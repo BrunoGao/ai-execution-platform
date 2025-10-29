@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-133
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.892218'
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 预加载关联数据，避免N+1查询
+    version: v1.0
+  priority: P2
+  title: 预加载关联数据，避免N+1查询
+  type: functional

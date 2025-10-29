@@ -1,0 +1,116 @@
+requirement:
+  id: REQ-20251029-191
+  title: 代码质量标准
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/06-implementation-roadmap.md
+    source_section: 代码质量标准
+    created_at: '2025-10-29T20:44:04.599245'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```typescript
+
+      // ESLint配置 (.eslintrc.js)
+
+      module.exports = {
+
+      extends: [
+
+      ''@vue/typescript/recommended'',
+
+      ''@vue/prettier'',
+
+      ''@vue/prettier/@typescript-eslint''
+
+      ],
+
+      rules: {
+
+      // 强制使用TypeScript
+
+      ''@typescript-eslint/no-explicit-any'': ''error'',
+
+      ''@typescript-eslint/explicit-function-return-type'': ''warn'',
+
+      // Vue 3 Composition API规范
+
+      ''vue/component-name-in-template-casing'': ''error'',
+
+      ''vue/define-macros-order'': ''error'',
+
+      // 代码质量
+
+      ''no-console'': ''warn'',
+
+      ''no-debugger'': ''error'',
+
+      ''prefer-const'': ''error'',
+
+      // 安全性
+
+      ''no-eval'': ''error'',
+
+      ''no-implied-eval'': ''error'',
+
+      ''no-new-func'': ''error''
+
+      }
+
+      }
+
+      // Prettier配置 (.prettierrc)
+
+      module.exports = {
+
+      semi: true,
+
+      singleQuote: true,
+
+      tabWidth: 2,
+
+      trailingComma: ''es5'',
+
+      printWidth: 100,
+
+      bracketSpacing: true,
+
+      arrowParens: ''avoid''
+
+      }
+
+      ```'
+    raw_content: "```typescript\n// ESLint配置 (.eslintrc.js)\nmodule.exports = {\n\
+      \  extends: [\n    '@vue/typescript/recommended',\n    '@vue/prettier',\n  \
+      \  '@vue/prettier/@typescript-eslint'\n  ],\n  rules: {\n    // 强制使用TypeScript\n\
+      \    '@typescript-eslint/no-explicit-any': 'error',\n    '@typescript-eslint/explicit-function-return-type':\
+      \ 'warn',\n\n    // Vue 3 Composition API规范\n    'vue/component-name-in-template-casing':\
+      \ 'error',\n    'vue/define-macros-order': 'error',\n\n    // 代码质量\n    'no-console':\
+      \ 'warn',\n    'no-debugger': 'error',\n    'prefer-const': 'error',\n\n   \
+      \ // 安全性\n    'no-eval': 'error',\n    'no-implied-eval': 'error',\n    'no-new-func':\
+      \ 'error'\n  }\n}\n\n// Prettier配置 (.prettierrc)\nmodule.exports = {\n  semi:\
+      \ true,\n  singleQuote: true,\n  tabWidth: 2,\n  trailingComma: 'es5',\n  printWidth:\
+      \ 100,\n  bracketSpacing: true,\n  arrowParens: 'avoid'\n}\n```"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

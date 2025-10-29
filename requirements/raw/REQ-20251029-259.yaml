@@ -1,0 +1,66 @@
+requirement:
+  id: REQ-20251029-259
+  title: 定义指标
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 定义指标
+    created_at: '2025-10-29T20:44:04.605137'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: 'REQUEST_COUNT = Counter(
+
+      ''http_requests_total'',
+
+      ''Total HTTP requests'',
+
+      [''method'', ''endpoint'', ''status'']
+
+      )
+
+      REQUEST_DURATION = Histogram(
+
+      ''http_request_duration_seconds'',
+
+      ''HTTP request duration'',
+
+      [''method'', ''endpoint'']
+
+      )
+
+      ACTIVE_USERS = Gauge(
+
+      ''active_users_total'',
+
+      ''Number of active users''
+
+      )'
+    raw_content: "REQUEST_COUNT = Counter(\n    'http_requests_total',\n    'Total\
+      \ HTTP requests',\n    ['method', 'endpoint', 'status']\n)\n\nREQUEST_DURATION\
+      \ = Histogram(\n    'http_request_duration_seconds',\n    'HTTP request duration',\n\
+      \    ['method', 'endpoint']\n)\n\nACTIVE_USERS = Gauge(\n    'active_users_total',\n\
+      \    'Number of active users'\n)"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

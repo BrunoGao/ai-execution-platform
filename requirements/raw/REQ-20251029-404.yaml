@@ -1,0 +1,59 @@
+requirement:
+  id: REQ-20251029-404
+  title: API文档
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/07-api-specification.md
+    source_section: API文档
+    created_at: '2025-10-29T20:44:04.611951'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '- **Swagger UI**: `http://localhost:8000/docs`
+
+      - **ReDoc**: `http://localhost:8000/redoc`
+
+      - **OpenAPI JSON**: `http://localhost:8000/openapi.json`'
+    raw_content: '- **Swagger UI**: `http://localhost:8000/docs`
+
+      - **ReDoc**: `http://localhost:8000/redoc`
+
+      - **OpenAPI JSON**: `http://localhost:8000/openapi.json`'
+    features:
+    - '**Swagger UI**: `http://localhost:8000/docs`'
+    - '**ReDoc**: `http://localhost:8000/redoc`'
+    - '**OpenAPI JSON**: `http://localhost:8000/openapi.json`'
+    - '**Swagger UI**: `http://localhost:8000/docs`'
+    - '**ReDoc**: `http://localhost:8000/redoc`'
+    - '**OpenAPI JSON**: `http://localhost:8000/openapi.json`'
+  acceptance_criteria:
+    functional:
+    - '*Swagger UI**: `http://localhost:8000/docs`'
+    - '*ReDoc**: `http://localhost:8000/redoc`'
+    - '*OpenAPI JSON**: `http://localhost:8000/openapi.json`'
+    - '*Swagger UI**: `http://localhost:8000/docs`'
+    - '*ReDoc**: `http://localhost:8000/redoc`'
+    - '*OpenAPI JSON**: `http://localhost:8000/openapi.json`'
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - 'JSON**: `http://localhost:8000/openapi.json` - **Swagger UI**: `http://localhost:8000/docs`'
+    - 'JSON**: `http://localhost:8000/openapi.json`'
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

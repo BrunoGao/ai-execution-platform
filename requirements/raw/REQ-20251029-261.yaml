@@ -1,0 +1,111 @@
+requirement:
+  id: REQ-20251029-261
+  title: 健康检查
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 健康检查
+    created_at: '2025-10-29T20:44:04.605371'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```python
+
+      from sqlalchemy import text
+
+      from redis.asyncio import Redis
+
+      @app.get("/health")
+
+      async def health_check():
+
+      """系统健康检查"""
+
+      checks = {
+
+      "database": await check_database(),
+
+      "redis": await check_redis(),
+
+      "external_apis": await check_external_apis()
+
+      }
+
+      all_healthy = all(checks.values())
+
+      return {
+
+      "status": "healthy" if all_healthy else "unhealthy",
+
+      "checks": checks,
+
+      "timestamp": datetime.utcnow().isoformat()
+
+      }
+
+      async def check_database() -> bool:
+
+      """检查数据库连接"""
+
+      try:
+
+      result = await db.execute(text("SELECT 1"))
+
+      return result.scalar() == 1
+
+      except Exception:
+
+      return False
+
+      async def check_redis() -> bool:
+
+      """检查Redis连接"""
+
+      try:
+
+      await redis_client.ping()
+
+      return True
+
+      except Exception:
+
+      return False
+
+      ```'
+    raw_content: "```python\nfrom sqlalchemy import text\nfrom redis.asyncio import\
+      \ Redis\n\n@app.get(\"/health\")\nasync def health_check():\n    \"\"\"系统健康检查\"\
+      \"\"\n    checks = {\n        \"database\": await check_database(),\n      \
+      \  \"redis\": await check_redis(),\n        \"external_apis\": await check_external_apis()\n\
+      \    }\n\n    all_healthy = all(checks.values())\n\n    return {\n        \"\
+      status\": \"healthy\" if all_healthy else \"unhealthy\",\n        \"checks\"\
+      : checks,\n        \"timestamp\": datetime.utcnow().isoformat()\n    }\n\nasync\
+      \ def check_database() -> bool:\n    \"\"\"检查数据库连接\"\"\"\n    try:\n       \
+      \ result = await db.execute(text(\"SELECT 1\"))\n        return result.scalar()\
+      \ == 1\n    except Exception:\n        return False\n\nasync def check_redis()\
+      \ -> bool:\n    \"\"\"检查Redis连接\"\"\"\n    try:\n        await redis_client.ping()\n\
+      \        return True\n    except Exception:\n        return False\n```"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - 's": await check_external_apis()'
+    - 's": await check_external_apis()'
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

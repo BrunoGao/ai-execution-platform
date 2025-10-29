@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-205
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.942700'
+    source_document: docs/requirements/06-implementation-roadmap.md
+    source_section: 1. 升级到Vue 3 + TypeScript
+    version: v1.0
+  priority: P2
+  title: 1. 升级到Vue 3 + TypeScript
+  type: functional

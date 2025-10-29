@@ -1,0 +1,84 @@
+requirement:
+  id: REQ-20251029-381
+  title: 获取评审历史
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/07-api-specification.md
+    source_section: 获取评审历史
+    created_at: '2025-10-29T20:44:04.609934'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '```http
+
+      GET /api/v1/reviews/history
+
+      ```
+
+      **查询参数:**
+
+      ```
+
+      execution_id?: string # 执行ID筛选
+
+      reviewer_id?: string  # 评审人筛选
+
+      decision?: string     # 决策筛选 (approved|rejected|revision)
+
+      start_date?: string   # 开始日期
+
+      end_date?: string     # 结束日期
+
+      ```'
+    raw_content: '```http
+
+      GET /api/v1/reviews/history
+
+      ```
+
+
+      **查询参数:**
+
+      ```
+
+      execution_id?: string # 执行ID筛选
+
+      reviewer_id?: string  # 评审人筛选
+
+      decision?: string     # 决策筛选 (approved|rejected|revision)
+
+      start_date?: string   # 开始日期
+
+      end_date?: string     # 结束日期
+
+      ```'
+    features:
+    - '*查询参数:**'
+    - '*查询参数:**'
+  acceptance_criteria:
+    functional:
+    - 查询参数:**
+    - 查询参数:**
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - /v1/reviews/history
+    - /v1/reviews/history
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

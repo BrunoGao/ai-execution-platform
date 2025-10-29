@@ -1,0 +1,80 @@
+requirement:
+  id: REQ-20251029-286
+  title: 执行详情六栏布局
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: 执行详情六栏布局
+    created_at: '2025-10-29T20:44:04.613298'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```
+
+      ┌──────────┬──────────┬──────────┬──────────┬──────────┬──────────┐
+
+      │  指令帧   │ 模型响应  │ 差异对比  │ 检查清单  │ 回合记录  │ 落地操作  │
+
+      ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
+
+      │ 📝 Prompt│ 🤖 AI输出│ 📊 Diff   │ ✅ Checklist│ 📜 Timeline│ 🚀 Actions │
+
+      │          │          │          │          │          │          │
+
+      │ • 模板选择│ • 结构化  │ • 文件对比│ • 代码规范│ • R1/R2... │ • 创建分支 │
+
+      │ • 变量编辑│ • 原始输出│ • 变更高亮│ • 类型检查│ • 时间戳  │ • 提交PR  │
+
+      │ • 约束预览│ • 校验结果│ • 逐行审查│ • 测试覆盖│ • 责任人  │ • 触发CI  │
+
+      │ • 历史版本│ • 错误提示│ • 批准/拒绝│ • 安全检查│ • 修改原因│ • 合并操作 │
+
+      └──────────┴──────────┴──────────┴──────────┴──────────┴──────────┘
+
+      ```'
+    raw_content: '```
+
+      ┌──────────┬──────────┬──────────┬──────────┬──────────┬──────────┐
+
+      │  指令帧   │ 模型响应  │ 差异对比  │ 检查清单  │ 回合记录  │ 落地操作  │
+
+      ├──────────┼──────────┼──────────┼──────────┼──────────┼──────────┤
+
+      │ 📝 Prompt│ 🤖 AI输出│ 📊 Diff   │ ✅ Checklist│ 📜 Timeline│ 🚀 Actions │
+
+      │          │          │          │          │          │          │
+
+      │ • 模板选择│ • 结构化  │ • 文件对比│ • 代码规范│ • R1/R2... │ • 创建分支 │
+
+      │ • 变量编辑│ • 原始输出│ • 变更高亮│ • 类型检查│ • 时间戳  │ • 提交PR  │
+
+      │ • 约束预览│ • 校验结果│ • 逐行审查│ • 测试覆盖│ • 责任人  │ • 触发CI  │
+
+      │ • 历史版本│ • 错误提示│ • 批准/拒绝│ • 安全检查│ • 修改原因│ • 合并操作 │
+
+      └──────────┴──────────┴──────────┴──────────┴──────────┴──────────┘
+
+      ```'
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

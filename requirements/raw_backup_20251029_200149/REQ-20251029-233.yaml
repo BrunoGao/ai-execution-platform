@@ -1,0 +1,30 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: complex
+  content:
+    constraints: []
+    description: '- **可视化监控**: 实时掌握项目进度和质量状况
+
+      - **数据驱动**: 基于执行数据的持续优化决策
+
+      - **知识管理**: Prompt模板和最佳实践的资产化管理'
+    raw_content: '- **可视化监控**: 实时掌握项目进度和质量状况
+
+      - **数据驱动**: 基于执行数据的持续优化决策
+
+      - **知识管理**: Prompt模板和最佳实践的资产化管理'
+  id: REQ-20251029-233
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.942871'
+    source_document: docs/requirements/06-implementation-roadmap.md
+    source_section: 管理价值
+    version: v1.0
+  priority: P2
+  technical:
+    requirements: []
+  title: '技术需求: - **可视化监控**: 实时掌握项目进度和质量状况
+
+    - **数据驱动**: 基于执行数据的持续优化...'
+  type: technical

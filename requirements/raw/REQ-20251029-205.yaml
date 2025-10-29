@@ -1,0 +1,177 @@
+requirement:
+  id: REQ-20251029-205
+  title: 总体架构图
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 总体架构图
+    created_at: '2025-10-29T20:44:04.600745'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```mermaid
+
+      graph TB
+
+      subgraph "用户层"
+
+      A[Web管理台]
+
+      B[移动端]
+
+      C[API客户端]
+
+      end
+
+      subgraph "接入层"
+
+      D[Nginx网关]
+
+      E[负载均衡]
+
+      F[SSL终端]
+
+      end
+
+      subgraph "应用层"
+
+      G[用户服务]
+
+      H[需求服务]
+
+      I[任务服务]
+
+      J[AI执行服务]
+
+      K[审核服务]
+
+      L[集成服务]
+
+      end
+
+      subgraph "数据层"
+
+      M[PostgreSQL主库]
+
+      N[PostgreSQL从库]
+
+      O[Redis缓存]
+
+      P[MinIO存储]
+
+      Q[Elasticsearch]
+
+      end
+
+      subgraph "外部集成"
+
+      R[Claude API]
+
+      S[Gitea]
+
+      T[CI/CD]
+
+      U[监控系统]
+
+      end
+
+      A --> D
+
+      B --> D
+
+      C --> D
+
+      D --> E
+
+      E --> F
+
+      F --> G
+
+      F --> H
+
+      F --> I
+
+      F --> J
+
+      F --> K
+
+      F --> L
+
+      G --> M
+
+      H --> M
+
+      I --> M
+
+      J --> M
+
+      K --> M
+
+      L --> M
+
+      G --> O
+
+      H --> O
+
+      I --> O
+
+      J --> O
+
+      J --> P
+
+      L --> P
+
+      H --> Q
+
+      I --> Q
+
+      J --> R
+
+      L --> S
+
+      L --> T
+
+      L --> U
+
+      M --> N
+
+      ```'
+    raw_content: "```mermaid\ngraph TB\n    subgraph \"用户层\"\n        A[Web管理台]\n\
+      \        B[移动端]\n        C[API客户端]\n    end\n\n    subgraph \"接入层\"\n      \
+      \  D[Nginx网关]\n        E[负载均衡]\n        F[SSL终端]\n    end\n\n    subgraph \"\
+      应用层\"\n        G[用户服务]\n        H[需求服务]\n        I[任务服务]\n        J[AI执行服务]\n\
+      \        K[审核服务]\n        L[集成服务]\n    end\n\n    subgraph \"数据层\"\n       \
+      \ M[PostgreSQL主库]\n        N[PostgreSQL从库]\n        O[Redis缓存]\n        P[MinIO存储]\n\
+      \        Q[Elasticsearch]\n    end\n\n    subgraph \"外部集成\"\n        R[Claude\
+      \ API]\n        S[Gitea]\n        T[CI/CD]\n        U[监控系统]\n    end\n\n   \
+      \ A --> D\n    B --> D\n    C --> D\n    D --> E\n    E --> F\n    F --> G\n\
+      \    F --> H\n    F --> I\n    F --> J\n    F --> K\n    F --> L\n\n    G -->\
+      \ M\n    H --> M\n    I --> M\n    J --> M\n    K --> M\n    L --> M\n\n   \
+      \ G --> O\n    H --> O\n    I --> O\n    J --> O\n\n    J --> P\n    L --> P\n\
+      \n    H --> Q\n    I --> Q\n\n    J --> R\n    L --> S\n    L --> T\n    L -->\
+      \ U\n\n    M --> N\n```"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - 客户端]
+    - 客户端]
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

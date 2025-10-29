@@ -1,0 +1,91 @@
+requirement:
+  id: REQ-20251029-249
+  title: 索引优化
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 索引优化
+    created_at: '2025-10-29T20:44:04.604465'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '```sql
+
+      -- 复合索引优化查询
+
+      CREATE INDEX CONCURRENTLY idx_requirement_status_priority
+
+      ON req_requirement(status, priority DESC);
+
+      -- 部分索引
+
+      CREATE INDEX CONCURRENTLY idx_active_users
+
+      ON sys_user(id) WHERE is_active = true;
+
+      -- 表达式索引
+
+      CREATE INDEX CONCURRENTLY idx_requirement_lower_title
+
+      ON req_requirement(LOWER(title));
+
+      ```'
+    raw_content: '```sql
+
+      -- 复合索引优化查询
+
+      CREATE INDEX CONCURRENTLY idx_requirement_status_priority
+
+      ON req_requirement(status, priority DESC);
+
+
+      -- 部分索引
+
+      CREATE INDEX CONCURRENTLY idx_active_users
+
+      ON sys_user(id) WHERE is_active = true;
+
+
+      -- 表达式索引
+
+      CREATE INDEX CONCURRENTLY idx_requirement_lower_title
+
+      ON req_requirement(LOWER(title));
+
+      ```'
+    features:
+    - '- 复合索引优化查询'
+    - '- 部分索引'
+    - '- 表达式索引'
+    - '- 复合索引优化查询'
+    - '- 部分索引'
+    - '- 表达式索引'
+  acceptance_criteria:
+    functional:
+    - 复合索引优化查询
+    - 部分索引
+    - 表达式索引
+    - 复合索引优化查询
+    - 部分索引
+    - 表达式索引
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

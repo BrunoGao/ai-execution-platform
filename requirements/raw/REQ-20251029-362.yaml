@@ -1,0 +1,65 @@
+requirement:
+  id: REQ-20251029-362
+  title: 权限级别
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/07-api-specification.md
+    source_section: 权限级别
+    created_at: '2025-10-29T20:44:04.608076'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '- **admin**: 系统管理员，拥有所有权限
+
+      - **reviewer**: 审核员，可以审核执行记录
+
+      - **executor**: 执行者，可以创建和执行任务
+
+      - **viewer**: 查看者，只能查看数据'
+    raw_content: '- **admin**: 系统管理员，拥有所有权限
+
+      - **reviewer**: 审核员，可以审核执行记录
+
+      - **executor**: 执行者，可以创建和执行任务
+
+      - **viewer**: 查看者，只能查看数据'
+    features:
+    - '**admin**: 系统管理员，拥有所有权限'
+    - '**reviewer**: 审核员，可以审核执行记录'
+    - '**executor**: 执行者，可以创建和执行任务'
+    - '**viewer**: 查看者，只能查看数据'
+    - '**admin**: 系统管理员，拥有所有权限'
+    - '**reviewer**: 审核员，可以审核执行记录'
+    - '**executor**: 执行者，可以创建和执行任务'
+    - '**viewer**: 查看者，只能查看数据'
+  acceptance_criteria:
+    functional:
+    - '*admin**: 系统管理员，拥有所有权限'
+    - '*reviewer**: 审核员，可以审核执行记录'
+    - '*executor**: 执行者，可以创建和执行任务'
+    - '*viewer**: 查看者，只能查看数据'
+    - '*admin**: 系统管理员，拥有所有权限'
+    - '*reviewer**: 审核员，可以审核执行记录'
+    - '*executor**: 执行者，可以创建和执行任务'
+    - '*viewer**: 查看者，只能查看数据'
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

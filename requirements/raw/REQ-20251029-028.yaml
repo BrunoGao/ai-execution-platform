@@ -1,0 +1,82 @@
+requirement:
+  id: REQ-20251029-028
+  title: 质量检查流程
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/03-mvp-implementation-plan.md
+    source_section: 质量检查流程
+    created_at: '2025-10-29T20:44:04.588392'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```python
+
+      class QualityGateService:
+
+      def __init__(self):
+
+      self.checkers = [
+
+      CodeQualityChecker(),
+
+      TestCoverageChecker(),
+
+      SecurityChecker(),
+
+      PerformanceChecker()
+
+      ]
+
+      async def check_quality(self, run_id: int) -> QualityResult:
+
+      results = []
+
+      for checker in self.checkers:
+
+      result = await checker.check(run_id)
+
+      results.append(result)
+
+      return QualityResult(
+
+      overall_score=self._calculate_score(results),
+
+      passed=all(r.passed for r in results),
+
+      details=results
+
+      )
+
+      ```'
+    raw_content: "```python\nclass QualityGateService:\n    def __init__(self):\n\
+      \        self.checkers = [\n            CodeQualityChecker(),\n            TestCoverageChecker(),\n\
+      \            SecurityChecker(),\n            PerformanceChecker()\n        ]\n\
+      \n    async def check_quality(self, run_id: int) -> QualityResult:\n       \
+      \ results = []\n        for checker in self.checkers:\n            result =\
+      \ await checker.check(run_id)\n            results.append(result)\n\n      \
+      \  return QualityResult(\n            overall_score=self._calculate_score(results),\n\
+      \            passed=all(r.passed for r in results),\n            details=results\n\
+      \        )\n```"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

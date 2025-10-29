@@ -1,0 +1,48 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: complex
+  content:
+    constraints: []
+    description: "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: ai-platform-api\n\
+      \  labels:\n    app: ai-platform-api\nspec:\n  replicas: 3\n  selector:\n  \
+      \  matchLabels:\n      app: ai-platform-api\n  template:\n    metadata:\n  \
+      \    labels:\n        app: ai-platform-api\n    spec:\n      containers:\n \
+      \     - name: api\n        image: ai-platform/api:latest\n        ports:\n \
+      \       - containerPort: 8000\n        env:\n        - name: DATABASE_URL\n\
+      \          valueFrom:\n            secretKeyRef:\n              name: db-secret\n\
+      \              key: url\n        - name: REDIS_URL\n          valueFrom:\n \
+      \           configMapKeyRef:\n              name: redis-config\n           \
+      \   key: url\n        resources:\n          requests:\n            memory: \"\
+      256Mi\"\n            cpu: \"250m\"\n          limits:\n            memory: \"\
+      512Mi\"\n            cpu: \"500m\"\n        livenessProbe:\n          httpGet:\n\
+      \            path: /health\n            port: 8000\n          initialDelaySeconds:\
+      \ 30\n          periodSeconds: 10\n        readinessProbe:\n          httpGet:\n\
+      \            path: /health\n            port: 8000\n          initialDelaySeconds:\
+      \ 5\n          periodSeconds: 5\n```"
+    raw_content: "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: ai-platform-api\n\
+      \  labels:\n    app: ai-platform-api\nspec:\n  replicas: 3\n  selector:\n  \
+      \  matchLabels:\n      app: ai-platform-api\n  template:\n    metadata:\n  \
+      \    labels:\n        app: ai-platform-api\n    spec:\n      containers:\n \
+      \     - name: api\n        image: ai-platform/api:latest\n        ports:\n \
+      \       - containerPort: 8000\n        env:\n        - name: DATABASE_URL\n\
+      \          valueFrom:\n            secretKeyRef:\n              name: db-secret\n\
+      \              key: url\n        - name: REDIS_URL\n          valueFrom:\n \
+      \           configMapKeyRef:\n              name: redis-config\n           \
+      \   key: url\n        resources:\n          requests:\n            memory: \"\
+      256Mi\"\n            cpu: \"250m\"\n          limits:\n            memory: \"\
+      512Mi\"\n            cpu: \"500m\"\n        livenessProbe:\n          httpGet:\n\
+      \            path: /health\n            port: 8000\n          initialDelaySeconds:\
+      \ 30\n          periodSeconds: 10\n        readinessProbe:\n        ..."
+  id: REQ-20251029-164
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.892436'
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: api-deployment.yaml
+    version: v1.0
+  priority: P2
+  technical:
+    requirements: []
+  title: "技术需求: apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  n..."
+  type: technical

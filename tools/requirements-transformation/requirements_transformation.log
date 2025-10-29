@@ -1,0 +1,11 @@
+2025-10-29 20:41:27,275 - __main__ - INFO - 配置信息:
+2025-10-29 20:41:27,275 - __main__ - INFO -   输入目录: ../../docs/requirements
+2025-10-29 20:41:27,275 - __main__ - INFO -   输出目录: ../../requirements/raw
+2025-10-29 20:41:27,275 - __main__ - INFO -   并行处理: True
+2025-10-29 20:41:27,275 - __main__ - INFO -   质量验证: True
+2025-10-29 20:41:27,275 - __main__ - INFO -   报告生成: True
+2025-10-29 20:41:27,275 - __main__ - INFO -   备份文件: True
+2025-10-29 20:41:27,276 - batch_processor - INFO - 开始批量处理需求文档
+2025-10-29 20:41:27,277 - batch_processor - INFO - 现有文件已备份到: ../../requirements/raw_backup_20251029_204127
+2025-10-29 20:41:27,277 - batch_processor - ERROR - 输入目录不存在: ../../docs/requirements
+2025-10-29 20:41:27,277 - batch_processor - WARNING - 未发现任何文档文件

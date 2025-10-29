@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-127
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.892183'
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 使用SQLAlchemy ORM避免SQL注入
+    version: v1.0
+  priority: P2
+  title: 使用SQLAlchemy ORM避免SQL注入
+  type: functional

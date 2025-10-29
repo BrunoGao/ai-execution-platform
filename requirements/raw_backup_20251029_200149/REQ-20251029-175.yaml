@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-175
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.926897'
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: Prompt指令帧组件
+    version: v1.0
+  priority: P2
+  title: Prompt指令帧组件
+  type: functional

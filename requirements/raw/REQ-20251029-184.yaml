@@ -1,0 +1,464 @@
+requirement:
+  id: REQ-20251029-184
+  title: 'Week 3: Dashboard和Executions模块'
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/06-implementation-roadmap.md
+    source_section: 'Week 3: Dashboard和Executions模块'
+    created_at: '2025-10-29T20:44:04.596364'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '**Day 1-2: Dashboard工作台**
+
+      ```vue
+
+      <template>
+
+      <div class="dashboard">
+
+      <!-- KPI指标卡片 -->
+
+      <div class="kpi-section">
+
+      <el-row :gutter="20">
+
+      <el-col :span="6" v-for="kpi in kpiData" :key="kpi.key">
+
+      <KpiCard
+
+      :title="kpi.title"
+
+      :value="kpi.value"
+
+      :trend="kpi.trend"
+
+      :icon="kpi.icon"
+
+      :color="kpi.color"
+
+      />
+
+      </el-col>
+
+      </el-row>
+
+      </div>
+
+      <!-- 主要内容区 -->
+
+      <el-row :gutter="20" class="main-content">
+
+      <!-- 执行流转漏斗 -->
+
+      <el-col :span="12">
+
+      <el-card title="执行流转分析">
+
+      <ExecutionFunnelChart :data="funnelData" />
+
+      </el-card>
+
+      </el-col>
+
+      <!-- 异常告警 -->
+
+      <el-col :span="12">
+
+      <el-card title="异常告警">
+
+      <AlertsList :alerts="alerts" />
+
+      </el-card>
+
+      </el-col>
+
+      </el-row>
+
+      <!-- 最近执行列表 -->
+
+      <el-card title="最近执行记录" class="recent-executions">
+
+      <RecentExecutionsTable
+
+      :executions="recentExecutions"
+
+      @view-detail="handleViewExecution"
+
+      />
+
+      </el-card>
+
+      </div>
+
+      </template>
+
+      <script setup lang="ts">
+
+      import { ref, onMounted } from ''vue''
+
+      import { useExecutionStore } from ''@/stores/execution''
+
+      const executionStore = useExecutionStore()
+
+      const kpiData = ref([])
+
+      const funnelData = ref([])
+
+      const alerts = ref([])
+
+      const recentExecutions = ref([])
+
+      onMounted(async () => {
+
+      await loadDashboardData()
+
+      })
+
+      const loadDashboardData = async () => {
+
+      // 加载KPI数据
+
+      kpiData.value = await executionStore.getKpiData()
+
+      // 加载漏斗数据
+
+      funnelData.value = await executionStore.getFunnelData()
+
+      // 加载告警数据
+
+      alerts.value = await executionStore.getAlerts()
+
+      // 加载最近执行
+
+      recentExecutions.value = await executionStore.getRecentExecutions(10)
+
+      }
+
+      </script>
+
+      ```
+
+      **Day 3-5: Executions执行流**
+
+      ```vue
+
+      <template>
+
+      <div class="executions-layout">
+
+      <!-- 执行列表 -->
+
+      <div class="executions-list">
+
+      <el-card>
+
+      <template #header>
+
+      <div class="list-header">
+
+      <h3>AI执行流</h3>
+
+      <div class="list-actions">
+
+      <el-button type="primary" @click="showCreateDialog">
+
+      <el-icon><Plus /></el-icon>
+
+      新建执行
+
+      </el-button>
+
+      <el-button @click="refreshList">
+
+      <el-icon><Refresh /></el-icon>
+
+      刷新
+
+      </el-button>
+
+      </div>
+
+      </div>
+
+      </template>
+
+      <!-- 筛选器 -->
+
+      <div class="filters">
+
+      <el-form :model="filters" inline>
+
+      <el-form-item label="状态">
+
+      <el-select v-model="filters.status" placeholder="选择状态">
+
+      <el-option label="全部" value="" />
+
+      <el-option label="运行中" value="running" />
+
+      <el-option label="待审核" value="needs_review" />
+
+      <el-option label="已通过" value="approved" />
+
+      <el-option label="已拒绝" value="rejected" />
+
+      </el-select>
+
+      </el-form-item>
+
+      <el-form-item label="模型">
+
+      <el-select v-model="filters.model" placeholder="选择模型">
+
+      <el-option label="全部" value="" />
+
+      <el-option label="Claude-3-Sonnet" value="claude-3-sonnet" />
+
+      <el-option label="Claude-3-Opus" value="claude-3-opus" />
+
+      </el-select>
+
+      </el-form-item>
+
+      <el-form-item>
+
+      <el-button type="primary" @click="searchExecutions">
+
+      搜索
+
+      </el-button>
+
+      <el-button @click="resetFilters">
+
+      重置
+
+      </el-button>
+
+      </el-form-item>
+
+      </el-form>
+
+      </div>
+
+      <!-- 执行列表 -->
+
+      <el-table :data="executions" v-loading="loading">
+
+      <el-table-column prop="id" label="执行ID" width="120" />
+
+      <el-table-column prop="model.name" label="模型" width="150" />
+
+      <el-table-column prop="status" label="状态" width="100">
+
+      <template #default="{ row }">
+
+      <el-tag :type="getStatusType(row.status)">
+
+      {{ getStatusText(row.status) }}
+
+      </el-tag>
+
+      </template>
+
+      </el-table-column>
+
+      <el-table-column prop="quality_score" label="质量分数" width="100" />
+
+      <el-table-column prop="duration" label="耗时" width="80">
+
+      <template #default="{ row }">
+
+      {{ formatDuration(row.duration) }}
+
+      </template>
+
+      </el-table-column>
+
+      <el-table-column prop="created_by" label="创建人" width="100" />
+
+      <el-table-column prop="created_at" label="创建时间" width="180">
+
+      <template #default="{ row }">
+
+      {{ formatDateTime(row.created_at) }}
+
+      </template>
+
+      </el-table-column>
+
+      <el-table-column label="操作" width="200">
+
+      <template #default="{ row }">
+
+      <el-button-group size="small">
+
+      <el-button @click="viewExecution(row.id)">
+
+      详情
+
+      </el-button>
+
+      <el-button
+
+      v-if="canReview(row)"
+
+      type="primary"
+
+      @click="reviewExecution(row.id)"
+
+      >
+
+      评审
+
+      </el-button>
+
+      <el-button
+
+      v-if="canRetry(row)"
+
+      @click="retryExecution(row.id)"
+
+      >
+
+      重试
+
+      </el-button>
+
+      </el-button-group>
+
+      </template>
+
+      </el-table-column>
+
+      </el-table>
+
+      <!-- 分页 -->
+
+      <div class="pagination">
+
+      <el-pagination
+
+      v-model:current-page="pagination.page"
+
+      v-model:page-size="pagination.size"
+
+      :total="pagination.total"
+
+      :page-sizes="[10, 20, 50, 100]"
+
+      layout="total, sizes, prev, pager, next, jumper"
+
+      @size-change="handleSizeChange"
+
+      @current-change="handleCurrentChange"
+
+      />
+
+      </div>
+
+      </el-card>
+
+      </div>
+
+      <!-- 执行详情对话框 -->
+
+      <el-dialog
+
+      v-model="showDetailDialog"
+
+      title="执行详情"
+
+      width="90%"
+
+      :fullscreen="isFullscreen"
+
+      >
+
+      <ExecutionDetail
+
+      v-if="selectedExecution"
+
+      :execution="selectedExecution"
+
+      @close="showDetailDialog = false"
+
+      @review="handleReview"
+
+      />
+
+      </el-dialog>
+
+      <!-- 创建执行对话框 -->
+
+      <el-dialog
+
+      v-model="showCreateDialog"
+
+      title="新建AI执行"
+
+      width="60%"
+
+      >
+
+      <CreateExecutionForm
+
+      @success="handleCreateSuccess"
+
+      @cancel="showCreateDialog = false"
+
+      />
+
+      </el-dialog>
+
+      </div>
+
+      </template>
+
+      ```'
+    raw_content: "**Day 1-2: Dashboard工作台**\n```vue\n<template>\n  <div class=\"dashboard\"\
+      >\n    <!-- KPI指标卡片 -->\n    <div class=\"kpi-section\">\n      <el-row :gutter=\"\
+      20\">\n        <el-col :span=\"6\" v-for=\"kpi in kpiData\" :key=\"kpi.key\"\
+      >\n          <KpiCard\n            :title=\"kpi.title\"\n            :value=\"\
+      kpi.value\"\n            :trend=\"kpi.trend\"\n            :icon=\"kpi.icon\"\
+      \n            :color=\"kpi.color\"\n          />\n        </el-col>\n      </el-row>\n\
+      \    </div>\n\n    <!-- 主要内容区 -->\n    <el-row :gutter=\"20\" class=\"main-content\"\
+      >\n      <!-- 执行流转漏斗 -->\n      <el-col :span=\"12\">\n        <el-card title=\"\
+      执行流转分析\">\n          <ExecutionFunnelChart :data=\"funnelData\" />\n       \
+      \ </el-card>\n      </el-col>\n\n      <!-- 异常告警 -->\n      <el-col :span=\"\
+      12\">\n        <el-card title=\"异常告警\">\n          <AlertsList :alerts=\"alerts\"\
+      \ />\n        </el-card>\n      </el-col>\n    </el-row>\n\n    <!-- 最近执行列表\
+      \ -->\n    <el-card title=\"最近执行记录\" class=\"recent-executions\">\n      <RecentExecutionsTable\n\
+      \        :executions=\"recentExecutions\"\n      ..."
+    features:
+    - '*Day 1-2: Dashboard工作台**'
+    - '*Day 3-5: Executions执行流**'
+    - '*Day 1-2: Dashboard工作台**'
+    - '*Day 3-5: Executions执行流**'
+  acceptance_criteria:
+    functional:
+    - 'Day 1-2: Dashboard工作台**'
+    - 'Day 3-5: Executions执行流**'
+    - 'Day 1-2: Dashboard工作台**'
+    - 'Day 3-5: Executions执行流**'
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

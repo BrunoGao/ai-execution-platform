@@ -1,0 +1,143 @@
+requirement:
+  id: REQ-20251029-378
+  title: 创建分支和PR
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/07-api-specification.md
+    source_section: 创建分支和PR
+    created_at: '2025-10-29T20:44:04.609811'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '```http
+
+      POST /api/v1/executions/{execution_id}/land
+
+      Content-Type: application/json
+
+      ```
+
+      **请求体:**
+
+      ```json
+
+      {
+
+      "branch_name": "feature/user-permission-management",
+
+      "commit_message": "feat: 实现用户权限管理功能\n\n- 支持RBAC模型\n- 实现角色和权限管理\n- 添加用户认证功能",
+
+      "pr_title": "feat: 实现用户权限管理功能",
+
+      "pr_description": "## 功能描述\n实现了企业级用户权限管理系统，支持RBAC模型\n\n## 主要变更\n- 添加用户模型\n-
+      实现角色权限管理\n- 集成JWT认证\n\n## 测试\n- 单元测试覆盖率: 92%\n- 集成测试通过"
+
+      }
+
+      ```
+
+      **响应示例:**
+
+      ```json
+
+      {
+
+      "success": true,
+
+      "code": 200,
+
+      "message": "分支和PR创建成功",
+
+      "data": {
+
+      "branch": {
+
+      "name": "feature/user-permission-management",
+
+      "url": "http://git.example.com/repo/tree/feature/user-permission-management"
+
+      },
+
+      "pull_request": {
+
+      "id": "pr-001",
+
+      "url": "http://git.example.com/repo/pull/1",
+
+      "status": "open"
+
+      },
+
+      "ci_pipeline": {
+
+      "run_id": "ci-001",
+
+      "url": "http://ci.example.com/runs/001",
+
+      "status": "pending"
+
+      }
+
+      },
+
+      "meta": {
+
+      "timestamp": "2025-10-28T14:30:00Z",
+
+      "request_id": "req_123456789",
+
+      "version": "v1.0"
+
+      }
+
+      }
+
+      ```'
+    raw_content: "```http\nPOST /api/v1/executions/{execution_id}/land\nContent-Type:\
+      \ application/json\n```\n\n**请求体:**\n```json\n{\n  \"branch_name\": \"feature/user-permission-management\"\
+      ,\n  \"commit_message\": \"feat: 实现用户权限管理功能\\n\\n- 支持RBAC模型\\n- 实现角色和权限管理\\\
+      n- 添加用户认证功能\",\n  \"pr_title\": \"feat: 实现用户权限管理功能\",\n  \"pr_description\"\
+      : \"## 功能描述\\n实现了企业级用户权限管理系统，支持RBAC模型\\n\\n## 主要变更\\n- 添加用户模型\\n- 实现角色权限管理\\\
+      n- 集成JWT认证\\n\\n## 测试\\n- 单元测试覆盖率: 92%\\n- 集成测试通过\"\n}\n```\n\n**响应示例:**\n```json\n\
+      {\n  \"success\": true,\n  \"code\": 200,\n  \"message\": \"分支和PR创建成功\",\n \
+      \ \"data\": {\n    \"branch\": {\n      \"name\": \"feature/user-permission-management\"\
+      ,\n      \"url\": \"http://git.example.com/repo/tree/feature/user-permission-management\"\
+      \n    },\n    \"pull_request\": {\n      \"id\": \"pr-001\",\n      \"url\"\
+      : \"http://git.example.com/repo/pull/1\",\n      \"status\": \"open\"\n    },\n\
+      \    \"ci_pipeline\": {\n      \"run_id\": \"ci-001\",\n      \"url\": \"http://ci.example.com/runs/001\"\
+      ,\n      \"status\": \"pending\"\n    }\n  },\n  \"meta\": {\n    \"timestamp\"\
+      : \"2025-10-28T14:30:00Z\",\n    \"request_id\": \"req_12..."
+    features:
+    - '*请求体:**'
+    - '*响应示例:**'
+    - '*请求体:**'
+    - '*响应示例:**'
+  acceptance_criteria:
+    functional:
+    - 请求体:**
+    - 响应示例:**
+    - 请求体:**
+    - 响应示例:**
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - /v1/executions/{execution_id}/land
+    - /v1/executions/{execution_id}/land
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

@@ -1,0 +1,65 @@
+requirement:
+  id: REQ-20251029-164
+  title: 'Phase 1: MVP (3个月)'
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/01-platform-overview.md
+    source_section: 'Phase 1: MVP (3个月)'
+    created_at: '2025-10-29T20:44:04.593288'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.75
+  content:
+    description: '- [x] 基础框架搭建
+
+      - [ ] 核心功能实现
+
+      - [ ] Gitea集成
+
+      - [ ] 基础质量门禁'
+    raw_content: '- [x] 基础框架搭建
+
+      - [ ] 核心功能实现
+
+      - [ ] Gitea集成
+
+      - [ ] 基础质量门禁'
+    features:
+    - '[x] 基础框架搭建'
+    - '[ ] 核心功能实现'
+    - '[ ] Gitea集成'
+    - '[ ] 基础质量门禁'
+    - '[x] 基础框架搭建'
+    - '[ ] 核心功能实现'
+    - '[ ] Gitea集成'
+    - '[ ] 基础质量门禁'
+  acceptance_criteria:
+    functional:
+    - '[x] 基础框架搭建'
+    - '[ ] 核心功能实现'
+    - '[ ] Gitea集成'
+    - '[ ] 基础质量门禁'
+    - '[x] 基础框架搭建'
+    - '[ ] 核心功能实现'
+    - '[ ] Gitea集成'
+    - '[ ] 基础质量门禁'
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

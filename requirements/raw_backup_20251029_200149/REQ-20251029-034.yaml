@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-034
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.856346'
+    source_document: docs/requirements/02-user-stories.md
+    source_section: 'Story 3.1: AI产出审核'
+    version: v1.0
+  priority: P2
+  title: 'Story 3.1: AI产出审核'
+  type: functional

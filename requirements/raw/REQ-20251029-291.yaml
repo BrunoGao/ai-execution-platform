@@ -1,0 +1,103 @@
+requirement:
+  id: REQ-20251029-291
+  title: CI/CD集成面板
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: CI/CD集成面板
+    created_at: '2025-10-29T20:44:04.614710'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```vue
+
+      <template>
+
+      <div class="devops-dashboard">
+
+      <!-- PR/MR状态 -->
+
+      <div class="pr-section">
+
+      <h3>Pull Requests</h3>
+
+      <PRTable
+
+      :pullRequests="pullRequests"
+
+      @view="viewPRDetails"
+
+      @merge="mergePR"
+
+      />
+
+      </div>
+
+      <!-- Runner健康状态 -->
+
+      <div class="runner-section">
+
+      <h3>Runner状态</h3>
+
+      <RunnerStatus :runners="runnerStatus" />
+
+      </div>
+
+      <!-- 镜像仓库 -->
+
+      <div class="harbor-section">
+
+      <h3>镜像仓库</h3>
+
+      <HarborArtifacts :artifacts="harborArtifacts" />
+
+      </div>
+
+      <!-- 发布轨迹 -->
+
+      <div class="release-section">
+
+      <h3>发布轨迹</h3>
+
+      <ReleaseTimeline :releases="releaseHistory" />
+
+      </div>
+
+      </div>
+
+      </template>
+
+      ```'
+    raw_content: "```vue\n<template>\n  <div class=\"devops-dashboard\">\n    <!--\
+      \ PR/MR状态 -->\n    <div class=\"pr-section\">\n      <h3>Pull Requests</h3>\n\
+      \      <PRTable\n        :pullRequests=\"pullRequests\"\n        @view=\"viewPRDetails\"\
+      \n        @merge=\"mergePR\"\n      />\n    </div>\n\n    <!-- Runner健康状态 -->\n\
+      \    <div class=\"runner-section\">\n      <h3>Runner状态</h3>\n      <RunnerStatus\
+      \ :runners=\"runnerStatus\" />\n    </div>\n\n    <!-- 镜像仓库 -->\n    <div class=\"\
+      harbor-section\">\n      <h3>镜像仓库</h3>\n      <HarborArtifacts :artifacts=\"\
+      harborArtifacts\" />\n    </div>\n\n    <!-- 发布轨迹 -->\n    <div class=\"release-section\"\
+      >\n      <h3>发布轨迹</h3>\n      <ReleaseTimeline :releases=\"releaseHistory\"\
+      \ />\n    </div>\n  </div>\n</template>\n```"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

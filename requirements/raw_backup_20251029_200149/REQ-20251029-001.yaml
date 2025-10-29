@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-001
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.845369'
+    source_document: docs/requirements/01-platform-overview.md
+    source_section: 平台概述
+    version: v1.0
+  priority: P2
+  title: 平台概述
+  type: functional

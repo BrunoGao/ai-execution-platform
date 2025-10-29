@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-068
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.869559'
+    source_document: docs/requirements/03-mvp-implementation-plan.md
+    source_section: 'Sprint 3: 质量门禁和审核系统 (第17-21天)'
+    version: v1.0
+  priority: P2
+  title: 'Sprint 3: 质量门禁和审核系统 (第17-21天)'
+  type: functional

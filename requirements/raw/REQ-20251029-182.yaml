@@ -1,0 +1,177 @@
+requirement:
+  id: REQ-20251029-182
+  title: 执行服务
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/06-implementation-roadmap.md
+    source_section: 执行服务
+    created_at: '2025-10-29T20:44:04.595265'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: 'class ExecutionService:
+
+      def __init__(self,
+
+      execution_repo: ExecutionRepository,
+
+      claude_client: ClaudeClient,
+
+      quality_checker: QualityChecker):
+
+      self.repo = execution_repo
+
+      self.claude = claude_client
+
+      self.quality_checker = quality_checker
+
+      async def create_execution(self,
+
+      template_id: str,
+
+      variables: Dict[str, Any],
+
+      user_id: str) -> Execution:
+
+      """创建新的AI执行"""
+
+      # 1. 获取Prompt模板
+
+      template = await self.prompt_repo.get_by_id(template_id)
+
+      if not template:
+
+      raise ValueError(f"Prompt模板不存在: {template_id}")
+
+      # 2. 验证输入变量
+
+      self._validate_variables(template.input_schema, variables)
+
+      # 3. 创建执行记录
+
+      execution = Execution(
+
+      model={
+
+      "name": template.model_name,
+
+      "temperature": template.temperature,
+
+      "max_tokens": template.max_tokens
+
+      },
+
+      prompt={
+
+      "template_id": template_id,
+
+      "variables": variables,
+
+      "version": template.version
+
+      },
+
+      status=ExecutionStatus.CREATED,
+
+      created_by=user_id
+
+      )
+
+      return await self.repo.create(execution)
+
+      async def run_execution(self, execution_id: str) -> Execution:
+
+      """执行AI任务"""
+
+      execution = await self.repo.get_by_id(execution_id)
+
+      if execution.status != ExecutionStatus.CREATED:
+
+      raise ValueError(f"执行状态错误: {execution.status}")
+
+      # 1. 更新状态为运行中
+
+      execution.status = ExecutionStatus.RUNNING
+
+      await self.repo.update(execution)
+
+      try:
+
+      # 2. 调用Claude API
+
+      result = await self.claude.execute(
+
+      prompt=execution.prompt,
+
+      model_config=execution.model
+
+      )
+
+      # 3. 生成产物
+
+      artifacts = self._generate_artifacts(result)
+
+      # 4. 质量检查
+
+      checks = await self.quality_checker.check(artifacts)
+
+      # 5. 更新执行结果
+
+      execution.artifacts = artifacts
+
+      execution.checks = checks
+
+      execution.status = ExecutionStatus.NEEDS_REVIEW if checks.schema_ok else ExecutionStatus.FAILED
+
+      await self.repo.update(execution)
+
+      return execution
+
+      except Exception as e:
+
+      execution.status = ExecutionStatus.FAILED
+
+      await self.repo.update(execution)
+
+      raise
+
+      ```'
+    raw_content: "class ExecutionService:\n    def __init__(self,\n              \
+      \   execution_repo: ExecutionRepository,\n                 claude_client: ClaudeClient,\n\
+      \                 quality_checker: QualityChecker):\n        self.repo = execution_repo\n\
+      \        self.claude = claude_client\n        self.quality_checker = quality_checker\n\
+      \n    async def create_execution(self,\n                             template_id:\
+      \ str,\n                             variables: Dict[str, Any],\n          \
+      \                   user_id: str) -> Execution:\n        \"\"\"创建新的AI执行\"\"\"\
+      \n\n        # 1. 获取Prompt模板\n        template = await self.prompt_repo.get_by_id(template_id)\n\
+      \        if not template:\n            raise ValueError(f\"Prompt模板不存在: {template_id}\"\
+      )\n\n        # 2. 验证输入变量\n        self._validate_variables(template.input_schema,\
+      \ variables)\n\n        # 3. 创建执行记录\n        execution = Execution(\n      \
+      \      model={\n                \"name\": template.model_name,\n           \
+      \     \"temperature\": template.temperature,\n                \"max_tokens\"\
+      : ..."
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - result = await self.claude.execute(
+    - result = await self.claude.execute(
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

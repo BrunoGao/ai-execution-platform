@@ -1,0 +1,251 @@
+requirement:
+  id: REQ-20251029-385
+  title: 创建Prompt模板
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/07-api-specification.md
+    source_section: 创建Prompt模板
+    created_at: '2025-10-29T20:44:04.610803'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '```http
+
+      POST /api/v1/prompts
+
+      Content-Type: application/json
+
+      ```
+
+      **请求体:**
+
+      ```json
+
+      {
+
+      "name": "用户权限管理Prompt模板",
+
+      "category": "BE",
+
+      "description": "用于生成用户权限管理相关代码的Prompt模板",
+
+      "input_schema": {
+
+      "type": "object",
+
+      "properties": {
+
+      "task_description": {
+
+      "type": "string",
+
+      "description": "任务描述"
+
+      },
+
+      "tech_stack": {
+
+      "type": "string",
+
+      "description": "技术栈"
+
+      },
+
+      "requirements": {
+
+      "type": "array",
+
+      "items": { "type": "string" },
+
+      "description": "功能需求"
+
+      }
+
+      },
+
+      "required": ["task_description", "tech_stack"]
+
+      },
+
+      "output_schema": {
+
+      "type": "object",
+
+      "properties": {
+
+      "code_files": {
+
+      "type": "array",
+
+      "items": {
+
+      "type": "object",
+
+      "properties": {
+
+      "path": { "type": "string" },
+
+      "content": { "type": "string" },
+
+      "language": { "type": "string" }
+
+      }
+
+      }
+
+      },
+
+      "test_files": {
+
+      "type": "array",
+
+      "items": {
+
+      "type": "object",
+
+      "properties": {
+
+      "path": { "type": "string" },
+
+      "content": { "type": "string" }
+
+      }
+
+      }
+
+      },
+
+      "documentation": {
+
+      "type": "object",
+
+      "properties": {
+
+      "readme": { "type": "string" },
+
+      "api_docs": { "type": "string" }
+
+      }
+
+      }
+
+      }
+
+      },
+
+      "body": "请基于以下要求实现{{ tech_stack }}的{{ task_description }}功能：\n\n功能需求：\n{% for
+      req in requirements %}\n- {{ req }}\n{% endfor %}\n\n请提供：\n1. 完整的代码实现\n2. 对应的单元测试\n3.
+      详细的文档说明",
+
+      "examples": [
+
+      {
+
+      "input": {
+
+      "task_description": "实现用户认证功能",
+
+      "tech_stack": "FastAPI + PostgreSQL",
+
+      "requirements": ["JWT认证", "密码加密", "登录/注销"]
+
+      },
+
+      "output": {
+
+      "code_files": [
+
+      {
+
+      "path": "src/auth/jwt_handler.py",
+
+      "content": "JWT处理代码...",
+
+      "language": "python"
+
+      }
+
+      ]
+
+      },
+
+      "description": "用户认证功能实现示例"
+
+      }
+
+      ],
+
+      "guardrails": {
+
+      "forbidden": ["硬编码密钥", "明文密码", "SQL注入"],
+
+      "required": ["异常处理", "输入验证", "日志记录"],
+
+      "format": ["遵循项目代码规范", "包含注释"]
+
+      }
+
+      }
+
+      ```'
+    raw_content: "```http\nPOST /api/v1/prompts\nContent-Type: application/json\n\
+      ```\n\n**请求体:**\n```json\n{\n  \"name\": \"用户权限管理Prompt模板\",\n  \"category\"\
+      : \"BE\",\n  \"description\": \"用于生成用户权限管理相关代码的Prompt模板\",\n  \"input_schema\"\
+      : {\n    \"type\": \"object\",\n    \"properties\": {\n      \"task_description\"\
+      : {\n        \"type\": \"string\",\n        \"description\": \"任务描述\"\n    \
+      \  },\n      \"tech_stack\": {\n        \"type\": \"string\",\n        \"description\"\
+      : \"技术栈\"\n      },\n      \"requirements\": {\n        \"type\": \"array\"\
+      ,\n        \"items\": { \"type\": \"string\" },\n        \"description\": \"\
+      功能需求\"\n      }\n    },\n    \"required\": [\"task_description\", \"tech_stack\"\
+      ]\n  },\n  \"output_schema\": {\n    \"type\": \"object\",\n    \"properties\"\
+      : {\n      \"code_files\": {\n        \"type\": \"array\",\n        \"items\"\
+      : {\n          \"type\": \"object\",\n          \"properties\": {\n        \
+      \    \"path\": { \"type\": \"string\" },\n            \"content\": { \"type\"\
+      : \"string\" },\n            \"language\": { \"type\": \"string\" }\n      \
+      \    }\n        }\n      },\n      \"test_files\": {\n        \"type\": \"array\"\
+      ,\n ..."
+    features:
+    - \n\n功能需求：\n{% for req in requirements %}\n- {{ req }}\n{% endfor %}\n\n请提供：\n1.
+      完整的代码实现\n2. 对应的单元测试\n3. 详细的文档说明",
+    - \n\n功能需求：\n{% for req in requirements %}\n- {{ req }}\n{% endfor %}\n\n请提供：\n1.
+      完整的代码实现\n2. 对应的单元测试\n3. 详细的文档说明",
+    - '*请求体:**'
+    - '*请求体:**'
+    constraints:
+    - '": ["task_description", "tech_stack"]'
+    - '": ["异常处理", "输入验证", "日志记录"],'
+  acceptance_criteria:
+    functional:
+    - 请求体:**
+    - 请求体:**
+  dependencies:
+    upstream_requirements:
+    - 以下要求实现{{ tech_stack }}的{{ task_description }}功能：\n\n功能需求：\n{% for req in requirements
+      %}\n- {{ req }}\n{% endfor %}\n\n请提供：\n1. 完整的代码实现\n2. 对应的单元测试\n3. 详细的文档说明",
+    - 以下要求实现{{ tech_stack }}的{{ task_description }}功能：\n\n功能需求：\n{% for req in requirements
+      %}\n- {{ req }}\n{% endfor %}\n\n请提供：\n1. 完整的代码实现\n2. 对应的单元测试\n3. 详细的文档说明",
+    downstream_requirements: []
+    external_dependencies:
+    - /v1/prompts
+    - '_docs": { "type": "string" }'
+    - + PostgreSQL",
+    - /v1/prompts
+    - '_docs": { "type": "string" }'
+    - + PostgreSQL",
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

@@ -1,0 +1,152 @@
+requirement:
+  id: REQ-20251029-226
+  title: 索引策略
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 索引策略
+    created_at: '2025-10-29T20:44:04.602619'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '```sql
+
+      -- 用户相关索引
+
+      CREATE INDEX idx_sys_user_username ON sys_user(username);
+
+      CREATE INDEX idx_sys_user_email ON sys_user(email);
+
+      CREATE INDEX idx_sys_user_active ON sys_user(is_active);
+
+      -- 需求相关索引
+
+      CREATE INDEX idx_req_requirement_status ON req_requirement(status);
+
+      CREATE INDEX idx_req_requirement_priority ON req_requirement(priority);
+
+      CREATE INDEX idx_req_requirement_assignee ON req_requirement(assignee_id);
+
+      CREATE INDEX idx_req_requirement_create_time ON req_requirement(create_time);
+
+      CREATE INDEX idx_req_requirement_tags ON req_requirement USING GIN(tags);
+
+      -- 任务相关索引
+
+      CREATE INDEX idx_dev_work_item_spec_id ON dev_work_item(spec_id);
+
+      CREATE INDEX idx_dev_work_item_owner_id ON dev_work_item(owner_id);
+
+      CREATE INDEX idx_dev_work_item_status ON dev_work_item(status);
+
+      CREATE INDEX idx_dev_work_item_type ON dev_work_item(type);
+
+      CREATE INDEX idx_dev_work_item_priority ON dev_work_item(priority);
+
+      CREATE INDEX idx_dev_work_item_due_date ON dev_work_item(due_date);
+
+      CREATE INDEX idx_dev_work_item_parent ON dev_work_item(parent_task_id);
+
+      -- 执行相关索引
+
+      CREATE INDEX idx_exec_run_work_item_id ON exec_run(work_item_id);
+
+      CREATE INDEX idx_exec_run_status ON exec_run(status);
+
+      CREATE INDEX idx_exec_run_started_at ON exec_run(started_at);
+
+      CREATE INDEX idx_exec_run_agent ON exec_run(agent);
+
+      CREATE INDEX idx_exec_run_gitea_pr ON exec_run(gitea_pr_url);
+
+      -- 复合索引
+
+      CREATE INDEX idx_dev_work_item_status_priority ON dev_work_item(status, priority);
+
+      CREATE INDEX idx_req_requirement_status_priority ON req_requirement(status,
+      priority);
+
+      ```'
+    raw_content: '```sql
+
+      -- 用户相关索引
+
+      CREATE INDEX idx_sys_user_username ON sys_user(username);
+
+      CREATE INDEX idx_sys_user_email ON sys_user(email);
+
+      CREATE INDEX idx_sys_user_active ON sys_user(is_active);
+
+
+      -- 需求相关索引
+
+      CREATE INDEX idx_req_requirement_status ON req_requirement(status);
+
+      CREATE INDEX idx_req_requirement_priority ON req_requirement(priority);
+
+      CREATE INDEX idx_req_requirement_assignee ON req_requirement(assignee_id);
+
+      CREATE INDEX idx_req_requirement_create_time ON req_requirement(create_time);
+
+      CREATE INDEX idx_req_requirement_tags ON req_requirement USING GIN(tags);
+
+
+      -- 任务相关索引
+
+      CREATE INDEX idx_dev_work_item_spec_id ON dev_work_item(spec_id);
+
+      CREATE INDEX idx_dev_work_item_owner_id ON dev_work_item(owner_id);
+
+      CREATE INDEX idx_dev_work_item_status ON dev_work_item(status);
+
+      CREATE INDEX idx_dev_work_item_type ON dev_work_item(type);
+
+      CREATE INDEX idx_dev_work_item_priority ON dev_work_item(priority);
+
+      CREATE INDEX idx_dev_work_item_due_date ON dev_work_item(due_date);
+
+      CREATE INDEX idx_dev_work_item_pa...'
+    features:
+    - '- 用户相关索引'
+    - '- 需求相关索引'
+    - '- 任务相关索引'
+    - '- 执行相关索引'
+    - '- 复合索引'
+    - '- 用户相关索引'
+    - '- 需求相关索引'
+    - '- 任务相关索引'
+    - '- 执行相关索引'
+    - '- 复合索引'
+  acceptance_criteria:
+    functional:
+    - 用户相关索引
+    - 需求相关索引
+    - 任务相关索引
+    - 执行相关索引
+    - 复合索引
+    - 用户相关索引
+    - 需求相关索引
+    - 任务相关索引
+    - 执行相关索引
+    - 复合索引
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

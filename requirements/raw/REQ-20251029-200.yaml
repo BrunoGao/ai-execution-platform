@@ -1,0 +1,57 @@
+requirement:
+  id: REQ-20251029-200
+  title: 效率提升
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/06-implementation-roadmap.md
+    source_section: 效率提升
+    created_at: '2025-10-29T20:44:04.600183'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.75
+  content:
+    description: '- **开发效率**: Prompt模板复用，减少重复工作60%
+
+      - **审核效率**: 结构化检查清单，提升审核效率40%
+
+      - **问题定位**: 全链路追踪，提升问题定位效率70%'
+    raw_content: '- **开发效率**: Prompt模板复用，减少重复工作60%
+
+      - **审核效率**: 结构化检查清单，提升审核效率40%
+
+      - **问题定位**: 全链路追踪，提升问题定位效率70%'
+    features:
+    - '**开发效率**: Prompt模板复用，减少重复工作60%'
+    - '**审核效率**: 结构化检查清单，提升审核效率40%'
+    - '**问题定位**: 全链路追踪，提升问题定位效率70%'
+    - '**开发效率**: Prompt模板复用，减少重复工作60%'
+    - '**审核效率**: 结构化检查清单，提升审核效率40%'
+    - '**问题定位**: 全链路追踪，提升问题定位效率70%'
+  acceptance_criteria:
+    functional:
+    - '*开发效率**: Prompt模板复用，减少重复工作60%'
+    - '*审核效率**: 结构化检查清单，提升审核效率40%'
+    - '*问题定位**: 全链路追踪，提升问题定位效率70%'
+    - '*开发效率**: Prompt模板复用，减少重复工作60%'
+    - '*审核效率**: 结构化检查清单，提升审核效率40%'
+    - '*问题定位**: 全链路追踪，提升问题定位效率70%'
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

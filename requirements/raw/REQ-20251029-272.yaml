@@ -1,0 +1,75 @@
+requirement:
+  id: REQ-20251029-272
+  title: 核心价值主张
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: 核心价值主张
+    created_at: '2025-10-29T20:44:04.612213'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '- **全流程可追溯**: 从Prompt到代码落地的完整审计链
+
+      - **质量门禁**: 多层次自动检查 + 人工审核双重保障
+
+      - **防越轨机制**: 强制性流程约束，确保每个环节合规
+
+      - **资产沉淀**: Prompt模板、质检标准、最佳实践可复用
+
+      - **数据驱动**: 基于执行数据的持续优化和决策支持'
+    raw_content: '- **全流程可追溯**: 从Prompt到代码落地的完整审计链
+
+      - **质量门禁**: 多层次自动检查 + 人工审核双重保障
+
+      - **防越轨机制**: 强制性流程约束，确保每个环节合规
+
+      - **资产沉淀**: Prompt模板、质检标准、最佳实践可复用
+
+      - **数据驱动**: 基于执行数据的持续优化和决策支持'
+    features:
+    - '**全流程可追溯**: 从Prompt到代码落地的完整审计链'
+    - '**质量门禁**: 多层次自动检查 + 人工审核双重保障'
+    - '**防越轨机制**: 强制性流程约束，确保每个环节合规'
+    - '**资产沉淀**: Prompt模板、质检标准、最佳实践可复用'
+    - '**数据驱动**: 基于执行数据的持续优化和决策支持'
+    - '**全流程可追溯**: 从Prompt到代码落地的完整审计链'
+    - '**质量门禁**: 多层次自动检查 + 人工审核双重保障'
+    - '**防越轨机制**: 强制性流程约束，确保每个环节合规'
+    - '**资产沉淀**: Prompt模板、质检标准、最佳实践可复用'
+    - '**数据驱动**: 基于执行数据的持续优化和决策支持'
+  acceptance_criteria:
+    functional:
+    - '*全流程可追溯**: 从Prompt到代码落地的完整审计链'
+    - '*质量门禁**: 多层次自动检查 + 人工审核双重保障'
+    - '*防越轨机制**: 强制性流程约束，确保每个环节合规'
+    - '*资产沉淀**: Prompt模板、质检标准、最佳实践可复用'
+    - '*数据驱动**: 基于执行数据的持续优化和决策支持'
+    - '*全流程可追溯**: 从Prompt到代码落地的完整审计链'
+    - '*质量门禁**: 多层次自动检查 + 人工审核双重保障'
+    - '*防越轨机制**: 强制性流程约束，确保每个环节合规'
+    - '*资产沉淀**: Prompt模板、质检标准、最佳实践可复用'
+    - '*数据驱动**: 基于执行数据的持续优化和决策支持'
+  dependencies:
+    upstream_requirements:
+    - '执行数据的持续优化和决策支持 - **全流程可追溯**: 从Prompt到代码落地的完整审计链'
+    - 执行数据的持续优化和决策支持
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

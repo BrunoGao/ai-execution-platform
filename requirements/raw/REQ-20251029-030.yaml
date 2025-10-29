@@ -1,0 +1,56 @@
+requirement:
+  id: REQ-20251029-030
+  title: 进度风险
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/03-mvp-implementation-plan.md
+    source_section: 进度风险
+    created_at: '2025-10-29T20:44:04.588494'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '| 风险项 | 概率 | 影响 | 应对措施 |
+
+      |--------|------|------|----------|
+
+      | 需求变更 | 中 | 高 | 建立变更控制流程 |
+
+      | 技术难点延期 | 中 | 中 | 提前技术预研和备选方案 |
+
+      | 人员变动 | 低 | 高 | 知识文档化和交接机制 |
+
+      | 集成问题 | 中 | 中 | 分阶段集成和充分测试 |'
+    raw_content: '| 风险项 | 概率 | 影响 | 应对措施 |
+
+      |--------|------|------|----------|
+
+      | 需求变更 | 中 | 高 | 建立变更控制流程 |
+
+      | 技术难点延期 | 中 | 中 | 提前技术预研和备选方案 |
+
+      | 人员变动 | 低 | 高 | 知识文档化和交接机制 |
+
+      | 集成问题 | 中 | 中 | 分阶段集成和充分测试 |'
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

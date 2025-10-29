@@ -1,0 +1,133 @@
+requirement:
+  id: REQ-20251029-285
+  title: 任务卡片组件
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: 任务卡片组件
+    created_at: '2025-10-29T20:44:04.613195'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```vue
+
+      <template>
+
+      <div class="task-card" :class="[`priority-${task.priority}`, `status-${task.status}`]">
+
+      <div class="task-header">
+
+      <span class="task-id">{{ task.id }}</span>
+
+      <el-tag :type="getPriorityType(task.priority)">{{ task.priority }}</el-tag>
+
+      </div>
+
+      <h4 class="task-title">{{ task.title }}</h4>
+
+      <div class="task-meta">
+
+      <div class="linked-requirement">
+
+      <el-link :href="`/requirements/${task.reqId}`" type="primary">
+
+      {{ task.requirementTitle }}
+
+      </el-link>
+
+      </div>
+
+      <div class="assignee" v-if="task.assigneeId">
+
+      <el-avatar :size="24" :src="getUserAvatar(task.assigneeId)" />
+
+      <span>{{ getUserName(task.assigneeId) }}</span>
+
+      </div>
+
+      </div>
+
+      <!-- 质量门禁指示灯 -->
+
+      <QualityGateLights :gates="task.qualityGate" class="quality-gates" />
+
+      <!-- 执行流关联 -->
+
+      <div class="execution-links" v-if="task.executions.length">
+
+      <el-tooltip content="关联执行流">
+
+      <el-button size="small" @click="showExecutions">
+
+      <el-icon><Operation /></el-icon>
+
+      {{ task.executions.length }}
+
+      </el-button>
+
+      </el-tooltip>
+
+      </div>
+
+      <!-- 操作按钮 -->
+
+      <div class="task-actions">
+
+      <el-button-group size="small">
+
+      <el-button @click="editTask">编辑</el-button>
+
+      <el-button @click="assignToClaude" v-if="canAssignToClaude">
+
+      分配给Claude
+
+      </el-button>
+
+      <el-button @click="viewDetails">详情</el-button>
+
+      </el-button-group>
+
+      </div>
+
+      </div>
+
+      </template>
+
+      ```'
+    raw_content: "```vue\n<template>\n  <div class=\"task-card\" :class=\"[`priority-${task.priority}`,\
+      \ `status-${task.status}`]\">\n    <div class=\"task-header\">\n      <span\
+      \ class=\"task-id\">{{ task.id }}</span>\n      <el-tag :type=\"getPriorityType(task.priority)\"\
+      >{{ task.priority }}</el-tag>\n    </div>\n\n    <h4 class=\"task-title\">{{\
+      \ task.title }}</h4>\n\n    <div class=\"task-meta\">\n      <div class=\"linked-requirement\"\
+      >\n        <el-link :href=\"`/requirements/${task.reqId}`\" type=\"primary\"\
+      >\n          {{ task.requirementTitle }}\n        </el-link>\n      </div>\n\
+      \n      <div class=\"assignee\" v-if=\"task.assigneeId\">\n        <el-avatar\
+      \ :size=\"24\" :src=\"getUserAvatar(task.assigneeId)\" />\n        <span>{{\
+      \ getUserName(task.assigneeId) }}</span>\n      </div>\n    </div>\n\n    <!--\
+      \ 质量门禁指示灯 -->\n    <QualityGateLights :gates=\"task.qualityGate\" class=\"quality-gates\"\
+      \ />\n\n    <!-- 执行流关联 -->\n    <div class=\"execution-links\" v-if=\"task.executions.length\"\
+      >\n      <el-tooltip content=\"关联执行流\">\n        <el-button size=\"small\" @click=\"\
+      sh..."
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

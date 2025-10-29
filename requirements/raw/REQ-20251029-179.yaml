@@ -1,0 +1,205 @@
+requirement:
+  id: REQ-20251029-179
+  title: 'Week 2: 后端架构升级'
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/06-implementation-roadmap.md
+    source_section: 'Week 2: 后端架构升级'
+    created_at: '2025-10-29T20:44:04.594597'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '**目标**: 建立企业级后端API架构
+
+      **Day 1-2: 数据库设计**
+
+      ```sql
+
+      -- 核心表结构设计
+
+      -- 1. 执行记录表 (exec_execution)
+
+      -- 2. 质量检查清单表 (exec_review_checklist)
+
+      -- 3. Prompt模板表 (ai_prompt_template)
+
+      -- 4. 审计记录表 (sys_audit_log)
+
+      -- 5. 质量门禁配置表 (sys_quality_gate)
+
+      -- 执行记录表
+
+      CREATE TABLE exec_execution (
+
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+      task_id UUID REFERENCES dev_task(id),
+
+      req_id UUID REFERENCES req_requirement(id),
+
+      -- 模型配置
+
+      model_name VARCHAR(50) NOT NULL,
+
+      model_temperature DECIMAL(3,2) DEFAULT 0.7,
+
+      model_max_tokens INTEGER DEFAULT 4000,
+
+      -- Prompt配置
+
+      prompt_template_id UUID REFERENCES ai_prompt_template(id),
+
+      prompt_variables JSONB NOT NULL DEFAULT ''{}'',
+
+      -- 输出产物
+
+      output_data JSONB,
+
+      output_artifacts JSONB DEFAULT ''[]'',
+
+      -- 质量检查
+
+      quality_checks JSONB DEFAULT ''{}'',
+
+      quality_score DECIMAL(5,2),
+
+      -- 状态流转
+
+      status VARCHAR(32) DEFAULT ''created'',
+
+      state_history JSONB DEFAULT ''[]'',
+
+      -- CI/CD集成
+
+      ci_run_id VARCHAR(100),
+
+      ci_status VARCHAR(32),
+
+      ci_url TEXT,
+
+      pr_url TEXT,
+
+      -- 元数据
+
+      created_by UUID NOT NULL,
+
+      created_at TIMESTAMP DEFAULT NOW(),
+
+      updated_at TIMESTAMP DEFAULT NOW(),
+
+      duration_seconds INTEGER,
+
+      retry_count INTEGER DEFAULT 0
+
+      );
+
+      -- 索引优化
+
+      CREATE INDEX idx_exec_execution_status ON exec_execution(status);
+
+      CREATE INDEX idx_exec_execution_created_at ON exec_execution(created_at DESC);
+
+      CREATE INDEX idx_exec_execution_task_id ON exec_execution(task_id);
+
+      CREATE INDEX idx_exec_execution_model ON exec_execution(model_name);
+
+      ```
+
+      **Day 3-4: API架构设计**
+
+      ```python'
+    raw_content: "**目标**: 建立企业级后端API架构\n\n**Day 1-2: 数据库设计**\n```sql\n-- 核心表结构设计\n\
+      -- 1. 执行记录表 (exec_execution)\n-- 2. 质量检查清单表 (exec_review_checklist)\n-- 3. Prompt模板表\
+      \ (ai_prompt_template)\n-- 4. 审计记录表 (sys_audit_log)\n-- 5. 质量门禁配置表 (sys_quality_gate)\n\
+      \n-- 执行记录表\nCREATE TABLE exec_execution (\n    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n\
+      \    task_id UUID REFERENCES dev_task(id),\n    req_id UUID REFERENCES req_requirement(id),\n\
+      \n    -- 模型配置\n    model_name VARCHAR(50) NOT NULL,\n    model_temperature DECIMAL(3,2)\
+      \ DEFAULT 0.7,\n    model_max_tokens INTEGER DEFAULT 4000,\n\n    -- Prompt配置\n\
+      \    prompt_template_id UUID REFERENCES ai_prompt_template(id),\n    prompt_variables\
+      \ JSONB NOT NULL DEFAULT '{}',\n\n    -- 输出产物\n    output_data JSONB,\n    output_artifacts\
+      \ JSONB DEFAULT '[]',\n\n    -- 质量检查\n    quality_checks JSONB DEFAULT '{}',\n\
+      \    quality_score DECIMAL(5,2),\n\n    -- 状态流转\n    status VARCHAR(32) DEFAULT\
+      \ 'created',\n    state_history JSONB DEFAULT '[]',\n\n    -- CI/CD集成\n    ci_run_id\
+      \ VARCHAR(100),\n    ci_status VARCHAR(32),..."
+    features:
+    - '*目标**: 建立企业级后端API架构'
+    - '*Day 1-2: 数据库设计**'
+    - '- 核心表结构设计'
+    - '- 1. 执行记录表 (exec_execution)'
+    - '- 2. 质量检查清单表 (exec_review_checklist)'
+    - '- 3. Prompt模板表 (ai_prompt_template)'
+    - '- 4. 审计记录表 (sys_audit_log)'
+    - '- 5. 质量门禁配置表 (sys_quality_gate)'
+    - '- 执行记录表'
+    - '- 索引优化'
+    - '*Day 3-4: API架构设计**'
+    - '*目标**: 建立企业级后端API架构'
+    - '*Day 1-2: 数据库设计**'
+    - '- 核心表结构设计'
+    - '- 1. 执行记录表 (exec_execution)'
+    - '- 2. 质量检查清单表 (exec_review_checklist)'
+    - '- 3. Prompt模板表 (ai_prompt_template)'
+    - '- 4. 审计记录表 (sys_audit_log)'
+    - '- 5. 质量门禁配置表 (sys_quality_gate)'
+    - '- 执行记录表'
+    - '- 索引优化'
+    - '*Day 3-4: API架构设计**'
+  acceptance_criteria:
+    functional:
+    - '目标**: 建立企业级后端API架构'
+    - 'Day 1-2: 数据库设计**'
+    - 核心表结构设计
+    - 1. 执行记录表 (exec_execution)
+    - 2. 质量检查清单表 (exec_review_checklist)
+    - 3. Prompt模板表 (ai_prompt_template)
+    - 4. 审计记录表 (sys_audit_log)
+    - 5. 质量门禁配置表 (sys_quality_gate)
+    - 执行记录表
+    - 模型配置
+    - Prompt配置
+    - 输出产物
+    - 质量检查
+    - 状态流转
+    - CI/CD集成
+    - 索引优化
+    - 'Day 3-4: API架构设计**'
+    - '目标**: 建立企业级后端API架构'
+    - 'Day 1-2: 数据库设计**'
+    - 核心表结构设计
+    - 1. 执行记录表 (exec_execution)
+    - 2. 质量检查清单表 (exec_review_checklist)
+    - 3. Prompt模板表 (ai_prompt_template)
+    - 4. 审计记录表 (sys_audit_log)
+    - 5. 质量门禁配置表 (sys_quality_gate)
+    - 执行记录表
+    - 模型配置
+    - Prompt配置
+    - 输出产物
+    - 质量检查
+    - 状态流转
+    - CI/CD集成
+    - 索引优化
+    - 'Day 3-4: API架构设计**'
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - 架构设计**
+    - 架构设计**
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

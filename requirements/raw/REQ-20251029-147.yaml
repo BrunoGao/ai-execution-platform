@@ -1,0 +1,60 @@
+requirement:
+  id: REQ-20251029-147
+  title: 项目背景
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/01-platform-overview.md
+    source_section: 项目背景
+    created_at: '2025-10-29T20:44:04.592756'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '随着人工智能技术的快速发展，企业对于AI辅助开发和任务执行的需求日益增长。然而，当前AI在执行任务时存在以下问题：
+
+      1. **输出质量不可控**: 缺乏有效的质量约束机制
+
+      2. **执行过程不透明**: 无法追踪AI的完整执行过程
+
+      3. **人工审核缺失**: AI产出直接应用，缺乏专业审核
+
+      4. **知识难以沉淀**: 优秀的执行经验难以复用和传承
+
+      LJWX-Stock AI执行平台旨在解决这些问题，建立一套完整的AI任务执行和人工审核体系。'
+    raw_content: '随着人工智能技术的快速发展，企业对于AI辅助开发和任务执行的需求日益增长。然而，当前AI在执行任务时存在以下问题：
+
+
+      1. **输出质量不可控**: 缺乏有效的质量约束机制
+
+      2. **执行过程不透明**: 无法追踪AI的完整执行过程
+
+      3. **人工审核缺失**: AI产出直接应用，缺乏专业审核
+
+      4. **知识难以沉淀**: 优秀的执行经验难以复用和传承
+
+
+      LJWX-Stock AI执行平台旨在解决这些问题，建立一套完整的AI任务执行和人工审核体系。'
+    constraints:
+    - '控**: 缺乏有效的质量约束机制'
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

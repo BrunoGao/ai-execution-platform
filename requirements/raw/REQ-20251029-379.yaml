@@ -1,0 +1,50 @@
+requirement:
+  id: REQ-20251029-379
+  title: 重试执行
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/07-api-specification.md
+    source_section: 重试执行
+    created_at: '2025-10-29T20:44:04.609833'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.5
+  content:
+    description: '```http
+
+      POST /api/v1/executions/{execution_id}/retry
+
+      Content-Type: application/json
+
+      ```'
+    raw_content: '```http
+
+      POST /api/v1/executions/{execution_id}/retry
+
+      Content-Type: application/json
+
+      ```'
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - /v1/executions/{execution_id}/retry
+    - /v1/executions/{execution_id}/retry
+  quality_attributes:
+    testability: low
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

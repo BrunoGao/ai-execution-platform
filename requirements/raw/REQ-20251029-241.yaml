@@ -1,0 +1,78 @@
+requirement:
+  id: REQ-20251029-241
+  title: 敏感数据加密
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 敏感数据加密
+    created_at: '2025-10-29T20:44:04.604015'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```python
+
+      from cryptography.fernet import Fernet
+
+      import base64
+
+      import os
+
+      class EncryptionService:
+
+      def __init__(self):
+
+      self.key = os.getenv(''ENCRYPTION_KEY'')
+
+      if not self.key:
+
+      self.key = Fernet.generate_key()
+
+      self.cipher = Fernet(self.key)
+
+      def encrypt(self, data: str) -> str:
+
+      encrypted_data = self.cipher.encrypt(data.encode())
+
+      return base64.b64encode(encrypted_data).decode()
+
+      def decrypt(self, encrypted_data: str) -> str:
+
+      encrypted_bytes = base64.b64decode(encrypted_data.encode())
+
+      decrypted_data = self.cipher.decrypt(encrypted_bytes)
+
+      return decrypted_data.decode()
+
+      ```'
+    raw_content: "```python\nfrom cryptography.fernet import Fernet\nimport base64\n\
+      import os\n\nclass EncryptionService:\n    def __init__(self):\n        self.key\
+      \ = os.getenv('ENCRYPTION_KEY')\n        if not self.key:\n            self.key\
+      \ = Fernet.generate_key()\n        self.cipher = Fernet(self.key)\n\n    def\
+      \ encrypt(self, data: str) -> str:\n        encrypted_data = self.cipher.encrypt(data.encode())\n\
+      \        return base64.b64encode(encrypted_data).decode()\n\n    def decrypt(self,\
+      \ encrypted_data: str) -> str:\n        encrypted_bytes = base64.b64decode(encrypted_data.encode())\n\
+      \        decrypted_data = self.cipher.decrypt(encrypted_bytes)\n        return\
+      \ decrypted_data.decode()\n```"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

@@ -1,0 +1,81 @@
+requirement:
+  id: REQ-20251029-282
+  title: 需求卡片设计
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: 需求卡片设计
+    created_at: '2025-10-29T20:44:04.612722'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```typescript
+
+      interface Requirement {
+
+      id: string;
+
+      title: string;
+
+      priority: ''P0'' | ''P1'' | ''P2'' | ''P3'';
+
+      status: ''New'' | ''Refining'' | ''Approved'' | ''In Progress'' | ''Completed''
+      | ''Deprecated'';
+
+      ownerId: string;
+
+      version: string;
+
+      tags: string[];
+
+      contentMd: string;
+
+      acceptanceCriteria: string;
+
+      businessValue: string;
+
+      estimatedEffort: number;
+
+      actualEffort: number;
+
+      linkedTasks: string[];
+
+      linkedExecutions: string[];
+
+      createdAt: string;
+
+      updatedAt: string;
+
+      }
+
+      ```'
+    raw_content: "```typescript\ninterface Requirement {\n  id: string;\n  title:\
+      \ string;\n  priority: 'P0' | 'P1' | 'P2' | 'P3';\n  status: 'New' | 'Refining'\
+      \ | 'Approved' | 'In Progress' | 'Completed' | 'Deprecated';\n  ownerId: string;\n\
+      \  version: string;\n  tags: string[];\n  contentMd: string;\n  acceptanceCriteria:\
+      \ string;\n  businessValue: string;\n  estimatedEffort: number;\n  actualEffort:\
+      \ number;\n  linkedTasks: string[];\n  linkedExecutions: string[];\n  createdAt:\
+      \ string;\n  updatedAt: string;\n}\n```"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

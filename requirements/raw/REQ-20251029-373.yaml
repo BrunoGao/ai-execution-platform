@@ -1,0 +1,275 @@
+requirement:
+  id: REQ-20251029-373
+  title: 获取执行列表
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/07-api-specification.md
+    source_section: 获取执行列表
+    created_at: '2025-10-29T20:44:04.609260'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '```http
+
+      GET /api/v1/executions
+
+      ```
+
+      **查询参数:**
+
+      ```
+
+      status?: string        # 状态筛选 (Created|Running|NeedsReview|Revisions|Approved|Rejected|Merged|Failed)
+
+      task_id?: string       # 关联任务筛选
+
+      req_id?: string        # 关联需求筛选
+
+      model?: string         # 模型筛选
+
+      score_min?: number     # 最小质量分数
+
+      score_max?: number     # 最大质量分数
+
+      created_after?: string  # 创建时间筛选（之后）
+
+      created_before?: string # 创建时间筛选（之前）
+
+      ```
+
+      **响应示例:**
+
+      ```json
+
+      {
+
+      "success": true,
+
+      "code": 200,
+
+      "message": "获取执行列表成功",
+
+      "data": [
+
+      {
+
+      "id": "exec-001",
+
+      "task_id": "task-001",
+
+      "req_id": "req-001",
+
+      "model": {
+
+      "name": "claude-3-sonnet",
+
+      "temperature": 0.7,
+
+      "max_tokens": 4000
+
+      },
+
+      "prompt": {
+
+      "template_id": "template-001",
+
+      "variables": {
+
+      "task_description": "实现用户权限管理功能"
+
+      },
+
+      "version": "v1.0"
+
+      },
+
+      "artifacts": [
+
+      {
+
+      "path": "src/models/user.py",
+
+      "kind": "code",
+
+      "content": "用户模型代码...",
+
+      "language": "python",
+
+      "size": 2048
+
+      },
+
+      {
+
+      "path": "tests/test_user.py",
+
+      "kind": "test",
+
+      "content": "用户模型测试...",
+
+      "language": "python",
+
+      "size": 1024
+
+      }
+
+      ],
+
+      "checks": {
+
+      "schema_ok": true,
+
+      "unit_tests": {
+
+      "passed": 15,
+
+      "failed": 0,
+
+      "coverage": 0.92
+
+      },
+
+      "eslint": {
+
+      "errors": 0,
+
+      "warnings": 2
+
+      },
+
+      "security": {
+
+      "high": 0,
+
+      "medium": 1,
+
+      "low": 3
+
+      }
+
+      },
+
+      "status": "NeedsReview",
+
+      "state_history": [
+
+      {
+
+      "status": "Created",
+
+      "timestamp": "2025-10-28T14:00:00Z",
+
+      "user_id": "user-001"
+
+      },
+
+      {
+
+      "status": "Running",
+
+      "timestamp": "2025-10-28T14:01:00Z",
+
+      "user_id": "system"
+
+      },
+
+      {
+
+      "status": "NeedsReview",
+
+      "timestamp": "2025-10-28T14:05:00Z",
+
+      "user_id": "system"
+
+      }
+
+      ],
+
+      "reviews": [],
+
+      "ci": {
+
+      "run_id": "ci-001",
+
+      "status": "success",
+
+      "url": "http://ci.example.com/runs/001"
+
+      },
+
+      "created_by": "user-001",
+
+      "created_at": "2025-10-28T14:00:00Z",
+
+      "updated_at": "2025-10-28T14:05:00Z",
+
+      "duration": 300,
+
+      "retry_count": 0
+
+      }
+
+      ],
+
+      "meta": {
+
+      "timestamp": "2025-10-28T14:30:00Z",
+
+      "request_id": "req_123456789",
+
+      "version": "v1.0"
+
+      }
+
+      }
+
+      ```'
+    raw_content: "```http\nGET /api/v1/executions\n```\n\n**查询参数:**\n```\nstatus?:\
+      \ string        # 状态筛选 (Created|Running|NeedsReview|Revisions|Approved|Rejected|Merged|Failed)\n\
+      task_id?: string       # 关联任务筛选\nreq_id?: string        # 关联需求筛选\nmodel?: string\
+      \         # 模型筛选\nscore_min?: number     # 最小质量分数\nscore_max?: number     #\
+      \ 最大质量分数\ncreated_after?: string  # 创建时间筛选（之后）\ncreated_before?: string # 创建时间筛选（之前）\n\
+      ```\n\n**响应示例:**\n```json\n{\n  \"success\": true,\n  \"code\": 200,\n  \"message\"\
+      : \"获取执行列表成功\",\n  \"data\": [\n    {\n      \"id\": \"exec-001\",\n      \"\
+      task_id\": \"task-001\",\n      \"req_id\": \"req-001\",\n      \"model\": {\n\
+      \        \"name\": \"claude-3-sonnet\",\n        \"temperature\": 0.7,\n   \
+      \     \"max_tokens\": 4000\n      },\n      \"prompt\": {\n        \"template_id\"\
+      : \"template-001\",\n        \"variables\": {\n          \"task_description\"\
+      : \"实现用户权限管理功能\"\n        },\n        \"version\": \"v1.0\"\n      },\n    \
+      \  \"artifacts\": [\n        {\n          \"path\": \"src/models/user.py\",\n\
+      \          \"kind\": \"code\",\n          \"content\": \"用户模型代码...\",\n    \
+      \      \"languag..."
+    features:
+    - '*查询参数:**'
+    - '*响应示例:**'
+    - '*查询参数:**'
+    - '*响应示例:**'
+  acceptance_criteria:
+    functional:
+    - 查询参数:**
+    - 响应示例:**
+    - 查询参数:**
+    - 响应示例:**
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - /v1/executions
+    - /v1/executions
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

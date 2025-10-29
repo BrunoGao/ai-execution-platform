@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-255
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.960616'
+    source_document: docs/requirements/07-api-specification.md
+    source_section: 获取执行列表
+    version: v1.0
+  priority: P2
+  title: 获取执行列表
+  type: functional

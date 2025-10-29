@@ -1,0 +1,163 @@
+requirement:
+  id: REQ-20251029-370
+  title: 获取任务列表
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/07-api-specification.md
+    source_section: 获取任务列表
+    created_at: '2025-10-29T20:44:04.608718'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.85
+  content:
+    description: '```http
+
+      GET /api/v1/tasks
+
+      ```
+
+      **查询参数:**
+
+      ```
+
+      status?: string        # 状态筛选 (Todo|Doing|Review|Blocked|Done)
+
+      assignee_id?: string   # 负责人筛选
+
+      type?: string          # 任务类型 (FE|BE|AI|Data|Ops)
+
+      priority?: string     # 优先级筛选 (P0|P1|P2|P3)
+
+      requirement_id?: string # 关联需求筛选
+
+      search?: string        # 搜索关键词
+
+      ```
+
+      **响应示例:**
+
+      ```json
+
+      {
+
+      "success": true,
+
+      "code": 200,
+
+      "message": "获取任务列表成功",
+
+      "data": [
+
+      {
+
+      "id": "task-001",
+
+      "req_id": "req-001",
+
+      "title": "权限数据库设计",
+
+      "description": "设计用户权限相关的数据库表结构",
+
+      "type": "BE",
+
+      "status": "Doing",
+
+      "assignee_id": "user-001",
+
+      "priority": "P1",
+
+      "quality_gate": {
+
+      "lint": true,
+
+      "typecheck": true,
+
+      "tests": {
+
+      "passed": 10,
+
+      "failed": 0,
+
+      "coverage": 0.85
+
+      },
+
+      "sec_high": 0
+
+      },
+
+      "claude_plan_id": "plan-001",
+
+      "pr_id": "pr-001",
+
+      "executions": ["exec-001"],
+
+      "created_at": "2025-10-28T00:00:00Z",
+
+      "updated_at": "2025-10-28T12:00:00Z"
+
+      }
+
+      ],
+
+      "meta": {
+
+      "timestamp": "2025-10-28T14:30:00Z",
+
+      "request_id": "req_123456789",
+
+      "version": "v1.0"
+
+      }
+
+      }
+
+      ```'
+    raw_content: "```http\nGET /api/v1/tasks\n```\n\n**查询参数:**\n```\nstatus?: string\
+      \        # 状态筛选 (Todo|Doing|Review|Blocked|Done)\nassignee_id?: string   # 负责人筛选\n\
+      type?: string          # 任务类型 (FE|BE|AI|Data|Ops)\npriority?: string     # 优先级筛选\
+      \ (P0|P1|P2|P3)\nrequirement_id?: string # 关联需求筛选\nsearch?: string        #\
+      \ 搜索关键词\n```\n\n**响应示例:**\n```json\n{\n  \"success\": true,\n  \"code\": 200,\n\
+      \  \"message\": \"获取任务列表成功\",\n  \"data\": [\n    {\n      \"id\": \"task-001\"\
+      ,\n      \"req_id\": \"req-001\",\n      \"title\": \"权限数据库设计\",\n      \"description\"\
+      : \"设计用户权限相关的数据库表结构\",\n      \"type\": \"BE\",\n      \"status\": \"Doing\"\
+      ,\n      \"assignee_id\": \"user-001\",\n      \"priority\": \"P1\",\n     \
+      \ \"quality_gate\": {\n        \"lint\": true,\n        \"typecheck\": true,\n\
+      \        \"tests\": {\n          \"passed\": 10,\n          \"failed\": 0,\n\
+      \          \"coverage\": 0.85\n        },\n        \"sec_high\": 0\n      },\n\
+      \      \"claude_plan_id\": \"plan-001\",\n      \"pr_id\": \"pr-001\",\n   \
+      \   \"executions\": [\"exec-001\"],\n      \"created_at\": \"2025-10-28T00:00:00Z\"\
+      ,\n      \"updated_at\": \"2025-10-28T12:..."
+    features:
+    - '*查询参数:**'
+    - '*响应示例:**'
+    - '*查询参数:**'
+    - '*响应示例:**'
+  acceptance_criteria:
+    functional:
+    - 查询参数:**
+    - 响应示例:**
+    - 查询参数:**
+    - 响应示例:**
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - /v1/tasks
+    - /v1/tasks
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

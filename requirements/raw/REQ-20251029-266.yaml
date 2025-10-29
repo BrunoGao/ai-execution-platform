@@ -1,0 +1,44 @@
+requirement:
+  id: REQ-20251029-266
+  title: 创建非root用户
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 创建非root用户
+    created_at: '2025-10-29T20:44:04.605468'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.5
+  content:
+    description: 'RUN useradd --create-home --shell /bin/bash app
+
+      RUN chown -R app:app /app
+
+      USER app'
+    raw_content: 'RUN useradd --create-home --shell /bin/bash app
+
+      RUN chown -R app:app /app
+
+      USER app'
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: low
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

@@ -1,0 +1,18 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: ''
+    features: []
+    raw_content: ''
+  id: REQ-20251029-211
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.942737'
+    source_document: docs/requirements/06-implementation-roadmap.md
+    source_section: 'Phase 2: 核心功能实现 (Week 3-4)'
+    version: v1.0
+  priority: P2
+  title: 'Phase 2: 核心功能实现 (Week 3-4)'
+  type: functional

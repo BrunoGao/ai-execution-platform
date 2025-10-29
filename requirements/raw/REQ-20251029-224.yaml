@@ -1,0 +1,208 @@
+requirement:
+  id: REQ-20251029-224
+  title: 业务模型
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 业务模型
+    created_at: '2025-10-29T20:44:04.602109'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```sql
+
+      -- 需求表
+
+      CREATE TABLE req_requirement (
+
+      id BIGSERIAL PRIMARY KEY,
+
+      title VARCHAR(200) NOT NULL,
+
+      description TEXT NOT NULL,
+
+      priority SMALLINT DEFAULT 3 CHECK (priority BETWEEN 1 AND 5),
+
+      status VARCHAR(32) DEFAULT ''draft''
+
+      CHECK (status IN (''draft'', ''in_review'', ''approved'', ''rejected'', ''closed'')),
+
+      tags JSONB DEFAULT ''[]'',
+
+      business_value TEXT,
+
+      acceptance_criteria TEXT,
+
+      estimated_effort INTEGER,
+
+      actual_effort INTEGER,
+
+      assignee_id BIGINT REFERENCES sys_user(id),
+
+      reviewer_id BIGINT REFERENCES sys_user(id),
+
+      create_user VARCHAR(40) NOT NULL,
+
+      create_user_id BIGINT NOT NULL,
+
+      create_time TIMESTAMP DEFAULT NOW(),
+
+      update_user VARCHAR(40),
+
+      update_user_id BIGINT,
+
+      update_time TIMESTAMP,
+
+      is_deleted TINYINT DEFAULT 0
+
+      );
+
+      -- 方案表
+
+      CREATE TABLE des_spec (
+
+      id BIGSERIAL PRIMARY KEY,
+
+      requirement_id BIGINT NOT NULL REFERENCES req_requirement(id),
+
+      spec_type VARCHAR(32) NOT NULL
+
+      CHECK (spec_type IN (''arch'', ''detailed'', ''api'', ''ui'', ''ops'')),
+
+      title VARCHAR(200) NOT NULL,
+
+      content_md TEXT NOT NULL,
+
+      version VARCHAR(32) DEFAULT ''v1.0'',
+
+      status VARCHAR(32) DEFAULT ''draft''
+
+      CHECK (status IN (''draft'', ''in_review'', ''approved'', ''rejected'')),
+
+      attachments JSONB DEFAULT ''[]'',
+
+      tech_stack JSONB DEFAULT ''[]'',
+
+      risks JSONB DEFAULT ''[]'',
+
+      create_user VARCHAR(40) NOT NULL,
+
+      create_user_id BIGINT NOT NULL,
+
+      create_time TIMESTAMP DEFAULT NOW(),
+
+      update_user VARCHAR(40),
+
+      update_user_id BIGINT,
+
+      update_time TIMESTAMP,
+
+      is_deleted TINYINT DEFAULT 0,
+
+      CONSTRAINT des_spec_requirement_version UNIQUE (requirement_id, version)
+
+      );
+
+      -- 任务表
+
+      CREATE TABLE dev_work_item (
+
+      id BIGSERIAL PRIMARY KEY,
+
+      spec_id BIGINT NOT NULL REFERENCES des_spec(id),
+
+      parent_task_id BIGINT REFERENCES dev_work_item(id),
+
+      type VARCHAR(32) NOT NULL
+
+      CHECK (type IN (''feature'', ''bugfix'', ''refactor'', ''test'', ''doc'', ''ops'')),
+
+      title VARCHAR(200) NOT NULL,
+
+      description TEXT,
+
+      acceptance_criteria TEXT NOT NULL,
+
+      effort_estimate INTEGER,
+
+      effort_actual INTEGER,
+
+      owner_id BIGINT REFERENCES sys_user(id),
+
+      status VARCHAR(32) DEFAULT ''pending''
+
+      CHECK (status IN (''pending'', ''in_progress'', ''in_review'', ''blocked'',
+      ''done'', ''cancelled'')),
+
+      priority SMALLINT DEFAULT 3 CHECK (priority BETWEEN 1 AND 5),
+
+      labels JSONB DEFAULT ''[]'',
+
+      dependencies JSONB DEFAULT ''[]'',
+
+      related_repos JSONB DEFAULT ''[]'',
+
+      due_date DATE,
+
+      started_at TIMESTAMP,
+
+      completed_at TIMESTAMP,
+
+      prompt_contract_id BIGINT,
+
+      create_user VARCHAR(40) NOT NULL,
+
+      create_user_id BIGINT NOT NULL,
+
+      create_time TIMESTAMP DEFAULT NOW(),
+
+      update_user VARCHAR(40),
+
+      update_user_id BIGINT,
+
+      update_time TIMESTAMP,
+
+      is_deleted TINYINT DEFAULT 0
+
+      );
+
+      ```'
+    raw_content: "```sql\n-- 需求表\nCREATE TABLE req_requirement (\n    id BIGSERIAL\
+      \ PRIMARY KEY,\n    title VARCHAR(200) NOT NULL,\n    description TEXT NOT NULL,\n\
+      \    priority SMALLINT DEFAULT 3 CHECK (priority BETWEEN 1 AND 5),\n    status\
+      \ VARCHAR(32) DEFAULT 'draft'\n        CHECK (status IN ('draft', 'in_review',\
+      \ 'approved', 'rejected', 'closed')),\n    tags JSONB DEFAULT '[]',\n    business_value\
+      \ TEXT,\n    acceptance_criteria TEXT,\n    estimated_effort INTEGER,\n    actual_effort\
+      \ INTEGER,\n    assignee_id BIGINT REFERENCES sys_user(id),\n    reviewer_id\
+      \ BIGINT REFERENCES sys_user(id),\n    create_user VARCHAR(40) NOT NULL,\n \
+      \   create_user_id BIGINT NOT NULL,\n    create_time TIMESTAMP DEFAULT NOW(),\n\
+      \    update_user VARCHAR(40),\n    update_user_id BIGINT,\n    update_time TIMESTAMP,\n\
+      \    is_deleted TINYINT DEFAULT 0\n);\n\n-- 方案表\nCREATE TABLE des_spec (\n \
+      \   id BIGSERIAL PRIMARY KEY,\n    requirement_id BIGINT NOT NULL REFERENCES\
+      \ req_requirement(id),\n    spec_type VARCHAR(32) NOT NULL\n        CHECK (spec_type\
+      \ IN ('arch', ..."
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - ''', ''ui'', ''ops'')),'
+    - ''', ''ui'', ''ops'')),'
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

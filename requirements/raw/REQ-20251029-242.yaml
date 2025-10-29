@@ -1,0 +1,42 @@
+requirement:
+  id: REQ-20251029-242
+  title: 使用SQLAlchemy ORM避免SQL注入
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: 使用SQLAlchemy ORM避免SQL注入
+    created_at: '2025-10-29T20:44:04.604048'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: 'from sqlalchemy.orm import Session
+
+      def get_user_by_username(db: Session, username: str):
+
+      return db.query(User).filter(User.username == username).first()'
+    raw_content: "from sqlalchemy.orm import Session\n\ndef get_user_by_username(db:\
+      \ Session, username: str):\n    return db.query(User).filter(User.username ==\
+      \ username).first()"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

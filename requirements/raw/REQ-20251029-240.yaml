@@ -1,0 +1,88 @@
+requirement:
+  id: REQ-20251029-240
+  title: RBAC权限控制
+  type: general
+  priority: P2
+  complexity: moderate
+  metadata:
+    source_document: docs/requirements/04-technical-specifications.md
+    source_section: RBAC权限控制
+    created_at: '2025-10-29T20:44:04.603923'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```python
+
+      from functools import wraps
+
+      from fastapi import HTTPException, Depends
+
+      def require_permission(permission: str):
+
+      def decorator(func):
+
+      @wraps(func)
+
+      async def wrapper(*args, **kwargs):
+
+      current_user = kwargs.get(''current_user'')
+
+      if not current_user:
+
+      raise HTTPException(status_code=401, detail="Not authenticated")
+
+      if not has_permission(current_user, permission):
+
+      raise HTTPException(status_code=403, detail="Permission denied")
+
+      return await func(*args, **kwargs)
+
+      return wrapper
+
+      return decorator
+
+      def has_permission(user: User, permission: str) -> bool:
+
+      user_permissions = []
+
+      for role in user.roles:
+
+      user_permissions.extend(role.permissions)
+
+      return permission in user_permissions
+
+      ```'
+    raw_content: "```python\nfrom functools import wraps\nfrom fastapi import HTTPException,\
+      \ Depends\n\ndef require_permission(permission: str):\n    def decorator(func):\n\
+      \        @wraps(func)\n        async def wrapper(*args, **kwargs):\n       \
+      \     current_user = kwargs.get('current_user')\n            if not current_user:\n\
+      \                raise HTTPException(status_code=401, detail=\"Not authenticated\"\
+      )\n\n            if not has_permission(current_user, permission):\n        \
+      \        raise HTTPException(status_code=403, detail=\"Permission denied\")\n\
+      \n            return await func(*args, **kwargs)\n        return wrapper\n \
+      \   return decorator\n\ndef has_permission(user: User, permission: str) -> bool:\n\
+      \    user_permissions = []\n    for role in user.roles:\n        user_permissions.extend(role.permissions)\n\
+      \    return permission in user_permissions\n```"
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies:
+    - import HTTPException, Depends
+    - import HTTPException, Depends
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

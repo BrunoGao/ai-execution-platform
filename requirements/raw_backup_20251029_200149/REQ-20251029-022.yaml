@@ -1,0 +1,30 @@
+requirement:
+  acceptance_criteria:
+    functional: []
+  complexity: moderate
+  content:
+    description: '- [ ] 大规模部署
+
+      - [ ] 企业级安全
+
+      - [ ] 高级分析功能
+
+      - [ ] 生态合作伙伴'
+    features: []
+    raw_content: '- [ ] 大规模部署
+
+      - [ ] 企业级安全
+
+      - [ ] 高级分析功能
+
+      - [ ] 生态合作伙伴'
+  id: REQ-20251029-022
+  metadata:
+    converter: requirements_transformation_prototype
+    created_at: '2025-10-29T19:40:18.845513'
+    source_document: docs/requirements/01-platform-overview.md
+    source_section: 'Phase 3: 企业版 (12个月)'
+    version: v1.0
+  priority: P2
+  title: 'Phase 3: 企业版 (12个月)'
+  type: functional

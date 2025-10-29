@@ -1,0 +1,65 @@
+requirement:
+  id: REQ-20251029-350
+  title: 质量验收
+  type: general
+  priority: P2
+  complexity: simple
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: 质量验收
+    created_at: '2025-10-29T20:44:04.617412'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.75
+  content:
+    description: '- 代码覆盖率 > 80%
+
+      - TypeScript严格模式，无any类型
+
+      - ESLint规则100%通过
+
+      - 安全扫描无高危漏洞'
+    raw_content: '- 代码覆盖率 > 80%
+
+      - TypeScript严格模式，无any类型
+
+      - ESLint规则100%通过
+
+      - 安全扫描无高危漏洞'
+    features:
+    - 代码覆盖率 > 80%
+    - TypeScript严格模式，无any类型
+    - ESLint规则100%通过
+    - 安全扫描无高危漏洞
+    - 代码覆盖率 > 80%
+    - TypeScript严格模式，无any类型
+    - ESLint规则100%通过
+    - 安全扫描无高危漏洞
+  acceptance_criteria:
+    functional:
+    - 代码覆盖率 > 80%
+    - TypeScript严格模式，无any类型
+    - ESLint规则100%通过
+    - 安全扫描无高危漏洞
+    - 代码覆盖率 > 80%
+    - TypeScript严格模式，无any类型
+    - ESLint规则100%通过
+    - 安全扫描无高危漏洞
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: high
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估

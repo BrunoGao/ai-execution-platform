@@ -1,0 +1,257 @@
+requirement:
+  id: REQ-20251029-289
+  title: 评审面板设计
+  type: general
+  priority: P2
+  complexity: complex
+  metadata:
+    source_document: docs/requirements/05-frontend-ui-design-optimization.md
+    source_section: 评审面板设计
+    created_at: '2025-10-29T20:44:04.614295'
+    version: v1.0
+    converter: advanced_requirements_transformation_tool
+    extraction_method: basic_section
+  source:
+    type: document_extraction
+    original_format: markdown
+    extraction_confidence: 0.6
+  content:
+    description: '```vue
+
+      <template>
+
+      <div class="review-panel">
+
+      <!-- 左侧评审队列 -->
+
+      <div class="review-queue">
+
+      <h3>待评审队列</h3>
+
+      <el-table :data="pendingReviews" @row-click="selectReview">
+
+      <el-table-column prop="id" label="执行ID" width="120" />
+
+      <el-table-column prop="taskTitle" label="任务标题" />
+
+      <el-table-column prop="priority" label="优先级" width="80">
+
+      <template #default="{ row }">
+
+      <el-tag :type="getPriorityType(row.priority)">{{ row.priority }}</el-tag>
+
+      </template>
+
+      </el-table-column>
+
+      <el-table-column prop="waitingTime" label="等待时长" width="100">
+
+      <template #default="{ row }">
+
+      <span :class="{ ''overdue'': row.waitingTime > 3600 }">
+
+      {{ formatDuration(row.waitingTime) }}
+
+      </span>
+
+      </template>
+
+      </el-table-column>
+
+      <el-table-column prop="assignee" label="执行人" width="100" />
+
+      </el-table>
+
+      </div>
+
+      <!-- 中间评审区 -->
+
+      <div class="review-area">
+
+      <div class="execution-summary">
+
+      <h3>执行概要</h3>
+
+      <ExecutionSummary :execution="selectedExecution" />
+
+      </div>
+
+      <!-- 质检清单 -->
+
+      <div class="checklist-section">
+
+      <h3>质量检查清单</h3>
+
+      <ChecklistForm
+
+      :items="reviewChecklist"
+
+      :readonly="false"
+
+      @change="handleChecklistChange"
+
+      />
+
+      </div>
+
+      <!-- 评分表 -->
+
+      <div class="scoring-section">
+
+      <h3>质量评分</h3>
+
+      <el-form :model="reviewScores" label-width="120px">
+
+      <el-form-item label="结构合规性">
+
+      <el-rate v-model="reviewScores.structure" />
+
+      </el-form-item>
+
+      <el-form-item label="代码质量">
+
+      <el-rate v-model="reviewScores.quality" />
+
+      </el-form-item>
+
+      <el-form-item label="安全性">
+
+      <el-rate v-model="reviewScores.security" />
+
+      </el-form-item>
+
+      <el-form-item label="可维护性">
+
+      <el-rate v-model="reviewScores.maintainability" />
+
+      </el-form-item>
+
+      </el-form>
+
+      </div>
+
+      <!-- 评审意见 -->
+
+      <div class="review-comments">
+
+      <h3>评审意见</h3>
+
+      <el-input
+
+      v-model="reviewComments"
+
+      type="textarea"
+
+      :rows="4"
+
+      placeholder="请详细说明评审意见，包括改进建议..."
+
+      />
+
+      </div>
+
+      <!-- 操作按钮 -->
+
+      <div class="review-actions">
+
+      <el-button type="success" @click="approveReview" :disabled="!canApprove">
+
+      通过审核
+
+      </el-button>
+
+      <el-button type="warning" @click="requestRevision" :disabled="!canRequestRevision">
+
+      需要修订
+
+      </el-button>
+
+      <el-button type="danger" @click="rejectReview" :disabled="!canReject">
+
+      拒绝
+
+      </el-button>
+
+      </div>
+
+      </div>
+
+      <!-- 右侧门禁状态 -->
+
+      <div class="quality-gates">
+
+      <h3>质量门禁</h3>
+
+      <QualityGateLights :gates="qualityGates" />
+
+      <!-- CI状态 -->
+
+      <div class="ci-status">
+
+      <h4>CI/CD状态</h4>
+
+      <CIStatusPanel :ci="ciStatus" />
+
+      </div>
+
+      <!-- 相关链接 -->
+
+      <div class="related-links">
+
+      <h4>相关链接</h4>
+
+      <el-link :href="selectedExecution.prUrl" target="_blank" type="primary">
+
+      <el-icon><Link /></el-icon>
+
+      Pull Request
+
+      </el-link>
+
+      <el-link :href="selectedExecution.ciUrl" target="_blank" type="primary">
+
+      <el-icon><Monitor /></el-icon>
+
+      CI Pipeline
+
+      </el-link>
+
+      </div>
+
+      </div>
+
+      </div>
+
+      </template>
+
+      ```'
+    raw_content: "```vue\n<template>\n  <div class=\"review-panel\">\n    <!-- 左侧评审队列\
+      \ -->\n    <div class=\"review-queue\">\n      <h3>待评审队列</h3>\n      <el-table\
+      \ :data=\"pendingReviews\" @row-click=\"selectReview\">\n        <el-table-column\
+      \ prop=\"id\" label=\"执行ID\" width=\"120\" />\n        <el-table-column prop=\"\
+      taskTitle\" label=\"任务标题\" />\n        <el-table-column prop=\"priority\" label=\"\
+      优先级\" width=\"80\">\n          <template #default=\"{ row }\">\n           \
+      \ <el-tag :type=\"getPriorityType(row.priority)\">{{ row.priority }}</el-tag>\n\
+      \          </template>\n        </el-table-column>\n        <el-table-column\
+      \ prop=\"waitingTime\" label=\"等待时长\" width=\"100\">\n          <template #default=\"\
+      { row }\">\n            <span :class=\"{ 'overdue': row.waitingTime > 3600 }\"\
+      >\n              {{ formatDuration(row.waitingTime) }}\n            </span>\n\
+      \          </template>\n        </el-table-column>\n        <el-table-column\
+      \ prop=\"assignee\" label=\"执行人\" width=\"100\" />\n      </el-table>\n    </div>\n\
+      \n    <!-- 中间评审区 -->\n    <div class=\"review-area\">\n      <div..."
+  acceptance_criteria:
+    functional: []
+  dependencies:
+    upstream_requirements: []
+    downstream_requirements: []
+    external_dependencies: []
+  quality_attributes:
+    testability: medium
+    maintainability: low
+    clarity: medium
+  success_metrics:
+    business_metrics: []
+    technical_metrics: []
+    quality_metrics:
+    - 基本功能验证
+    - 用户体验评估
