@@ -1,0 +1,285 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Claude Execution Contract Schema",
+  "description": "LJWX-Stock AI执行平台 - Claude执行契约标准",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "execution_id",
+    "phase",
+    "mode",
+    "requirement_id",
+    "process_standard",
+    "quality_gates",
+    "deliverables",
+    "constraints",
+    "verification"
+  ],
+  "properties": {
+    "execution_id": {
+      "type": "string",
+      "pattern": "^EXE-[0-9]{4}-[0-9]{4}$",
+      "description": "唯一执行标识符，格式：EXE-YYYY-NNNN"
+    },
+    "phase": {
+      "type": "string",
+      "enum": ["requirement", "design", "development", "testing", "review"],
+      "description": "执行阶段"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["design", "development", "review", "optimization"],
+      "description": "Claude执行模式"
+    },
+    "requirement_id": {
+      "type": "string",
+      "pattern": "^REQ-[0-9]{4}-[0-9]{4}$",
+      "description": "关联的需求ID"
+    },
+    "work_item_id": {
+      "type": "string",
+      "pattern": "^WI-[0-9]{4}-[0-9]{4}$",
+      "description": "关联的工作项ID"
+    },
+    "process_standard": {
+      "type": "string",
+      "description": "流程标准文档路径"
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "project_name": {
+          "type": "string",
+          "description": "项目名称"
+        },
+        "tech_stack": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "技术栈"
+        },
+        "standards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "开发标准"
+        },
+        "related_docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "相关文档路径"
+        }
+      },
+      "required": ["project_name"]
+    },
+    "quality_gates": {
+      "type": "object",
+      "properties": {
+        "required_gates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["lint", "typecheck", "unit_test", "integration_test", "security_scan", "performance_test", "schema_validation"]
+          },
+          "description": "必须通过的质量门禁"
+        },
+        "thresholds": {
+          "type": "object",
+          "properties": {
+            "test_coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "测试覆盖率阈值(%)"
+            },
+            "quality_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "质量分数阈值"
+            }
+          }
+        }
+      },
+      "required": ["required_gates"]
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "type", "description"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "文件路径"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["code", "test", "doc", "config", "script"],
+            "description": "交付物类型"
+          },
+          "description": {
+            "type": "string",
+            "description": "交付物描述"
+          },
+          "schema": {
+            "type": "object",
+            "description": "输出格式约束(JSON Schema)"
+          },
+          "template": {
+            "type": "string",
+            "description": "使用的模板路径"
+          }
+        }
+      },
+      "minItems": 1,
+      "description": "必须生成的交付物列表"
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "forbidden_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "禁止的操作"
+        },
+        "forbidden_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "禁止的模式(正则表达式)"
+        },
+        "required_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "必须包含的模式"
+        },
+        "scope_limitations": {
+          "type": "object",
+          "properties": {
+            "allowed_directories": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "允许操作的目录"
+            },
+            "forbidden_directories": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "禁止操作的目录"
+            },
+            "max_file_size": {
+              "type": "integer",
+              "description": "文件大小限制(字节)"
+            }
+          }
+        }
+      },
+      "required": ["forbidden_actions"]
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "self_check_required": {
+          "type": "boolean",
+          "description": "是否需要自检"
+        },
+        "peer_review_required": {
+          "type": "boolean",
+          "description": "是否需要同行评审"
+        },
+        "reviewers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "指定评审人员"
+        },
+        "auto_validation_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule_name": {
+                "type": "string"
+              },
+              "rule_type": {
+                "type": "string",
+                "enum": ["file_exists", "content_match", "schema_validation", "security_check"]
+              },
+              "parameters": {
+                "type": "object"
+              }
+            }
+          },
+          "description": "自动验证规则"
+        }
+      },
+      "required": ["self_check_required"]
+    },
+    "execution_config": {
+      "type": "object",
+      "properties": {
+        "timeout": {
+          "type": "integer",
+          "description": "执行超时时间(秒)"
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "最大重试次数"
+        },
+        "model": {
+          "type": "string",
+          "enum": ["claude-3-sonnet", "claude-3-opus", "claude-3-haiku"],
+          "description": "使用的Claude模型"
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "生成温度参数"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "created_by": {
+          "type": "string",
+          "description": "创建者"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "创建时间"
+        },
+        "version": {
+          "type": "string",
+          "description": "契约版本"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "标签"
+        }
+      },
+      "required": ["created_by", "created_at"]
+    }
+  }
+}
