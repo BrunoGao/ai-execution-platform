@@ -1,0 +1,574 @@
+{
+  "contract_id": "CTR-REQ-EPIC-AI-002",
+  "requirement_id": "REQ-EPIC-AI-002",
+  "title": "AI任务执行调度器执行契约",
+  "version": "1.0",
+  "created_at": "2025-10-29T22:45:00Z",
+  "status": "ready_for_execution",
+
+  "executive_summary": {
+    "objective": "构建智能AI任务调度系统，实现Claude任务队列管理、调度策略、并发控制",
+    "scope": "调度核心、API网关、监控服务、实时推送",
+    "estimated_duration": "5-7周",
+    "team_size": "4-5人",
+    "budget_points": 8
+  },
+
+  "task_breakdown": [
+    {
+      "task_id": "T-SCH-REQ-EPIC-AI-002",
+      "title": "任务调度核心引擎",
+      "type": "backend",
+      "priority": "P0",
+      "estimated_hours": 180,
+      "assignee_role": "Backend Developer (Distributed Systems)",
+
+      "subtasks": [
+        {
+          "subtask_id": "T-SCH-REQ-EPIC-AI-002-01",
+          "title": "Celery任务队列配置",
+          "description": "配置多优先级队列、工作节点、路由策略",
+          "acceptance_criteria": [
+            "支持P0-P3四级优先级队列",
+            "任务路由策略正确配置",
+            "工作节点自动注册和发现",
+            "任务持久化和恢复机制",
+            "队列监控和管理功能"
+          ],
+          "technical_requirements": {
+            "framework": "Celery 5.3+",
+            "broker": "Redis 7.0+",
+            "backend": "Redis",
+            "configuration": [
+              "task_queues优先级配置",
+              "worker_concurrency设置",
+              "task_routes路由规则",
+              "task_annotations元数据",
+              "beat_schedule定时任务"
+            ],
+            "deliverables": [
+              "src/celery_app.py",
+              "src/celeryconfig.py",
+              "src/tasks/base.py",
+              "src/tasks/claude_tasks.py",
+              "src/utils/queue_manager.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-SCH-REQ-EPIC-AI-002-02",
+          "title": "智能调度算法实现",
+          "description": "实现负载感知、优先级权重、动态调度算法",
+          "acceptance_criteria": [
+            "负载感知调度算法",
+            "优先级权重计算准确",
+            "动态资源分配策略",
+            "调度延迟 < 1秒",
+            "支持1000+并发任务"
+          ],
+          "technical_requirements": {
+            "algorithms": [
+              "Weighted Priority调度",
+              "Load Balancing算法",
+              "Resource Allocation策略",
+              "Dynamic Scaling逻辑"
+            ],
+            "deliverables": [
+              "src/schedulers/load_balancer.py",
+              "src/schedulers/priority_scheduler.py",
+              "src/schedulers/resource_manager.py",
+              "src/utils/metrics_collector.py",
+              "tests/test_schedulers.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-SCH-REQ-EPIC-AI-002-03",
+          "title": "故障恢复和重试机制",
+          "description": "实现指数退避重试、死信队列、故障检测",
+          "acceptance_criteria": [
+            "指数退避重试策略",
+            "最大重试次数可配置",
+            "死信队列处理机制",
+            "故障自动检测和恢复",
+            "任务状态一致性保证"
+          ],
+          "technical_requirements": {
+            "retry_policy": "Exponential Backoff",
+            "error_handling": "Custom Exception Classes",
+            "monitoring": "Health Checks",
+            "deliverables": [
+              "src/retry/policies.py",
+              "src/retry/backoff.py",
+              "src/exceptions/task_exceptions.py",
+              "src/monitoring/health_checker.py",
+              "tests/test_retry_mechanisms.py"
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "task_id": "T-API-REQ-EPIC-AI-002",
+      "title": "任务管理API网关",
+      "type": "backend",
+      "priority": "P0",
+      "estimated_hours": 150,
+      "assignee_role": "Backend Developer (API)",
+
+      "subtasks": [
+        {
+          "subtask_id": "T-API-REQ-EPIC-AI-002-01",
+          "title": "任务CRUD API开发",
+          "description": "实现任务提交、查询、取消、重试等RESTful API",
+          "acceptance_criteria": [
+            "RESTful API设计规范",
+            "任务提交接口支持优先级设置",
+            "任务状态查询接口",
+            "任务取消和重试接口",
+            "API响应时间 < 200ms"
+          ],
+          "technical_requirements": {
+            "framework": "FastAPI 0.104+",
+            "validation": "Pydantic Models",
+            "database": "PostgreSQL + SQLAlchemy",
+            "endpoints": [
+              "POST /api/v1/tasks/submit",
+              "GET /api/v1/tasks",
+              "GET /api/v1/tasks/{id}",
+              "POST /api/v1/tasks/{id}/cancel",
+              "POST /api/v1/tasks/{id}/retry"
+            ],
+            "deliverables": [
+              "src/api/routers/tasks.py",
+              "src/schemas/task_schemas.py",
+              "src/services/task_service.py",
+              "src/models/task.py",
+              "tests/test_tasks_api.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-API-REQ-EPIC-AI-002-02",
+          "title": "Claude API集成服务",
+          "description": "封装Claude API调用，实现认证、限流、降级",
+          "acceptance_criteria": [
+            "Claude API认证和调用封装",
+            "API调用速率限制",
+            "服务降级和熔断机制",
+            "调用失败重试策略",
+            "API使用统计和监控"
+          ],
+          "technical_requirements": {
+            "http_client": "httpx + asyncio",
+            "rate_limiting": "slowapi",
+            "circuit_breaker": "circuitbreaker",
+            "api_endpoints": [
+              "Claude messages API",
+              "Claude models API",
+              "Usage statistics API"
+            ],
+            "deliverables": [
+              "src/external/claude_client.py",
+              "src/services/claude_service.py",
+              "src/middleware/rate_limiter.py",
+              "src/utils/api_key_manager.py",
+              "tests/test_claude_integration.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-API-REQ-EPIC-AI-002-03",
+          "title": "WebSocket实时推送服务",
+          "description": "实现任务状态实时推送，支持WebSocket和SSE",
+          "acceptance_criteria": [
+            "WebSocket连接管理",
+            "任务状态实时推送",
+            "连接认证和授权",
+            "消息推送延迟 < 50ms",
+            "支持大量并发连接"
+          ],
+          "technical_requirements": {
+            "websocket": "FastAPI WebSocket",
+            "connection_manager": "Custom Connection Manager",
+            "authentication": "JWT Token验证",
+            "deliverables": [
+              "src/websocket/connection_manager.py",
+              "src/websocket/task_events.py",
+              "src/middleware/ws_auth.py",
+              "src/utils/message_broadcaster.py",
+              "tests/test_websocket.py"
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "task_id": "T-MON-REQ-EPIC-AI-002",
+      "title": "监控和指标收集服务",
+      "type": "backend",
+      "priority": "P1",
+      "estimated_hours": 120,
+      "assignee_role": "DevOps/Monitoring Engineer",
+
+      "subtasks": [
+        {
+          "subtask_id": "T-MON-REQ-EPIC-AI-002-01",
+          "title": "Prometheus指标收集",
+          "description": "实现任务执行、队列状态、系统性能指标收集",
+          "acceptance_criteria": [
+            "Prometheus metrics导出",
+            "任务执行时间统计",
+            "队列长度和积压监控",
+            "工作节点状态监控",
+            "API调用统计和错误率"
+          ],
+          "technical_requirements": {
+            "metrics_library": "prometheus_client",
+            "custom_metrics": [
+              "task_execution_duration_seconds",
+              "task_success_total",
+              "task_failure_total",
+              "celery_queue_length",
+              "claude_api_requests_total"
+            ],
+            "deliverables": [
+              "src/monitoring/metrics.py",
+              "src/monitoring/prometheus_exporter.py",
+              "src/middleware/metrics_middleware.py",
+              "src/utils/metrics_collector.py",
+              "tests/test_metrics.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-MON-REQ-EPIC-AI-002-02",
+          "title": "ELK日志聚合系统",
+          "description": "实现结构化日志记录和ELK集成",
+          "acceptance_criteria": [
+            "结构化日志格式",
+            "Elasticsearch索引配置",
+            "Logstash日志处理",
+            "Kibana仪表盘配置",
+            "日志查询和分析功能"
+          ],
+          "technical_requirements": {
+            "logging": "structlog + python-json-logger",
+            "elasticsearch": "Elasticsearch 8.x",
+            "logstash": "Logstash配置",
+            "kibana": "仪表盘和可视化",
+            "deliverables": [
+              "src/logging/config.py",
+              "src/logging/formatters.py",
+              "src/middleware/logging_middleware.py",
+              "config/logstash.conf",
+              "config/kibana/dashboards/"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-MON-REQ-EPIC-AI-002-03",
+          "title": "告警和通知系统",
+          "description": "实现Grafana告警规则和通知机制",
+          "acceptance_criteria": [
+            "Grafana告警规则配置",
+            "多渠道通知支持",
+            "告警升级策略",
+            "告警历史记录",
+            "告警测试和验证"
+          ],
+          "technical_requirements": {
+            "alerting": "Grafana Alerting",
+            "notification_channels": [
+              "Email通知",
+              "Slack通知",
+              "Webhook通知",
+              "短信通知"
+            ],
+            "deliverables": [
+              "config/grafana/alert-rules.yml",
+              "config/grafana/dashboards/",
+              "src/notifications/alert_manager.py",
+              "src/notifications/channels/",
+              "tests/test_alerting.py"
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "task_id": "T-FE-REQ-EPIC-AI-002",
+      "title": "任务监控控制台前端",
+      "type": "frontend",
+      "priority": "P1",
+      "estimated_hours": 100,
+      "assignee_role": "Frontend Developer",
+
+      "subtasks": [
+        {
+          "subtask_id": "T-FE-REQ-EPIC-AI-002-01",
+          "title": "任务状态监控面板",
+          "description": "实时显示任务执行状态、队列情况、性能指标",
+          "acceptance_criteria": [
+            "实时任务状态显示",
+            "队列长度和积压可视化",
+            "工作节点状态监控",
+            "性能指标图表展示",
+            "自动刷新和实时更新"
+          ],
+          "technical_requirements": {
+            "framework": "Vue3 + TypeScript",
+            "charts": "ECharts + Vue-ECharts",
+            "websocket": "WebSocket客户端",
+            "deliverables": [
+              "src/views/TaskMonitor.vue",
+              "src/components/TaskStatusChart.vue",
+              "src/components/QueueStatus.vue",
+              "src/components/WorkerStatus.vue",
+              "src/services/taskWebSocket.js"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-FE-REQ-EPIC-AI-002-02",
+          "title": "任务管理操作界面",
+          "description": "提供任务提交、查询、取消、重试等操作界面",
+          "acceptance_criteria": [
+            "任务提交表单",
+            "任务列表和搜索",
+            "任务详情查看",
+            "任务操作按钮",
+            "批量操作支持"
+          ],
+          "technical_requirements": {
+            "framework": "Vue3 + TypeScript",
+            "ui_library": "Element Plus",
+            "api_client": "axios",
+            "deliverables": [
+              "src/views/TaskManagement.vue",
+              "src/components/TaskForm.vue",
+              "src/components/TaskList.vue",
+              "src/components/TaskDetail.vue",
+              "src/api/taskApi.js"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-FE-REQ-EPIC-AI-002-03",
+          "title": "系统配置管理界面",
+          "description": "调度参数配置、队列管理、工作节点配置界面",
+          "acceptance_criteria": [
+            "调度参数配置",
+            "队列管理界面",
+            "工作节点配置",
+            "系统设置管理",
+            "配置验证和保存"
+          ],
+          "technical_requirements": {
+            "framework": "Vue3 + TypeScript",
+            "forms": "Form表单验证",
+            "deliverables": [
+              "src/views/SystemConfig.vue",
+              "src/components/SchedulerConfig.vue",
+              "src/components/QueueManagement.vue",
+              "src/components/WorkerConfig.vue",
+              "src/api/configApi.js"
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "task_id": "T-DB-REQ-EPIC-AI-002",
+      "title": "数据持久化和存储",
+      "type": "database",
+      "priority": "P0",
+      "estimated_hours": 80,
+      "assignee_role": "Database Engineer",
+
+      "subtasks": [
+        {
+          "subtask_id": "T-DB-REQ-EPIC-AI-002-01",
+          "title": "任务状态数据库设计",
+          "description": "设计任务、执行日志、工作节点相关表结构",
+          "acceptance_criteria": [
+            "任务表设计优化",
+            "执行日志表结构",
+            "工作节点管理表",
+            "索引优化查询性能",
+            "分区策略支持大数据量"
+          ],
+          "technical_requirements": {
+            "database": "PostgreSQL 14+",
+            "orm": "SQLAlchemy 2.0",
+            "partitioning": "Table Partitioning",
+            "deliverables": [
+              "migrations/versions/001_create_tasks_table.py",
+              "migrations/versions/002_create_task_logs_table.py",
+              "migrations/versions/003_create_workers_table.py",
+              "src/models/task.py",
+              "src/models/task_log.py",
+              "src/models/worker.py"
+            ]
+          }
+        },
+        {
+          "subtask_id": "T-DB-REQ-EPIC-AI-002-02",
+          "title": "数据访问层优化",
+          "description": "实现高效的数据访问和查询优化",
+          "acceptance_criteria": [
+            "Repository模式实现",
+            "查询性能优化",
+            "连接池管理",
+            "事务管理",
+            "缓存策略实现"
+          ],
+          "technical_requirements": {
+            "pattern": "Repository + Unit of Work",
+            "cache": "Redis",
+            "pool": "SQLAlchemy Pool",
+            "deliverables": [
+              "src/repositories/task_repository.py",
+              "src/repositories/task_log_repository.py",
+              "src/repositories/worker_repository.py",
+              "src/database/session.py",
+              "src/services/cache_service.py"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+
+  "quality_gates": [
+    {
+      "gate_name": "调度系统性能门禁",
+      "criteria": [
+        "任务调度延迟 < 1秒 (P95)",
+        "并发任务支持 ≥ 1000",
+        "任务执行成功率 > 98%",
+        "系统可用性 > 99.9%",
+        "API响应时间 < 200ms"
+      ],
+      "automated_checks": [
+        "Locust并发测试",
+        "Prometheus指标验证",
+        "API性能测试",
+        "系统健康检查"
+      ]
+    },
+    {
+      "gate_name": "可靠性门禁",
+      "criteria": [
+        "故障恢复时间 < 5分钟",
+        "数据一致性 100%",
+        "重试机制验证通过",
+        "死信队列处理正常",
+        "监控告警覆盖完整"
+      ],
+      "chaos_tests": [
+        "Redis集群故障测试",
+        "工作节点故障测试",
+        "网络分区测试",
+        "API限流测试"
+      ]
+    }
+  ],
+
+  "success_metrics": {
+    "technical_kpis": {
+      "scheduling_latency": "< 1s (P95)",
+      "throughput": "> 1000 tasks/second",
+      "concurrent_tasks": "≥ 1000",
+      "api_response_time": "< 200ms (P95)",
+      "system_availability": "> 99.9%",
+      "task_success_rate": "> 98%"
+    },
+    "business_kpis": {
+      "avg_processing_time": "< 30 seconds",
+      "resource_utilization": "> 80%",
+      "user_satisfaction": "> 4.5/5",
+      "incident_response_time": "< 5 minutes"
+    },
+    "monitoring_metrics": {
+      "queue_depth": "< 100 tasks",
+      "worker_utilization": "60-80%",
+      "error_rate": "< 2%",
+      "retry_rate": "< 10%"
+    }
+  },
+
+  "risk_mitigation": {
+    "technical_risks": [
+      {
+        "risk": "Claude API限流或服务不可用",
+        "probability": "Medium",
+        "impact": "High",
+        "mitigation": "多API密钥轮换 + 本地降级策略 + 缓存层"
+      },
+      {
+        "risk": "Redis集群故障导致任务丢失",
+        "probability": "Low",
+        "impact": "High",
+        "mitigation": "Redis持久化 + 主从复制 + 监控告警 + 故障转移"
+      },
+      {
+        "risk": "任务积压导致系统过载",
+        "probability": "Medium",
+        "impact": "Medium",
+        "mitigation": "动态扩容 + 优先级调度 + 限流保护 + 监控告警"
+      }
+    ],
+    "operational_risks": [
+      {
+        "risk": "工作节点故障影响任务执行",
+        "probability": "Low",
+        "impact": "Medium",
+        "mitigation": "多节点部署 + 自动故障转移 + 健康检查"
+      }
+    ]
+  },
+
+  "dependencies": {
+    "upstream": [
+      "REQ-EPIC-AI-001",
+      "REQ-EPIC-INFRA-001",
+      "REQ-EPIC-USER-001",
+      "REQ-EPIC-SECURITY-001"
+    ],
+    "downstream": [
+      "REQ-EPIC-AI-003",
+      "REQ-EPIC-AI-004",
+      "REQ-EPIC-TASK-001"
+    ],
+    "external_services": [
+      "Claude API",
+      "Redis Cluster",
+      "PostgreSQL",
+      "Elasticsearch",
+      "Prometheus"
+    ]
+  },
+
+  "communication_plan": {
+    "stakeholders": [
+      "System Architect",
+      "Backend Team",
+      "DevOps Team",
+      "QA Team",
+      "Product Manager"
+    ],
+    "reporting_frequency": "Daily Standup + Weekly Review",
+    "milestone_reviews": [
+      "Scheduler Core Completion (Week 2)",
+      "API Gateway Completion (Week 4)",
+      "Monitoring Integration (Week 5)",
+      "Frontend Dashboard (Week 6)",
+      "Production Deployment (Week 7)"
+    ]
+  }
+}

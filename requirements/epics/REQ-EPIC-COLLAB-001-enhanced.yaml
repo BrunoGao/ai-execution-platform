@@ -1,0 +1,316 @@
+requirement:
+  id: REQ-EPIC-COLLAB-001
+  module: collaboration_platform
+  title: 团队协作与沟通系统
+  type: functional
+  priority: P1
+  complexity: moderate
+  story_points: 4
+
+  metadata:
+    source_document: docs/requirements/02-user-stories.md
+    source_section: Epic 6: 团队协作
+    created_at: '2025-10-29T21:00:00Z'
+    updated_at: '2025-10-29T21:35:00Z'
+    version: v1.1
+    author: Claude Code Assistant
+    reviewers: [bruno.gao]
+    status: draft
+    tags: [collaboration, messaging, communication, teamwork]
+
+  content:
+    description: |
+      构建企业级团队协作与沟通平台，作为AI执行引擎的横向支撑系统，
+      实现实时消息、文件共享、讨论区、通知提醒与活动追踪的统一协作环境。
+      将Claude执行、人工审阅、测试验证的所有人员协同起来，形成高效透明的
+      执行网络，实现"AI任务→人工审阅→Gitea变更→团队同步"的完整协作闭环。
+
+    business_background: |
+      在AI驱动的企业环境中，人机协作的透明度和效率直接影响项目成功率。
+      本系统作为协作中枢，将分散的执行过程、审阅流程、代码变更融入
+      实时沟通流，消除信息孤岛，确保所有相关人员都能及时获取关键信息，
+      实现真正的协同智能和透明协作。
+
+    collaboration_scenarios:
+      - ai_execution_notification: Claude任务执行状态实时通知
+      - code_review_discussion: Gitea代码提交与审阅讨论
+      - requirement_validation: 需求变更与验证沟通
+      - incident_response: 系统异常与问题处理协作
+      - knowledge_sharing: 团队知识与最佳实践分享
+      - project_coordination: 跨部门项目协调与同步
+
+    user_roles:
+      - Team_Member:
+          - 参与实时聊天和讨论
+          - 接收任务通知和提醒
+          - 共享文件和资料
+          - 查看团队活动时间线
+      - Project_Manager:
+          - 创建和管理项目讨论区
+          - 安排会议和提醒
+          - 监控团队协作状态
+          - 生成协作报告
+      - Administrator:
+          - 管理用户权限和访问控制
+          - 配置通知规则和策略
+          - 监控系统性能和使用情况
+          - 管理数据保留和归档策略
+
+    features:
+      messaging:
+        - 实时聊天系统，支持一对一和群组对话
+        - @提醒和通知推送功能
+        - 在线状态显示和用户识别
+        - 消息搜索和历史记录
+        - 表情符号和富文本支持
+
+      files:
+        - 文件上传、下载和共享（MinIO集成）
+        - 文件版本管理和历史追踪
+        - 文件预览和在线编辑
+        - 文件权限控制和访问管理
+        - 文件搜索和标签分类
+
+      discussion:
+        - 讨论区管理，支持主题分类
+        - 富文本和Markdown编辑器
+        - 评论与回复系统
+        - 投票和决策支持功能
+        - 讨论内容搜索和归档
+
+      scheduling:
+        - 团队日历和事件管理
+        - 会议安排和提醒通知
+        - 时间冲突检测和建议
+        - 重复事件和周期性任务
+        - 日程同步和集成
+
+      activity:
+        - 活动时间线和操作日志
+        - 用户行为追踪和分析
+        - 系统事件实时推送
+        - 活动过滤和个性化展示
+        - 审计日志和合规记录
+
+  acceptance_criteria:
+    functional:
+      - 提供实时消息功能，消息延迟 < 500ms
+      - 支持@提醒、文件共享、项目讨论区
+      - 提供团队日历与会议提醒功能
+      - 实现活动时间线与日志搜索
+      - 支持文件上传下载，文件大小限制 ≤ 20MB
+      - 提供用户在线状态和消息送达状态显示
+      - 支持消息编辑、删除和撤回功能
+
+    non_functional:
+      - 支持500+并发用户同时在线
+      - 系统可用性 > 99.9%
+      - 消息推送延迟 < 1分钟
+      - 文件上传成功率 > 99%
+      - 页面加载时间 < 2秒
+      - 支持水平扩展和负载均衡
+
+    security:
+      - 所有通信采用HTTPS加密传输
+      - 消息内容AES256加密存储
+      - 聊天与讨论日志保存周期 ≥ 1年
+      - 所有操作具备完整审计日志
+      - 支持RBAC权限控制和细粒度权限管理
+      - 文件访问权限验证和安全扫描
+
+    usability:
+      - 直观的用户界面设计
+      - 响应式设计支持多端访问
+      - 智能搜索和过滤功能
+      - 个性化设置和偏好管理
+      - 无障碍访问支持
+
+    integration:
+      - 与Gitea Webhook集成，自动推送代码提交通知
+      - 与Claude执行日志集成，实时推送AI任务状态
+      - 支持邮件通知和移动端推送
+      - 提供开放API供第三方系统集成
+
+  technical:
+    stack:
+      frontend:
+        - Vue3 + TypeScript
+        - Element Plus (UI组件库)
+        - Socket.io-client (实时通信)
+        - Vite (构建工具)
+      backend:
+        - FastAPI (API框架)
+        - PostgreSQL (主数据库)
+        - SQLAlchemy 2.0 (ORM)
+        - Pydantic (数据验证)
+      realtime:
+        - WebSocket (实时通信)
+        - Redis Pub/Sub (消息发布订阅)
+        - Socket.io (跨端实时框架)
+      storage:
+        - MinIO (对象存储)
+        - Redis (缓存和会话)
+      notification:
+        - SMTP (邮件通知)
+        - WebSocket (实时推送)
+        - Push Notifications (移动端推送)
+
+    components:
+      - messaging_service: 实时消息和通知服务
+      - file_service: 文件管理和共享服务
+      - discussion_service: 讨论区和评论服务
+      - notification_service: 通知推送服务
+      - activity_log_service: 活动记录和审计服务
+      - user_presence_service: 用户在线状态服务
+
+    data_models:
+      - messages:
+          id: UUID (主键)
+          sender_id: UUID (发送者)
+          receiver_id: UUID (接收者)
+          group_id: UUID (群组ID)
+          content: TEXT (消息内容)
+          message_type: VARCHAR(20) (消息类型)
+          created_at: TIMESTAMP (创建时间)
+          read_at: TIMESTAMP (阅读时间)
+
+      - files:
+          id: UUID (主键)
+          name: VARCHAR(255) (文件名)
+          path: VARCHAR(500) (存储路径)
+          size: BIGINT (文件大小)
+          mime_type: VARCHAR(100) (MIME类型)
+          uploaded_by: UUID (上传者)
+          created_at: TIMESTAMP (上传时间)
+
+      - discussions:
+          id: UUID (主键)
+          title: VARCHAR(255) (讨论标题)
+          content: TEXT (讨论内容)
+          category: VARCHAR(100) (分类)
+          created_by: UUID (创建者)
+          created_at: TIMESTAMP (创建时间)
+          updated_at: TIMESTAMP (更新时间)
+
+      - activities:
+          id: UUID (主键)
+          user_id: UUID (用户ID)
+          action: VARCHAR(100) (操作类型)
+          resource_type: VARCHAR(50) (资源类型)
+          resource_id: UUID (资源ID)
+          metadata: JSONB (元数据)
+          created_at: TIMESTAMP (操作时间)
+
+    apis:
+      - POST /api/v1/messages/send - 发送消息
+      - GET /api/v1/messages/history/{user_id} - 获取消息历史
+      - POST /api/v1/files/upload - 文件上传
+      - GET /api/v1/files/{file_id} - 文件下载
+      - POST /api/v1/discussions/create - 创建讨论
+      - GET /api/v1/discussions/{id}/comments - 获取讨论评论
+      - GET /api/v1/activities - 获取活动时间线
+      - GET /api/v1/notifications - 获取通知列表
+      - PUT /api/v1/notifications/{id}/read - 标记通知已读
+      - GET /api/v1/users/online - 获取在线用户列表
+
+    integration_points:
+      upstream:
+        - user_management: 用户认证和权限 (REQ-EPIC-USER-001)
+      internal:
+        - gitea_webhooks: 代码提交和审阅通知
+        - claude_execution: AI任务执行状态推送
+        - system_monitoring: 系统异常和告警通知
+      downstream:
+        - notification_channels: 邮件、短信、移动端推送
+        - analytics_platform: 协作数据分析 (REQ-EPIC-ANALYTICS-001)
+
+  dependencies:
+    upstream_requirements:
+      - REQ-EPIC-USER-001 (用户认证和权限管理)
+      - REQ-EPIC-INFRA-001 (后端API服务架构)
+    downstream_requirements: []
+    external_dependencies:
+      - 邮件推送服务 (SMTP)
+      - 移动端推送服务
+      - MinIO对象存储
+      - Redis集群
+
+  quality_attributes:
+    testability: high
+    maintainability: high
+    scalability: high
+    reliability: high
+    usability: high
+    security: high
+    interoperability: high
+
+  success_metrics:
+    business_metrics:
+      - 团队沟通效率提升 +80%
+      - 信息准确率和传达率 > 95%
+      - 协作闭环率 > 95%
+      - 跨部门协作响应时间减少50%
+      - AI任务沟通效率提升 +120%
+    technical_metrics:
+      - 消息延迟 < 500ms (P95)
+      - 并发用户支持 ≥ 500
+      - 文件上传成功率 > 99%
+      - 系统可用性 > 99.9%
+      - 通知推送及时性 < 1分钟
+    operational_metrics:
+      - 用户日活跃度 > 85%
+      - 消息发送成功率 > 99.5%
+      - 文件共享使用率 > 70%
+      - 讨论区参与度 > 60%
+
+  monitoring:
+    prometheus_metrics:
+      - message_delivery_duration_seconds
+      - file_upload_duration_seconds
+      - active_users_total
+      - websocket_connections_total
+      - notification_delivery_success_rate
+
+    alerts:
+      - HighMessageLatency: 消息延迟 > 1秒
+      - LowFileUploadSuccessRate: 文件上传成功率 < 95%
+      - HighWebSocketConnections: WebSocket连接数异常
+      - NotificationDeliveryFailure: 通知推送失败率 > 5%
+
+  security_compliance:
+    data_privacy:
+      - 聊天记录加密存储
+      - 文件访问权限控制
+      - 个人信息保护措施
+      - 数据脱敏和匿名化
+
+    audit_logging:
+      - 所有用户操作完整记录
+      - 文件访问和下载日志
+      - 消息发送和接收记录
+      - 系统管理操作审计
+
+    compliance_requirements:
+      - 数据保留策略管理
+      - GDPR合规支持
+      - 审计日志完整性保证
+      - 安全事件响应机制
+
+  deployment:
+    architecture:
+      - High Availability: 多实例部署
+      - Load Balancing: WebSocket负载均衡
+      - Auto Scaling: 基于连接数自动扩容
+      - BlueGreen Deployment: 蓝绿部署策略
+
+    scaling_policy:
+      api_instances:
+        min_instances: 2
+        max_instances: 6
+        scale_up_threshold: "active_connections > 300"
+        scale_down_threshold: "active_connections < 100"
+      websocket_instances:
+        min_instances: 3
+        max_instances: 12
+        scale_up_threshold: "websocket_connections > 1000"
+        scale_down_threshold: "websocket_connections < 300"

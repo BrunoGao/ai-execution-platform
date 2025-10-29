@@ -1,0 +1,334 @@
+requirement:
+  id: REQ-EPIC-AI-002
+  module: ai_execution_engine
+  title: AI任务执行调度器
+  type: functional
+  priority: P0
+  complexity: complex
+
+  metadata:
+    source_document: docs/requirements/02-user-stories.md
+    source_section: Epic 2: 任务执行
+    created_at: '2025-10-29T21:00:00Z'
+    updated_at: '2025-10-29T22:45:00Z'
+    version: v1.1
+    author: Claude Code Assistant
+    reviewers: [bruno.gao]
+    epic: AI执行引擎
+    story_points: 8
+    status: draft
+    tags: [scheduler, celery, claude, queue, monitoring]
+
+  content:
+    description: |
+      智能AI任务调度系统，负责Claude任务队列管理、调度策略、
+      并发控制、失败重试及执行监控。作为AI执行引擎的核心枢纽，
+      实现任务优先级调度、负载均衡、资源管理和实时监控，
+      确保AI任务在可控范围内高效可靠执行。
+
+    business_background: |
+      在AI任务规模化执行场景中，任务调度效率直接影响系统性能和用户体验。
+      本系统通过智能调度算法、优先级管理、故障恢复等机制，
+      解决AI任务执行中的并发控制、资源分配、失败重试等核心问题，
+      为AI执行平台提供可靠的任务调度基础设施。
+
+    user_roles:
+      - System:
+          - 自动调度与执行任务
+          - 监控任务状态和资源使用
+          - 自动故障检测和恢复
+      - Operator:
+          - 监控任务执行状态
+          - 手动干预异常任务
+          - 调整调度参数
+      - Administrator:
+          - 管理执行策略和限流参数
+          - 配置队列和调度规则
+          - 监控系统性能和容量
+
+    features:
+      scheduler_core:
+        - 多级优先级任务队列 (P0-P3)
+        - 负载感知调度算法 (Weighted Priority + Load Factor)
+        - 并发与资源配额管理
+        - 动态扩缩容支持
+        - 任务依赖关系管理
+
+      fault_tolerance:
+        - 指数退避重试策略
+        - 超时终止与异常捕获
+        - 自动任务回收与状态修正
+        - 死信队列处理
+        - 级联故障防护
+
+      api_integration:
+        - Claude API集成和认证管理
+        - API调用速率限制
+        - 智能路由和负载均衡
+        - API健康检查
+        - 服务降级和熔断
+
+      observability:
+        - 实时任务状态推送 (WebSocket)
+        - 执行日志索引 (ELK)
+        - 调度延迟与吞吐率统计 (Prometheus)
+        - 分布式链路追踪
+        - 性能指标可视化
+
+  acceptance_criteria:
+    functional:
+      - 支持P0-P3四级任务优先级调度
+      - 实现负载感知调度算法，动态调整任务分配
+      - 集成Claude API，支持认证和调用限制管理
+      - 提供并发控制，支持1000+并发任务执行
+      - 实现指数退避重试，最大重试次数可配置
+      - 提供实时任务状态监控界面和数据推送
+      - 记录详细执行日志，包括输入、输出、执行时间、错误信息
+      - 支持任务超时处理和异常捕获，自动状态恢复
+      - 支持任务依赖关系，确保执行顺序正确
+      - 提供任务暂停、恢复、取消操作接口
+
+    non_functional:
+      - 任务调度延迟 < 1秒 (P95)
+      - 系统支持1000+并发任务执行
+      - 任务执行成功率 > 98%
+      - 系统可用性 > 99.9%
+      - 平均任务处理时间 < 30秒
+      - 内存使用率 < 80%
+      - CPU使用率 < 70%
+
+    security:
+      - 所有Claude API调用必须使用安全凭证（API Key / OAuth2）
+      - 不允许未授权调用内部执行接口
+      - 任务数据存储需加密 (PostgreSQL TDE)
+      - API调用需经过身份认证和授权
+      - 敏感信息在日志中需脱敏处理
+      - 支持IP白名单和访问控制
+
+    fault_tolerance:
+      - 单节点故障不影响任务执行
+      - 任务失败后自动进入重试队列
+      - 支持任务断点续传和状态恢复
+      - 系统重启后任务状态不丢失
+      - 支持跨区域容灾部署
+
+    performance:
+      - 调度器吞吐量 > 1000 tasks/second
+      - 任务排队延迟 < 100ms
+      - API响应时间 < 200ms
+      - WebSocket消息延迟 < 50ms
+      - 日志写入延迟 < 10ms
+
+  technical:
+    stack:
+      scheduler:
+        - Celery 5.3+ (任务队列)
+        - Redis 7.0+ (消息代理和结果后端)
+        - Kombu (消息传输)
+      api_gateway:
+        - FastAPI 0.104+ (API服务)
+        - PostgreSQL 14+ (任务状态存储)
+        - SQLAlchemy 2.0+ (ORM)
+      monitor:
+        - Prometheus (指标收集)
+        - Grafana (可视化)
+        - StatsD (指标统计)
+      logs:
+        - ELK Stack (Elasticsearch + Logstash + Kibana)
+        - Structlog (结构化日志)
+      realtime:
+        - FastAPI WebSocket (实时推送)
+        - Server-Sent Events (事件流)
+      resilience:
+        - Circuit breaker (熔断器)
+        - Rate limiting (限流)
+        - Retry policies (重试策略)
+
+    components:
+      - scheduler_core: Celery Worker集群
+      - api_gateway: FastAPI应用服务器
+      - monitor_agent: Prometheus Exporter
+      - websocket_server: 任务状态推送服务
+      - log_aggregator: ELK日志聚合器
+      - health_checker: 服务健康检查
+
+    data_models:
+      - task_queue:
+          id: UUID (主键)
+          priority: INTEGER (优先级 P0-P3)
+          status: VARCHAR(20) (状态)
+          retries: INTEGER (重试次数)
+          max_retries: INTEGER (最大重试次数)
+          payload: JSONB (任务数据)
+          created_at: TIMESTAMP (创建时间)
+          scheduled_at: TIMESTAMP (调度时间)
+          started_at: TIMESTAMP (开始时间)
+          completed_at: TIMESTAMP (完成时间)
+          error_message: TEXT (错误信息)
+          worker_id: VARCHAR(100) (执行节点)
+
+      - task_execution_log:
+          id: UUID (主键)
+          task_id: UUID (任务ID)
+          execution_id: VARCHAR(100) (执行ID)
+          start_time: TIMESTAMP (开始时间)
+          end_time: TIMESTAMP (结束时间)
+          status: VARCHAR(20) (执行状态)
+          error_message: TEXT (错误信息)
+          resource_usage: JSONB (资源使用情况)
+          claude_api_usage: JSONB (Claude API使用情况)
+
+      - worker_node:
+          id: UUID (主键)
+          hostname: VARCHAR(255) (主机名)
+          status: VARCHAR(20) (状态)
+          current_load: INTEGER (当前负载)
+          max_concurrency: INTEGER (最大并发数)
+          last_heartbeat: TIMESTAMP (最后心跳)
+          capabilities: JSONB (能力列表)
+
+    apis:
+      - POST /api/v1/tasks/submit - 提交任务
+      - GET /api/v1/tasks - 获取任务列表
+      - GET /api/v1/tasks/{id} - 获取任务详情
+      - GET /api/v1/tasks/{id}/status - 获取任务状态
+      - POST /api/v1/tasks/{id}/cancel - 取消任务
+      - POST /api/v1/tasks/{id}/retry - 重试任务
+      - GET /api/v1/tasks/metrics - 获取任务指标
+      - GET /api/v1/workers - 获取工作节点状态
+      - GET /api/v1/queues - 获取队列状态
+      - WebSocket /ws/tasks - 任务状态实时推送
+
+    events:
+      - task_submitted: 任务已提交
+      - task_started: 任务已开始
+      - task_progress: 任务进度更新
+      - task_completed: 任务已完成
+      - task_failed: 任务执行失败
+      - task_retried: 任务重试
+      - task_cancelled: 任务已取消
+      - worker_online: 工作节点上线
+      - worker_offline: 工作节点下线
+      - queue_empty: 队列为空
+      - system_overload: 系统过载
+
+    integrations:
+      claude_api:
+        endpoint: "https://api.anthropic.com/v1/messages"
+        authentication: "API Key"
+        rate_limit: "1000 requests/minute"
+        timeout: 30
+        retry_policy: "exponential_backoff"
+
+      redis_cluster:
+        cluster_mode: true
+        sentinel_enabled: true
+        persistence: "RDB + AOF"
+        max_memory: "8GB"
+
+  dependencies:
+    upstream_requirements:
+      - REQ-EPIC-AI-001 (Prompt契约管理系统)
+      - REQ-EPIC-INFRA-001 (后端API服务架构)
+      - REQ-EPIC-USER-001 (用户认证和权限管理)
+      - REQ-EPIC-SECURITY-001 (安全防护和合规管理)
+    downstream_requirements:
+      - REQ-EPIC-AI-003 (执行结果验证器)
+      - REQ-EPIC-AI-004 (AI执行过程追踪器)
+      - REQ-EPIC-TASK-001 (需求创建和管理系统)
+      - REQ-EPIC-MONITOR-001 (系统监控告警平台)
+    external_dependencies:
+      - Claude API服务: AI模型调用接口
+      - Redis集群: 消息队列和缓存
+      - PostgreSQL数据库: 任务状态持久化
+      - Elasticsearch: 日志存储和搜索
+      - Prometheus: 指标收集和监控
+
+  quality_attributes:
+    testability: high
+    maintainability: medium
+    clarity: high
+    scalability: high
+    reliability: high
+    observability: high
+    performance: high
+
+  success_metrics:
+    business_metrics:
+      - 任务执行成功率 > 98%
+      - 平均任务处理时间 < 30秒
+      - 系统资源利用率 > 80%
+      - 用户满意度 > 4.5/5
+      - 故障恢复时间 < 5分钟
+    technical_metrics:
+      - 支持1000+并发任务
+      - 任务调度延迟 < 1秒
+      - 系统可用性 > 99.9%
+      - API响应时间 < 200ms
+      - 数据一致性 100%
+
+    metrics_mapping:
+      task_success_rate: "task_success_total / task_total"
+      avg_task_latency: "task_execution_duration_seconds"
+      scheduler_latency: "task_scheduling_latency_seconds"
+      queue_depth: "celery_queue_length"
+      worker_utilization: "celery_worker_active_tasks"
+
+  monitoring:
+    prometheus_metrics:
+      - task_execution_duration_seconds
+      - task_success_total
+      - task_failure_total
+      - task_retry_total
+      - celery_queue_length
+      - celery_worker_active_tasks
+      - celery_worker_processing_time
+      - claude_api_requests_total
+      - claude_api_response_time
+
+    alerts:
+      - HighTaskFailureRate: 任务失败率 > 5%
+      - HighTaskLatency: 任务延迟 > 60秒
+      - QueueBacklog: 队列积压 > 1000
+      - WorkerDown: 工作节点离线
+      - ClaudeAPIFailure: Claude API错误率 > 10%
+
+  risk_assessment:
+    technical_risks:
+      - risk: Claude API限流或服务不可用
+        mitigation: 多API密钥轮换 + 本地降级策略
+        probability: medium
+        impact: high
+      - risk: Redis集群故障导致任务丢失
+        mitigation: Redis持久化 + 主从复制 + 监控告警
+        probability: low
+        impact: high
+      - risk: 任务积压导致系统过载
+        mitigation: 动态扩容 + 优先级调度 + 限流保护
+        probability: medium
+        impact: medium
+
+    operational_risks:
+      - risk: 工作节点故障影响任务执行
+        mitigation: 多节点部署 + 自动故障转移
+        probability: low
+        impact: medium
+      - risk: 任务死循环导致资源耗尽
+        mitigation: 超时控制 + 资源限制 + 异常检测
+        probability: low
+        impact: high
+
+  deployment:
+    architecture:
+      - High Availability: 多节点部署
+      - Load Balancing: Nginx + HAProxy
+      - Auto Scaling: 基于队列长度动态扩容
+      - Disaster Recovery: 跨区域备份
+
+    scaling_policy:
+      min_workers: 2
+      max_workers: 20
+      scale_up_threshold: "queue_length > 100"
+      scale_down_threshold: "queue_length < 10"
+      scale_up_cooldown: 300
+      scale_down_cooldown: 600
