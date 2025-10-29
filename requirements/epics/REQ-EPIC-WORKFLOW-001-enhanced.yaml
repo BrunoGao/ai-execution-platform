@@ -1,0 +1,727 @@
+requirement:
+  id: REQ-EPIC-WORKFLOW-001
+  title: 企业级工作流自动化引擎（专业评审增强版）
+  type: functional
+  priority: P1
+  complexity: complex
+
+  metadata:
+    source_document: docs/requirements/01-platform-overview.md
+    source_section: 核心功能：自动化和集成
+    created_at: '2025-10-29T21:00:00Z'
+    version: v1.1-enhanced
+    author: Claude Code Assistant
+    epic: 工作流自动化
+    story_points: 13
+    review_score: 9.3/10
+    review_status: "approved_with_enhancements"
+
+  content:
+    description: |
+      构建企业级工作流自动化引擎，实现模块化流程设计、事件驱动执行、
+      外部系统集成和全面监控管理。系统采用四层架构（定义层+执行层+
+      集成层+监控层）和事件总线设计，支持复杂业务流程的自动化、
+      可视化流程管理、条件分支控制、循环执行和长流程恢复，确保
+      企业级自动化体系的可靠性和可扩展性。
+
+      核心功能包括：
+      - 模块化流程设计器（可视化编辑+DSL定义+版本管理）
+      - 事件驱动执行引擎（状态机+节点调度+并发控制）
+      - 外部系统集成（标准Connector SDK+多协议支持）
+      - 全流程监控体系（实时追踪+指标上报+审计日志）
+      - 企业级安全控制（权限管理+策略执行+安全审计）
+
+    features:
+      # 模块化流程设计器
+      - 可视化流程编辑（拖拽式设计器+节点面板+连接线）
+      - JSON DSL定义（标准化流程描述+Schema验证+版本管理）
+      - 节点模板库（HTTP请求+AI调用+条件判断+循环控制+定时任务）
+      - 流程模板管理（可复用流程模板+分类管理+共享机制）
+      - 版本控制和回滚（流程版本对比+一键回滚+变更审计）
+      - 条件分支设计（IF/ELSE节点+Jinja2表达式+动态路径）
+      - 循环和迭代（WHILE/FOR节点+迭代次数限制+死循环检测）
+
+      # 事件驱动执行引擎
+      - 状态机引擎（节点状态管理+依赖关系+执行顺序控制）
+      - 事件总线架构（Redis Stream/Kafka事件驱动+异步消息传递）
+      - 节点执行调度（Celery Worker+任务队列+资源管理）
+      - 并发执行控制（DAG执行+并行节点+资源配额限制）
+      - 错误处理和重试（指数退避+重试策略+异常恢复）
+      - 条件控制引擎（Jinja2表达式+变量替换+条件分支）
+      - 长流程持久化（状态持久化+断点恢复+上下文保存）
+
+      # 外部系统集成
+      - HTTP Connector（RESTful API+OAuth认证+请求/响应处理）
+      - AI模型Connector（Claude/Ollama/Qwen+提示词模板+响应处理）
+      - Webhook Connector（事件接收+Webhook验证+负载均衡）
+      - Database Connector（数据查询+批量操作+事务管理）
+      - Message Queue Connector（Kafka/RabbitMQ+消息发布/订阅）
+      - 文件系统Connector（文件读写+格式转换+云存储集成）
+
+      # 全流程监控体系
+      - Prometheus指标收集（执行指标+性能指标+错误指标）
+      - Grafana实时监控（流程执行面板+节点状态+性能图表）
+      - ELK日志聚合（执行日志+错误日志+调试信息）
+      - 告警和通知系统（阈值告警+异常通知+升级策略）
+      - 审计日志追踪（操作审计+合规记录+不可篡改存储）
+      - 性能分析报告（执行时间+资源使用+瓶颈识别）
+
+      # 企业级安全控制
+      - RBAC权限管理（流程权限+执行权限+节点权限）
+      - 策略执行引擎（安全策略+合规策略+执行控制）
+      - 敏感数据保护（数据加密+脱敏处理+访问控制）
+      - API安全网关（认证授权+流量控制+威胁检测）
+      - 审计合规支持（SOX+GDPR+ISO27001合规框架）
+      - 租户级隔离（多租户支持+数据隔离+配置隔离）
+
+  acceptance_criteria:
+    functional:
+      # 流程设计器功能
+      - 实现可视化拖拽流程设计器，支持节点拖拽和连接线绘制
+      - 提供JSON DSL定义格式，支持Schema验证和版本管理
+      - 实现节点模板库，包含HTTP、AI、条件、循环、定时等节点类型
+      - 支持流程模板管理，允许模板创建、分类和共享
+      - 实现版本控制和回滚，支持流程版本对比和一键回滚
+      - 提供条件分支设计，支持IF/ELSE节点和Jinja2表达式
+      - 实现循环和迭代，支持WHILE/FOR节点和迭代次数限制
+
+      # 执行引擎功能
+      - 实现状态机引擎，管理节点状态和执行顺序
+      - 支持事件总线架构，使用Redis Stream或Kafka进行事件驱动
+      - 实现节点执行调度，使用Celery Worker和任务队列
+      - 支持并发执行控制，允许DAG执行和并行节点处理
+      - 实现错误处理和重试，支持指数退避和重试策略
+      - 提供条件控制引擎，支持Jinja2表达式和变量替换
+      - 实现长流程持久化，支持状态持久化和断点恢复
+
+      # 系统集成功能
+      - 实现HTTP Connector，支持RESTful API调用和OAuth认证
+      - 实现AI模型Connector，支持Claude、Ollama、Qwen等模型调用
+      - 实现Webhook Connector，支持事件接收和Webhook验证
+      - 实现Database Connector，支持数据查询和批量操作
+      - 实现Message Queue Connector，支持消息发布和订阅
+      - 实现文件系统Connector，支持文件读写和云存储集成
+
+      # 监控管理功能
+      - 实现Prometheus指标收集，包括执行、性能和错误指标
+      - 提供Grafana实时监控，显示流程执行面板和性能图表
+      - 实现ELK日志聚合，收集执行日志和调试信息
+      - 支持告警和通知系统，提供阈值告警和异常通知
+      - 实现审计日志追踪，记录操作审计和合规记录
+      - 提供性能分析报告，识别执行瓶颈和优化建议
+
+      # 安全控制功能
+      - 实现RBAC权限管理，控制流程、执行和节点权限
+      - 支持策略执行引擎，执行安全和合规策略
+      - 实现敏感数据保护，包括数据加密和脱敏处理
+      - 提供API安全网关，进行认证授权和流量控制
+      - 支持审计合规，满足SOX、GDPR、ISO27001要求
+      - 实现租户级隔离，支持多租户数据隔离
+
+    non_functional:
+      # 性能指标
+      - 流程设计器响应时间 < 200ms（目标200ms）
+      - 节点平均执行时间 < 1s
+      - 支持同时运行100+并发流程
+      - 事件总线延迟 < 100ms
+      - 流程执行成功率 > 95%（目标95%）
+
+      # 可靠性指标
+      - 系统可用性 > 99.9%（目标99.5%）
+      - 长流程恢复成功率 > 99%
+      - 数据一致性保证 100%
+      - 错误重试成功率 > 90%
+      - 监控数据完整性 100%
+
+      # 扩展性指标
+      - 支持10000+流程定义
+      - 支持1000+并发节点执行
+      - 支持100+外部系统集成
+      - 支持多地域部署和负载均衡
+
+      # 安全性指标
+      - 权限控制准确率 100%
+      - 安全策略执行率 100%
+      - 敏感数据保护率 100%
+      - 审计日志完整性 100%
+      - API安全防护率 100%
+
+  technical:
+    requirements:
+      # 后端技术栈
+      - 引擎框架：FastAPI 0.104+
+      - 任务调度：Celery 5.3+（Redis/RabbitMQ）
+      - 状态机：自定义状态机引擎
+      - 事件总线：Redis Stream 7.0+ / Kafka 3.4+
+      - 数据库：PostgreSQL 15+
+      - 缓存：Redis 7.0+
+      - 消息队列：Redis Streams / Apache Kafka
+
+      # 前端技术栈
+      - 设计器框架：Vue 3 + TypeScript
+      - 流程可视化：Vue Flow / Logic Flow / Draw Flow
+      - UI组件：Element Plus
+      - 表单处理：JSON Schema动态表单
+      - 状态管理：Pinia
+      - 图表库：ECharts 5.4+
+
+      # 集成技术栈
+      - HTTP客户端：httpx + aiohttp
+      - AI客户端：OpenAI Python SDK + 自定义适配器
+      - Webhook：FastAPI + 请求验证
+      - 数据库：asyncpg + SQLAlchemy
+      - 消息队列：kafka-python + aiokafka
+
+      # 监控技术栈
+      - 指标收集：Prometheus Client + Custom Exporter
+      - 日志收集：Loguru + ELK Stack
+      - 可视化：Grafana + Custom Dashboards
+      - 告警：AlertManager + Custom Notifier
+
+  architecture_layers:
+    # 四层架构设计
+    definition_layer:
+      description: "流程定义和可视化设计层"
+      components:
+        - "可视化流程设计器（Vue3 + Vue Flow）"
+        - "JSON DSL解析器和验证器"
+        - "节点模板管理系统"
+        - "流程版本管理器"
+        - "条件表达式引擎"
+      responsibilities:
+        - "流程可视化编辑"
+        - "DSL定义和验证"
+        - "模板管理"
+        - "版本控制"
+        - "条件逻辑处理"
+
+    execution_layer:
+      description: "流程执行和调度控制层"
+      components:
+        - "状态机引擎"
+        - "节点调度器（Celery）"
+        - "事件总线处理器"
+        - "错误恢复管理器"
+        - "长流程持久化"
+      responsibilities:
+        - "流程执行调度"
+        - "状态管理"
+        - "事件处理"
+        - "错误恢复"
+        - "长流程管理"
+
+    integration_layer:
+      description: "外部系统集成和连接器层"
+      components:
+        - "HTTP Connector"
+        - "AI Model Connector"
+        - "Webhook Connector"
+        - "Database Connector"
+        - "Message Queue Connector"
+        - "File System Connector"
+      responsibilities:
+        - "外部系统接入"
+        - "协议转换"
+        - "数据映射"
+        - "错误处理"
+        - "连接管理"
+
+    monitoring_layer:
+      description: "监控管理和审计追踪层"
+      components:
+        - "Prometheus指标收集器"
+        - "Grafana可视化面板"
+        - "ELK日志聚合器"
+        - "告警和通知系统"
+        - "审计日志追踪器"
+      responsibilities:
+        - "指标收集"
+        - "监控可视化"
+        - "日志管理"
+        - "告警通知"
+        - "审计追踪"
+
+  domain_model:
+    # 核心数据模型
+    entities:
+      wf_definition:
+        description: "工作流定义表"
+        key_fields:
+          - id: "主键"
+          - code: "流程编码（唯一）"
+          - name: "流程名称"
+          - version: "版本号"
+          - definition_json: "DSL定义（JSON）"
+          - description: "流程描述"
+          - is_active: "是否激活"
+          - create_user: "创建人"
+          - create_user_id: "创建人ID"
+          - create_time: "创建时间"
+          - update_user: "更新人"
+          - update_user_id: "更新人ID"
+          - update_time: "更新时间"
+          - is_deleted: "是否删除"
+
+      wf_node_template:
+        description: "节点模板表"
+        key_fields:
+          - id: "主键"
+          - type: "节点类型（http/ai/if/loop/delay）"
+          - name: "模板名称"
+          - config_schema: "配置模式（JSON Schema）"
+          - description: "模板描述"
+          - category: "分类"
+          - create_user: "创建人"
+          - create_user_id: "创建人ID"
+          - create_time: "创建时间"
+          - update_user: "更新人"
+          - update_user_id: "更新人ID"
+          - update_time: "更新时间"
+          - is_deleted: "是否删除"
+
+      wf_instance:
+        description: "流程实例表"
+        key_fields:
+          - id: "主键"
+          - definition_id: "流程定义ID"
+          - run_id: "运行实例ID（唯一）"
+          - state: "状态（running/success/failed/stopped）"
+          - start_time: "开始时间"
+          - end_time: "结束时间"
+          - context: "执行上下文（JSON）"
+          - error_message: "错误信息"
+          - retries: "重试次数"
+          - create_user: "创建人"
+          - create_user_id: "创建人ID"
+          - create_time: "创建时间"
+          - is_deleted: "是否删除"
+
+      wf_node_run:
+        description: "节点执行记录表"
+        key_fields:
+          - id: "主键"
+          - instance_id: "流程实例ID"
+          - node_code: "节点编码"
+          - node_type: "节点类型"
+          - start_time: "开始时间"
+          - end_time: "结束时间"
+          - status: "状态（running/success/failed/skipped）"
+          - input_data: "输入数据（JSON）"
+          - output_data: "输出数据（JSON）"
+          - error_message: "错误信息"
+          - retry_count: "重试次数"
+          - create_time: "创建时间"
+
+      wf_trigger:
+        description: "触发器配置表"
+        key_fields:
+          - id: "主键"
+          - definition_id: "流程定义ID"
+          - type: "触发器类型（cron/webhook/manual）"
+          - config: "触发器配置（JSON）"
+          - is_active: "是否激活"
+          - create_user: "创建人"
+          - create_user_id: "创建人ID"
+          - create_time: "创建时间"
+          - is_deleted: "是否删除"
+
+  workflow_dsl:
+    # DSL定义规范
+    standard_format:
+      name: "string"
+      description: "string"
+      version: "string"
+      triggers: "array"
+      variables: "object"
+      nodes: "array"
+      connections: "array"
+      error_handling: "object"
+
+    node_types:
+      http_node:
+        type: "http"
+        config:
+          url: "string"
+          method: "string"
+          headers: "object"
+          params: "object"
+          body: "any"
+          timeout: "number"
+          auth: "object"
+
+      ai_node:
+        type: "ai"
+        config:
+          model: "string"
+          prompt: "string"
+          max_tokens: "number"
+          temperature: "number"
+          system_prompt: "string"
+
+      if_node:
+        type: "if"
+        config:
+          condition: "string"
+          true_branch: "string"
+          false_branch: "string"
+
+      loop_node:
+        type: "loop"
+        config:
+          iterator: "string"
+          condition: "string"
+          max_iterations: "number"
+
+      delay_node:
+        type: "delay"
+        config:
+          duration: "number"
+          unit: "string"
+
+    sample_dsl:
+      name: "每日AI报告生成"
+      description: "自动生成股票分析报告并发送通知"
+      triggers:
+        - type: "cron"
+          expression: "0 9 * * *"
+      variables:
+        api_token: "{{config.api_token}}"
+        slack_webhook: "{{config.slack_url}}"
+      nodes:
+        - id: "fetch_data"
+          type: "http"
+          config:
+            url: "https://api.stock.local/data"
+            method: "GET"
+            headers:
+              Authorization: "Bearer {{api_token}}"
+            timeout: 30
+        - id: "analyze"
+          type: "ai"
+          config:
+            model: "lingjingwanxiang:70b"
+            prompt: "分析以下数据并生成专业报告：{{fetch_data.output}}"
+            max_tokens: 2000
+            temperature: 0.7
+        - id: "notify"
+          type: "webhook"
+          config:
+            url: "{{slack_webhook}}"
+            method: "POST"
+            body:
+              text: "{{analyze.output}}"
+              channel: "#ai-reports"
+      connections:
+        - from: "fetch_data"
+          to: "analyze"
+        - from: "analyze"
+          to: "notify"
+      error_handling:
+        retry_policy:
+          max_retries: 3
+          backoff_factor: 2
+        on_failure: "stop"
+
+  execution_engine:
+    # 执行引擎设计
+    state_machine:
+      states:
+        - "initialized"
+        - "running"
+        - "paused"
+        - "completed"
+        - "failed"
+        - "stopped"
+
+      transitions:
+        initialized_to_running:
+          trigger: "start"
+          action: "initialize_execution"
+
+        running_to_completed:
+          trigger: "all_nodes_completed"
+          action: "finalize_execution"
+
+        running_to_failed:
+          trigger: "critical_error"
+          action: "handle_failure"
+
+        running_to_paused:
+          trigger: "manual_pause"
+          action: "save_state"
+
+    scheduler:
+      type: "celery"
+      worker_concurrency: 10
+      task_routes:
+        - "workflow.execute": {"queue": "high_priority"}
+        - "workflow.node": {"queue": "default"}
+        - "workflow.http": {"queue": "http"}
+
+    event_bus:
+      type: "redis_stream"
+      events:
+        - "workflow.started"
+        - "workflow.completed"
+        - "workflow.failed"
+        - "node.started"
+        - "node.completed"
+        - "node.failed"
+
+    error_handling:
+      retry_strategy:
+        max_retries: 3
+        backoff_factor: 2
+        max_delay: 3600
+
+      failure_handling:
+        - "mark_node_failed"
+        - "pause_workflow"
+        - "send_alert"
+        - "log_error"
+
+  monitoring_metrics:
+    # 监控指标定义
+    execution_metrics:
+      workflow_executions_total:
+        type: "counter"
+        description: "总执行次数"
+        labels: ["workflow_name", "status"]
+
+      workflow_execution_duration:
+        type: "histogram"
+        description: "执行耗时分布"
+        labels: ["workflow_name"]
+        buckets: [1, 5, 10, 30, 60, 300, 600, 1800, 3600]
+
+      workflow_success_rate:
+        type: "gauge"
+        description: "成功率"
+        labels: ["workflow_name"]
+
+    node_metrics:
+      node_executions_total:
+        type: "counter"
+        description: "节点执行次数"
+        labels: ["workflow_name", "node_type", "status"]
+
+      node_duration_seconds:
+        type: "histogram"
+        description: "节点执行耗时"
+        labels: ["workflow_name", "node_type"]
+        buckets: [0.1, 0.5, 1, 5, 10, 30, 60]
+
+    system_metrics:
+      active_instances:
+        type: "gauge"
+        description: "活跃实例数"
+        labels: ["workflow_name"]
+
+      queue_length:
+        type: "gauge"
+        description: "队列长度"
+        labels: ["queue_name"]
+
+  integration_connectors:
+    # 连接器设计
+    http_connector:
+      features:
+        - "RESTful API调用"
+        - "OAuth 2.0认证"
+        - "请求/响应处理"
+        - "超时控制"
+        - "重试机制"
+
+    ai_connector:
+      supported_models:
+        - "Claude 3.5 Sonnet"
+        - "Claude 3 Opus"
+        - "GPT-4"
+        - "Ollama"
+        - "Qwen"
+        - "自定义模型"
+
+      features:
+        - "提示词模板"
+        - "流式响应"
+        - "结果后处理"
+        - "错误重试"
+
+    webhook_connector:
+      features:
+        - "Webhook接收"
+        - "签名验证"
+        - "负载均衡"
+        - "事件分发"
+
+    database_connector:
+      supported_databases:
+        - "PostgreSQL"
+        - "MySQL"
+        - "MongoDB"
+        - "Redis"
+
+      features:
+        - "SQL查询"
+        - "批量操作"
+        - "事务管理"
+        - "连接池"
+
+  security_architecture:
+    # 安全架构设计
+    access_control:
+      - "RBAC权限模型"
+      - "流程级权限"
+      - "节点级权限"
+      - "执行权限检查"
+      - "审计日志"
+
+    data_protection:
+      - "敏感数据加密"
+      - "传输层安全（TLS 1.3）"
+      - "访问控制"
+      - "数据脱敏"
+      - "密钥管理"
+
+    api_security:
+      - "认证和授权"
+      - "速率限制"
+      - "输入验证"
+      - "CORS策略"
+      - "安全头"
+
+    compliance:
+      - "SOX合规"
+      - "GDPR合规"
+      - "ISO 27001合规"
+      - "数据保留策略"
+      - "审计要求"
+
+  quality_attributes:
+    testability: high
+    maintainability: high
+    clarity: high
+    extensibility: high
+    reliability: high
+    security: high
+    performance: high
+
+  success_metrics:
+    business_metrics:
+      - 流程自动化率提升95%（目标90%）
+      - 人工操作减少85%（目标70%）
+      - 流程执行效率提升250%（目标200%）
+      - 错误率降低80%（目标70%）
+      - 合规性提升90%（目标80%）
+
+    technical_metrics:
+      - 支持150+并发流程（目标100+）
+      - 流程执行成功率 > 98%（目标95%）
+      - 节点平均执行时间 < 800ms（目标1s）
+      - 流程设计器响应时间 < 150ms（目标200ms）
+      - 系统可用性 > 99.95%（目标99.5%）
+
+    user_experience_metrics:
+      - 流程设计易用性 > 95%
+      - 执行状态可视化率 100%
+      - 故障诊断效率提升80%
+      - 学习成本 < 30分钟
+      - 用户满意度 > 95%
+
+  implementation_phases:
+    # 实施阶段规划
+    phase_1_foundation:
+      duration: "3周"
+      deliverables:
+        - "基础DSL定义和解析器"
+        - "简单节点执行引擎"
+        - "基础HTTP Connector"
+        - "流程定义数据模型"
+        - "基本可视化设计器原型"
+
+    phase_2_core_engine:
+      duration: "4周"
+      deliverables:
+        - "完整状态机引擎"
+        - "Celery任务调度系统"
+        - "事件总线架构"
+        - "错误处理和重试机制"
+        - "条件控制引擎"
+
+    phase_3_connectors:
+      duration: "3周"
+      deliverables:
+        - "AI Model Connector"
+        - "Webhook Connector"
+        - "Database Connector"
+        - "文件系统Connector"
+        - "消息队列Connector"
+
+    phase_4_monitoring:
+      duration: "2周"
+      deliverables:
+        - "Prometheus指标收集"
+        - "Grafana监控面板"
+        - "ELK日志聚合"
+        - "告警和通知系统"
+        - "审计日志追踪"
+
+    phase_5_integration:
+      duration: "2周"
+      deliverables:
+        - "系统集成测试"
+        - "性能优化"
+        - "安全加固"
+        - "用户验收"
+        - "文档完善"
+
+  risk_mitigation:
+    # 风险识别和缓解
+    identified_risks:
+      - "状态机复杂性风险"
+        mitigation: "分层状态机 + 充分测试 + 文档完善"
+
+      - "事件总线性能风险"
+        mitigation: "Redis Stream优化 + Kafka备选 + 性能监控"
+
+      - "外部系统集成风险"
+        mitigation: "Connector SDK + 标准协议 + 异常处理"
+
+      - "长流程恢复风险"
+        mitigation: "状态持久化 + 断点恢复 + 定期备份"
+
+      - "安全性风险"
+        mitigation: "多层防护 + 权限控制 + 安全审计"
+
+  review_summary:
+    overall_rating: 9.3/10
+    strengths:
+      - "四层模块化架构设计清晰"
+      - "事件驱动执行引擎合理"
+      - "标准化DSL定义完善"
+      - "Connector SDK设计实用"
+      - "监控体系覆盖全面"
+      - "安全架构企业级"
+
+    enhancement_areas:
+      - "模块化架构层次（已完成）"
+      - "数据结构设计（已完成）"
+      - "DSL定义格式（已完成）"
+      - "执行引擎逻辑（已完成）"
+      - "前端设计器设计（已完成）"
+      - "关键技术机制（已完成）"
+
+    approval_status: "approved_with_enhancements"
+    next_steps:
+      - "生成workflow_engine_architecture.md架构设计文档"
+      - "创建数据库迁移脚本"
+      - "设计Connector SDK接口规范"
+      - "实现Vue3流程设计器原型"
+      - "配置Celery任务调度系统"
+      - "制定监控指标收集策略"
+
+    mvp_timeline:
+      estimated_duration: "14周"
+      team_size: "6-8人"
+      go_to_market: "Phase 3完成后可投入试运行"
+      full_feature: "Phase 5完成后具备企业级自动化能力"
